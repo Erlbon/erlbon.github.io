@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Folder Redactor — Markdown Folder Notes for Music &amp; Video Libraries (Windows)</title>
-<meta name="description" content="The Ⅎolder Redactor is a free Windows app that drafts Markdown folder notes (artist.md, album.md, series.md, about.md) for music and video libraries from MusicBrainz, Discogs, TMDB and Wikipedia, reviewed yes/no before anything is written.">
+<meta name="description" content="The Ⅎolder Redactor is a free Windows app that drafts Markdown folder notes (artist.md, album.md, author.md, series.md, about.md) for music, video, book and comic libraries from MusicBrainz, Discogs, TMDB, ISFDB, Open Library and Wikipedia, reviewed yes/no before anything is written.">
 <link rel="canonical" href="https://erlbon.github.io/folderredactor/">
 <link rel="icon" href="../assets/img/folderredactor.png" type="image/png">
 
@@ -28,7 +28,7 @@
   "downloadUrl": "https://github.com/Erlbon/folderredactor/releases/latest",
   "operatingSystem": "Windows",
   "applicationCategory": "UtilitiesApplication",
-  "softwareVersion": "2026-11-19#01",
+  "softwareVersion": "2026-11-28#02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "featureList": [
     "Music folder notes: artist.md, album.md, and about.md for genres and collections",
@@ -71,13 +71,15 @@
   </div>
 
   <h2>What it does</h2>
-  <p>The other Redactors edit what is written inside your files. The Ⅎolder Redactor works one level up, on the folders: it writes a small Markdown note into a folder that says what is in it (an artist&rsquo;s introduction, an album&rsquo;s release, a series&rsquo; overview), the notes the <a href="../pluteus/">Pluteus</a> library server shows. It is the first release (v0.1, build 2026-11-08#05): folder notes for music and video libraries. The second job, checking a library&rsquo;s folder tree against its own conventions and proposing renames, is not built yet; its Clean Up menu is shown greyed.</p>
+  <p>The other Redactors edit what is written inside your files. The Ⅎolder Redactor works one level up, on the folders: it writes a small Markdown note into a folder that says what is in it (an artist&rsquo;s introduction, an album&rsquo;s release, a series&rsquo; overview), the notes the <a href="../pluteus/">Pluteus</a> library server shows. It writes folder notes for music, video, book and comic libraries (books and comics since build 2026-11-28#02). The second job, checking a library&rsquo;s folder tree against its own conventions and proposing renames, is not built yet; its Clean Up menu is shown greyed.</p>
   <p>Into a library it writes <code>.md</code> folder notes and nothing else. Its settings, caches and history live next to the program.</p>
 
   <h2>Features</h2>
   <ul class="feature-list">
     <li><strong>Music notes</strong> (moved here from the <a href="../mp3redactor/">ɯP3 Redactor</a>): <code>artist.md</code> in an artist&rsquo;s folder, <code>album.md</code> in an album&rsquo;s, and <code>about.md</code> in a genre or collection folder (compilations, soundtracks). The tags are read from MP3, FLAC, M4A (AAC and ALAC), Ogg Vorbis and Opus files; MusicBrainz, Discogs and Wikipedia fill in the rest, and a match is checked against the albums really in the folder.</li>
     <li><strong>Video notes</strong> (moved here from the <a href="../videoredactor/">Ʌideo Redactor</a>): <code>series.md</code> in a series folder and <code>about.md</code> in a film&rsquo;s, from TMDB, with a Wikipedia introduction only when Wikidata links the article to the title. Films in any common container count (MP4, MKV, AVI, MOV, WMV, WebM, MPG, TS and more); the program only counts them, it never opens one.</li>
+    <li><strong>Book notes</strong>: <code>author.md</code> with the biography and the books grouped by series, <code>series.md</code> in reading order, and a genre&rsquo;s <code>about.md</code> with a short Wikipedia paragraph. The book lists come from the local <a href="../databases/">ISFDB database</a> when the author is in it, else from Open Library. Single books get no note.</li>
+    <li><strong>Comic notes</strong>: <code>series.md</code> from the comics&rsquo; own <code>ComicInfo.xml</code> and the folder names (years, credits, publisher, genres, and an album list for a series of fewer than 100 albums), and an <code>about.md</code> for a publisher, country or grouping with its years and a Wikipedia paragraph. A magazine run split into year folders is one series.</li>
     <li><strong>One window</strong>: the library is a tree on the left, and the note of the selected folder is always open on the right (Preview, Raw, or Before / After for a note that is already there). A light on every folder shows its state: a note, a draft waiting, a note you edited, or none.</li>
     <li><strong>Reviewed yes/no</strong>: Look Up (Ctrl+L) drafts notes for the selected folder, or for it and the folders below. Each draft lands in the tree as soon as it is ready and can be judged while the rest are looked up, with its sources and reasons. Nothing is written without a tick (Ctrl+Enter writes the ticked ones). A note a person edited, or one this program did not write, is never replaced. A note can also be edited in the pane (F4).</li>
     <li><strong>Where the artists are</strong>: a genre or collection <code>about.md</code> says how the folders below it are laid out (<code>layout: letter/artist/album</code>, <code>country/artist/album</code>, <code>album</code>), so Pluteus finds the artists and albums without building an index. A box set whose albums sit in disc folders gets one <code>album.md</code>.</li>

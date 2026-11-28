@@ -28,7 +28,7 @@
   "downloadUrl": "https://github.com/Erlbon/videoredactor/releases/latest",
   "operatingSystem": "Windows, Linux",
   "applicationCategory": "UtilitiesApplication",
-  "softwareVersion": "2026-10-15#01",
+  "softwareVersion": "2026-11-28#03",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "featureList": [
     "Command line: the same program with a command name, for scripts and scheduled tasks (--json, --dry-run, exit codes)",
@@ -241,7 +241,7 @@ $p.ExitCode</code></pre>
   <p>In a batch file write <code>%%</code> for each <code>%</code> of a pattern (<code>-p "%%series%% %%title%%"</code>), as cmd expands a single <code>%name%</code> itself. On Linux the program behaves like any command-line tool. The full reference, with every option and JSON field, is in the <a href="https://github.com/Erlbon/videoredactor/blob/main/ABOUT.md">repository documentation</a>.</p>
 
   <h2>Requirements</h2>
-  <p>Two downloads on each release: a standalone <code>.exe</code> for Windows, and <code>videoredactor-linux-x86_64.tar.gz</code> for 64-bit Linux (Ubuntu 22.04+, Debian 12+, Fedora 36+, Mint 21+ and the like — unpack and run; settings live in <code>~/.config/videoredactor/</code>). No separate Python install needed on either. Remuxing and thumbnail extraction need <code>ffmpeg</code>; MKV metadata read/write needs <a href="https://mkvtoolnix.download/">MKVToolNix</a> — the app warns on first launch if either is missing from PATH. Full details and the changelog are in the <a href="https://github.com/Erlbon/videoredactor">GitHub repository</a>.</p>
+  <p>Three downloads on each release: <code>videoredactor-setup.exe</code> installs it on Windows for you alone (no administrator rights, a Start menu entry), <code>videoredactor.exe</code> is one file to run from anywhere, and <code>videoredactor-linux-x86_64.tar.gz</code> for 64-bit Linux (Ubuntu 22.04+, Debian 12+, Fedora 36+, Mint 21+ and the like — unpack and run; settings live in <code>~/.config/videoredactor/</code>). No separate Python install needed. Both Windows downloads update themselves through Help &gt; Check for Updates; a copy older than v2026-11-28-03 must be updated by hand once. Remuxing and thumbnail extraction need <code>ffmpeg</code>; MKV metadata read/write needs <a href="https://mkvtoolnix.download/">MKVToolNix</a> — the app warns on first launch if either is missing from PATH. Full details and the changelog are in the <a href="https://github.com/Erlbon/videoredactor">GitHub repository</a>.</p>
 
   <h2>The rest of the family</h2>
   <p>The Ʌideo Redactor shares its UI and core editing patterns with three sibling tools, via <a href="https://github.com/Erlbon/redactor_common">redactor_common</a>:</p>
