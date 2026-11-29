@@ -386,3 +386,26 @@ body:not([data-app]) h1.front { text-align: left; font-size: 2.2rem; }
 
 /* Accipio blue: the progress-bar blue of the app; the icon's own #185fa5 is too dark under the dark button text */
 [data-app="accipio"] { --card-accent: #5aa0f0; }
+
+/* How the tools fit together: a row of steps with arrows; stacks on a phone */
+.flow { display: flex; align-items: stretch; gap: 8px; margin: 22px 0 10px; }
+.flow-step, .flow-side {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.flow-step h3, .flow-side h3 { margin: 2px 0 6px; font-size: 1.05rem; }
+.flow-step p, .flow-side p { margin: 0; color: var(--text-dim); font-size: 0.92rem; }
+.flow-arrow { align-self: center; color: var(--text-dim); font-size: 1.3rem; }
+.flow-side { border-style: dashed; margin: 0 0 18px; }
+a.flow { text-decoration: none; color: inherit; }
+a.flow:hover .flow-step { border-color: var(--text-dim); }
+.flow.compact .flow-step { padding: 8px 12px; }
+.flow.compact .flow-step p { font-size: 0.88rem; }
+@media (max-width: 700px) {
+  .flow { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); align-self: center; }
+}
