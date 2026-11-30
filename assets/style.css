@@ -51,12 +51,11 @@ header.site-header {
   text-decoration: none;
 }
 
-.wordmark .bar {
-  display: inline-block;
+/* The erlbon mark (white form, the site is dark only); copied from C:\Dev\erlbon-brand, edit only there. */
+.wordmark .mark {
+  display: block;
   width: 26px;
-  height: 1.05em;
-  background: var(--accent);
-  border-radius: 2px;
+  height: 26px;
 }
 
 .wordmark:hover { color: var(--text); }
