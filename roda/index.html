@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roda — A Desktop Shell for Windows: Menu Bar, Window Bar, File Finder and Screen Grabber</title>
+<meta name="description" content="Roda is a free, open-source desktop shell for Windows: a menu bar on top and a window bar below, in place of the taskbar and Start menu, with a fast NTFS file finder, Wi-Fi, volume, a keyboard-layout switcher and a screen grabber built in. RodaPE is its build for a WinPE rescue stick.">
+<link rel="canonical" href="https://erlbon.github.io/roda/">
+<link rel="icon" href="../assets/img/roda.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roda — A Desktop Shell for Windows">
+<meta property="og:description" content="A menu bar on top and a window bar below, in place of the Windows taskbar and Start menu, with a file finder, Wi-Fi, volume and a screen grabber built in. Free and open source.">
+<meta property="og:url" content="https://erlbon.github.io/roda/">
+<meta property="og:image" content="https://erlbon.github.io/assets/img/roda.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="stylesheet" href="../assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Roda",
+  "alternateName": "RodaPE",
+  "description": "A desktop shell for Windows that replaces the taskbar and Start menu with a menu bar at the top and a window bar at the bottom. It has a Programs menu with type-to-find, a file finder that reads the NTFS file table directly, menu-bar items for Wi-Fi and network, volume, the clock and the keyboard layout, a screen grabber, and a watchdog when it is the logon shell. RodaPE is its build for a WinPE rescue stick. A fork of the Cairo Desktop Environment, written in C#.",
+  "url": "https://erlbon.github.io/roda/",
+  "codeRepository": "https://github.com/Erlbon/Roda",
+  "operatingSystem": "Windows 11, WinPE",
+  "applicationCategory": "DesktopEnhancementApplication",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "featureList": [
+    "Menu bar at the top and a window bar (RodaBar) at the bottom, in place of the taskbar and Start menu",
+    "RodaBar on every screen with that screen's own windows, pinned programs, window list and Show desktop",
+    "Programs menu in sections, kept up to date, with type-to-find",
+    "File finder that reads the NTFS file table directly, from a search box in the menu bar or the RodaFind window",
+    "Menu-bar items for Wi-Fi and network, volume, the clock and a searchable keyboard-layout list",
+    "Screen grabber: crop a region or a window, copy it, save it as JPG or PNG",
+    "Watchdog when Roda is the logon shell, with Explorer as the fallback",
+    "RodaPE: a build that is the desktop of a WinPE rescue stick"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
+  "isPartOf": { "@type": "WebSite", "name": "Erlbon", "url": "https://erlbon.github.io/" }
+}
+</script>
+</head>
+<body data-app="roda">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/"><img class="mark" src="../assets/img/erlbon-solid-white.svg" alt="" width="26" height="26"> Erlbon</a>
+    <nav class="crumbs"><a href="/">Home</a> / Roda</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="icon" src="../assets/img/roda.png" alt="Roda icon: an amber wheel on a dark rounded square" width="72" height="72">
+    <div>
+      <h1>Roda</h1>
+      <p class="tagline" style="margin-bottom:0">Roda is a desktop shell for Windows: It aims to be both a little bit simpler (just a menu bar on top with a window bar below) and a little smarter (file finder, a better wifi selector, window pinner and other tools built in).</p>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn primary" href="https://github.com/Erlbon/Roda">View source on GitHub</a>
+    <a class="btn secondary" href="#build-it">Build it yourself</a>
+  </div>
+  <p><strong>Status: early work, no release yet.</strong> There is nothing to download so far. RodaPE is the desktop of a rescue stick that is being tested now, and the Windows desktop build is waiting for its first full test as the logon shell.</p>
+
+  <!-- SCREENSHOT: roda-desktop-dark.jpg, the whole Windows 11 desktop under Roda (1605A); light version beside it -->
+
+  <h2>What it is</h2>
+  <p>Roda replaces the Windows taskbar and Start menu with two bars: a <strong>menu bar</strong> along the top of the screen, with the Programs menu, the system menu and small items for the things you check all day, and a <strong>window bar</strong>, RodaBar, along the bottom, with one button per open window. It can run beside Explorer, or be the logon shell itself, with Explorer kept as the fallback. It is written in C# on .NET 6 and WPF, on top of ManagedShell, and it began as a fork of the Cairo Desktop Environment (see <a href="#where-from">where it comes from</a>).</p>
+
+  <h2>Features</h2>
+  <ul class="feature-list">
+    <li><strong>RodaBar</strong>: a button for each open window with its icon and name, pinned programs at the left, a bar on every screen with that screen's own windows, and buttons to switch windows, list them all or show the desktop.</li>
+    <li><strong>The Programs menu</strong> in sections, kept up to date as programs are installed and removed, with <strong>type-to-find</strong>.</li>
+    <li><strong>A file finder.</strong> A search box in the menu bar and a Find files window (RodaFind) read the NTFS file table directly, so a whole disk is searched without Windows' index service. The results can be sorted, opened or copied out.</li>
+    <li><strong>Wi-Fi and network</strong> in the menu bar: networks to join, the connection's details, and repairs when the connection is stuck.</li>
+    <li><strong>Volume, the clock</strong> and a <strong>keyboard-layout switcher</strong> with a searchable list of every layout.</li>
+    <li><strong>A screen grabber</strong>: freeze the screen, drag a rectangle or click a window, then copy it to the clipboard and save it as JPG or PNG where you choose.</li>
+    <li><strong>A watchdog</strong> when Roda is the logon shell: after a crash it starts Roda again, after a second crash within a minute it starts Explorer, and holding Shift at sign-in starts Explorer instead.</li>
+    <li>Win+D shows the desktop and Win+E opens a file window; a keep-on-top pin on window title bars; light and dark themes; its own installer and a switch between Roda and Explorer as the shell.</li>
+  </ul>
+
+  <!-- SCREENSHOTS: close-ups (1605A): RodaBar, Programs menu with type-to-find, system menu, keyboard-layout switcher, screen grabber -->
+
+  <h2>RodaPE: the desktop of a rescue stick</h2>
+  <p>RodaPE is the same program built for WinPE, the small Windows that boots from a USB stick. It is the desktop of <strong>Ianitor</strong>, a rescue stick for getting files off a broken PC, mending its disks and getting it to start again (Ianitor is not public yet). RodaPE keeps its settings on the stick so they survive a reboot, opens the stick's own tools from the menus, saves screen grabs to the stick, and leaves out what a rescue system has no use for.</p>
+
+  <!-- SCREENSHOT: rodape-desktop.jpg, RodaPE in Ianitor (1603A) -->
+
+  <h2>What it deliberately does not do</h2>
+  <p>No ads, no suggested apps, no web results in the search box, no news or weather feed, no account to sign in to and no telemetry. Roda does not check for updates by itself: a new version is a new installer you choose to run. It goes online in two cases only: when you pick Bing's picture of the day as the wallpaper, and when the network item checks whether the connection reaches the internet, using the same Microsoft test address Windows itself uses.</p>
+
+  <h2>Status and plans</h2>
+  <p>Roda is early. RodaPE is being tested on the rescue stick. The Windows desktop build is complete enough to be the logon shell and is waiting for its first full test in a virtual machine; the first release follows that test. Next on the list are jump lists and window previews on RodaBar, auto-hide, a calculator in the search box and more ways to use the Programs menu. The whole list is in the <a href="https://github.com/Erlbon/Roda/blob/main/docs/ROADMAP.md">roadmap</a>.</p>
+
+  <h2 id="build-it">Build it yourself</h2>
+  <p>On Windows with the .NET SDK (6 or newer), from a clone of the repository:</p>
+  <pre class="cli-example"><code>git clone https://github.com/Erlbon/Roda
+cd "Roda\Cairo Desktop"
+dotnet publish "Cairo Desktop\Cairo Desktop.csproj" -c Release -f net6.0-windows -r win-x64 --self-contained -o publish-x64</code></pre>
+  <p>Then run <code>publish-x64\Roda.exe</code>. Add <code>-p:RodaPE=true</code> for the RodaPE build.</p>
+
+  <h2 id="where-from">Where it comes from</h2>
+  <p>Roda is a fork of the <a href="https://github.com/cairoshell/cairoshell">Cairo Desktop Environment</a> 0.4.434, and the credit for the shell it is built on goes to Cairo's development team and its community contributors. It stands on <a href="https://github.com/cairoshell/ManagedShell">ManagedShell</a>, the library that does the hard work of being a Windows shell, and on code ported from <a href="https://github.com/microsoft/PowerToys">PowerToys</a> and <a href="https://github.com/MathewSachin/Captura">Captura</a> (both MIT). Their notices are in the repository's <a href="https://github.com/Erlbon/Roda/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES</a>.</p>
+
+  <h2>Licence</h2>
+  <p>Apache License 2.0, like Cairo.</p>
+
+  <h2>More tools</h2>
+  <div class="sibling-list">
+    <a href="../together/">How they fit together</a>
+    <a href="../dossier/"><img src="../assets/img/dossier.png" alt="">Dossier</a>
+    <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">The Redactor Tools</a>
+    <a href="../pluteus/"><img src="../assets/img/pluteus.png" alt="">Pluteus</a>
+    <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
+    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">← Back to the front page</a> · Source on <a href="https://github.com/Erlbon/Roda">GitHub</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> · <!-- erlbon-contact:start line --> Questions and bug reports: <a href="mailto:erlbon@proton.me">erlbon@proton.me</a> <!-- erlbon-contact:end --> · <a href="/contact/">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
