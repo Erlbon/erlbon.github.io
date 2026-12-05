@@ -77,9 +77,9 @@
   <p>Roda aims to take one step back to a simpler shell design, and from there take two steps forward. We have skimmed across many other open-source shell projects and tried to bring in the best ideas, while fully acknowledging the originators.</p>
   <p>For the first round, Roda has:</p>
   <ul class="feature-list">
-    <li><strong>a file searcher that is lightning-fast next to Windows' own search</strong></li>
-    <li><strong>a built-in screen grabber</strong></li>
-    <li><strong>a window on-top pinner</strong></li>
+    <li><strong>a file searcher that is lightning-fast next to Windows' own search</strong>. The idea, reading the disk's NTFS file table directly instead of walking every folder, comes from the NTFS search in <a href="https://github.com/Lemxy/WinRust">WinRust</a> by Lemxy (MIT / Apache-2.0); Roda's engine is its own C# code.</li>
+    <li><strong>a built-in screen grabber</strong>. The crop picker (drag a rectangle or click a window) is ported from <a href="https://github.com/MathewSachin/Captura">Captura</a> by Mathew Sachin (MIT), and the capture itself is done as in the Text Extractor of Microsoft's <a href="https://github.com/microsoft/PowerToys">PowerToys</a> (MIT).</li>
+    <li><strong>a window on-top pinner</strong>: a pin on the title bar of the window in front.</li>
   </ul>
 
   <h2>What it is</h2>
