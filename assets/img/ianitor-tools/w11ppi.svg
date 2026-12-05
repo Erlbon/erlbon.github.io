@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+  <title>W11PPI</title>
+  <rect x="8" y="8" width="184" height="184" rx="36" fill="#0b1f33"/>
+  <rect x="40" y="40" width="56" height="56" rx="8" fill="#5eead4"/>
+  <rect x="104" y="40" width="56" height="56" rx="8" fill="#5eead4"/>
+  <rect x="40" y="104" width="56" height="56" rx="8" fill="#5eead4"/>
+  <rect x="104" y="104" width="56" height="56" rx="8" fill="#22d3ee"/>
+  <path d="M120 133 L131 144 L148 122" fill="none" stroke="#0b1f33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
