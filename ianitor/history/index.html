@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ianitor History and Roadmap — Porting Open-Source Rescue Tools and Giving Fixes Back</title>
-<meta name="description" content="How Ianitor works with other open-source projects: which rescue tools it ports to Windows or gives an interface, which fixes it sends back upstream (TestDisk, PhotoRec, ntfs-3g), how the project got here, and the roadmap of every tool.">
+<title>Ianitor History and Roadmap — Porting Open-Source Rescue Tools and Reporting Bugs Upstream</title>
+<meta name="description" content="How Ianitor works with other open-source projects: which rescue tools it ports to Windows or gives an interface, which bugs it reports upstream (TestDisk, PhotoRec, ntfs-3g), how the project got here, and the roadmap of every tool.">
 <link rel="canonical" href="https://erlbon.github.io/ianitor/history/">
 <link rel="icon" href="../../assets/img/ianitor.png" type="image/png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ianitor history and roadmap: porting open-source rescue tools and giving fixes back">
-<meta property="og:description" content="Which tools Ianitor ports or builds on, what it changes, and which fixes it has sent back to their makers.">
+<meta property="og:title" content="Ianitor history and roadmap: porting open-source rescue tools and reporting bugs upstream">
+<meta property="og:description" content="Which tools Ianitor ports or builds on, what it changes, and which bugs it has reported to their makers.">
 <meta property="og:url" content="https://erlbon.github.io/ianitor/history/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/ianitor-desktop-menu.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,16 @@
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
   .format-table tbody th { white-space: normal; width: 45%; }
+  /* 1753A: on a narrow screen each table row becomes a small card (page-local; style.css is the site thread's call) */
+  @media (max-width: 600px) {
+    .format-table thead { display: none; }
+    .format-table, .format-table tbody, .format-table tr, .format-table th, .format-table td { display: block; width: auto; }
+    .format-table tbody th { width: auto; }
+    .format-table tr { padding: 8px 0; border-bottom: 1px solid var(--panel-border); }
+    .format-table th, .format-table td { border: 0; padding: 2px 4px; }
+    .format-table td:nth-of-type(1)::before { content: "State: "; color: var(--text-dim); }
+    .format-table td:nth-of-type(2)::before { content: "A release of its own: "; color: var(--text-dim); }
+  }
 </style>
 </head>
 <body data-app="ianitor">
@@ -34,25 +44,25 @@
     <img class="icon" src="../../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
     <div>
       <h1>Ianitor: history and roadmap</h1>
-      <p class="tagline" style="margin-bottom:0">How we think about other people's tools: use the best open-source program for each job, give it a graphical interface or a Windows build where it lacks one, and send what we fix back to its makers. And where each tool is going next.</p>
+      <p class="tagline" style="margin-bottom:0">How we think about other people's tools: use the best open-source program for each job, give it a graphical interface or a Windows build where it lacks one, and report what we find to its makers, with our patch. And where each tool is going next.</p>
     </div>
   </div>
 
   <h2>How we choose a tool</h2>
   <ul class="feature-list">
-    <li><strong>Open source first.</strong> We look at the available tools. If they are decent, we use them. If they are hard to use, we add an interface. If they are Linux-only, we port them to Windows. Only when there is a functional gap we cannot close do we use a free closed tool. If its free licence differentiates between private and commercial use, we will try to develop a similar program of our own. Nothing on this stick should cost money, no matter what you use it for.</li>
+    <li><strong>Open source first.</strong> We look at the available tools. If they are decent, we use them. If they are hard to use, we add an interface. If they are Linux-only, we port them to Windows. Only when there is a functional gap we cannot close do we use a free closed tool. If its free licence differentiates between private and commercial use, we will try to develop a similar program of our own. Today the one such tool is Partition Expert, free for home use only, and off until you tick it. Everything else on the stick is free for any use. Nothing on this stick should cost money, no matter what you use it for.</li>
     <li><strong>We only port what makes sense,</strong> not because we can. Reading a disk byte by byte works on Windows; getting past the storage driver's own retries on a dying disk does not, so for the worst disks a Linux rescue boot stays the better tool.</li>
   </ul>
 
-  <h2>What we leave alone</h2>
+  <h2 id="leave-alone">What we leave alone</h2>
   <p>The cases where we decided not to port show the thinking as well as the ports do.</p>
   <ul class="feature-list">
     <li><strong>The worst dying disks.</strong> Effigi copies a failing disk with GNU ddrescue, built for Windows. But on Windows the storage driver retries a bad sector on its own before ddrescue sees the error, and that wears a dying disk further. A Linux rescue system gives more control over that. So for a disk that is close to the end, a Linux rescue boot stays the better tool, and we say so rather than pretend.</li>
-    <li><strong>Linux and Mac disks.</strong> IanitorPE does not read their files. Our disk tools do recognise them (ext4, ZFS, LUKS and others), so they are named on screen and not taken for empty disks that can be wiped. For their files, use a Linux rescue boot.</li>
+    <li><strong>Linux and Mac disks:</strong> see the question <a href="../#linux-mac">"Can it read Linux or Mac disks?"</a> on the project page.</li>
   </ul>
 
   <h2 id="chntpw">A port we studied and did not make: chntpw</h2>
-  <p>Every rescue disk has a way to get into a Windows whose password is forgotten. On Linux rescue disks that is chntpw, the classic offline password tool. Windows had no open-source equivalent, so chntpw for Windows was the first port we looked at, on 28 November 2026, before settling for a freeware tool.</p>
+  <p>Every rescue disk has a way to get into a Windows whose password is forgotten. On Linux rescue disks that is chntpw, the classic offline password tool. Windows had no open-source equivalent, so chntpw for Windows was the first port we looked at, on 28 November 2026.</p>
   <p>The study found three things:</p>
   <ul class="feature-list">
     <li><strong>chntpw is abandoned.</strong> Its last release was in 2014, and it is documented as failing on modern Windows 10 (<a href="https://bugzilla.redhat.com/show_bug.cgi?id=1596755">Red Hat bug 1596755</a>, "chntpw no longer clears W10-1803 passwords"). No trustworthy Windows build of it exists: one recipe cross-compiles the old code, with no sign that the result was ever run.</li>
@@ -61,19 +71,19 @@
   </ul>
   <p>So instead of porting chntpw, we wrote a small tool of our own, samreset, that does only that: list the local accounts, and blank a password, unlock an account or enable it, with a few byte changes of the same length, so the hive's structure is never touched. Account unlock is its interface. It never reads, decrypts or cracks a password. The limits are the same for every offline reset: a Microsoft account's password lives on Microsoft's servers (Account unlock says what to do instead), a domain account lives on the domain controller, a BitLocker drive must be unlocked first, and files encrypted with the old password (EFS) and saved passwords are lost when it is blanked.</p>
 
-  <h2>What we build on, and what we changed</h2>
+  <h2 id="build-on">What we build on, and what we changed</h2>
   <ul class="feature-list">
-    <li><strong>TestDisk and PhotoRec</strong> (Christophe Grenier, GPL): our own Windows build from upstream's development code, with patches for GPT disks, a status file and a stop file so our interfaces can show real progress, and a repair command for the MFT. <strong>TestDisk-I</strong> and <strong>PhotoRec-I</strong> are our graphical interfaces for them; TestDisk itself is unchanged underneath.</li>
+    <li><strong>TestDisk and PhotoRec</strong> (Christophe Grenier, GPL): our own Windows build from upstream's development code, with patches for GPT disks, a status file and a stop file so our interfaces can show real progress, and a repair command for the MFT. <strong>TestDisk-I</strong> and <strong>PhotoRec-I</strong> are our graphical interfaces for them.</li>
     <li><strong>GNU ddrescue, GPT fdisk's sgdisk, and ntfs-3g's ntfscat and ntfscluster</strong>: Linux tools, built for Windows (with MSYS2) for <strong>Effigi</strong>, our tool for copying a failing disk to a new one. ddrescue does the copying; sgdisk writes the new disk's partition table; ntfscat and ntfscluster read which parts of an NTFS disk are in use, so only those are copied. GPT fdisk needed a small build patch, and ntfs-3g a patch to read raw Windows disks.</li>
     <li><strong>RecuperaBit</strong> (Andrea Lazzarotto, GPL): the engine of <strong>Salvage</strong>, which rebuilds the files of a formatted NTFS disk. Used unchanged; Salvage is our graphical interface and driver around it.</li>
     <li><strong>BleachBit</strong> (GPL): the engine of <strong>PEroxide dejunker</strong>. BleachBit's own files are unchanged; our patch set lets it clean a Windows that is not running, guarded so it never leaves that Windows' folders.</li>
     <li><strong>Cairo desktop</strong> (Apache-2.0): forked as <a href="../../roda/">Roda</a>; its build for the stick is RodaPE, the IanitorPE desktop.</li>
     <li><strong>ClamAV, LibreHardwareMonitor with PawnIO, CrystalDiskInfo, 7-Zip, qemu-img</strong>: used unchanged, with our own graphical interfaces where they had none (Virus scan, Hardware).</li>
   </ul>
-  <p>Every GPL program on the stick has its complete source beside it, with our patches and build scripts.</p>
+  <p>Every GPL program on the stick has its source on it, with our patches and build scripts, or (Dossier) in its own repository. A build made without the source says so and should not be given away.</p>
 
-  <h2>Fixes we sent back</h2>
-  <p>When we find a bug in someone else's program, we report it upstream with a test case, and offer our patch.</p>
+  <h2 id="upstream">Bugs we reported upstream</h2>
+  <p>When we find a bug in someone else's program, we report it upstream with a test case, and offer our patch. All are still open; none has been merged yet.</p>
   <ul class="feature-list">
     <li>TestDisk: <a href="https://github.com/cgsecurity/testdisk/issues/221">a swapped libuuid check in the build gives new GPT entries a zero GUID</a> (issue 221).</li>
     <li>PhotoRec: <a href="https://github.com/cgsecurity/testdisk/issues/222">a wrong position in the JSON log at the end of a pass</a> (issue 222).</li>
@@ -112,7 +122,10 @@
         <tr><th scope="row">Minidump reader, Licence mover, Hardware</th><td>Ready</td><td>Not decided</td></tr>
         <tr><th scope="row">RodaPE (the desktop)</th><td>Ready</td><td>Roda is its own project (<a href="../../roda/">Roda</a>)</td></tr>
         <tr><th scope="row">Dossier, Find files</th><td>Ready</td><td>Dossier is its own project (<a href="../../dossier/">Dossier</a>)</td></tr>
-        <tr><th scope="row">CrystalDiskInfo, Partition Expert, Memory test, Registry Editor, Install Windows</th><td>Ready (other makers' tools)</td><td>No: not ours</td></tr>
+        <tr><th scope="row">Unlock BitLocker</th><td>Ready</td><td>Not decided</td></tr>
+        <tr><th scope="row">Install Windows (W11PPI): ours, over Windows Setup</th><td>Ready</td><td>Not decided</td></tr>
+        <tr><th scope="row">W11PPI (the Windows 11 pre/post-installer)</th><td>Ready</td><td>W11PPI is its own project</td></tr>
+        <tr><th scope="row">CrystalDiskInfo, Partition Expert, Memory test, Registry Editor</th><td>Ready (other makers' tools)</td><td>No: not ours</td></tr>
         <tr><th scope="row">Web browser, Tailscale (reach a broken PC far away), Remote desktop, PuTTY, VNC viewer</th><td>Planned (other makers' tools, to be added to the stick)</td><td>No: not ours</td></tr>
         <tr><th scope="row">Pluteus (share this PC's files with other PCs)</th><td>Planned</td><td>Pluteus is its own project (<a href="../../pluteus/">Pluteus</a>)</td></tr>
         <tr><th scope="row">App Transfer (list the PC's programs for the new Windows), Driver installer</th><td>Planned (our own)</td><td>Not decided</td></tr>
