@@ -229,6 +229,16 @@
     <dd>Only if you tell it to. Many of the operations are non-destructive: we create a copy of a disk, from which we can run other commands. Especially with delicate hardware at the end of its service life, a light touch is required. Even if we fill the utilities with caveats and warnings, this tool does not protect you from user faults.</dd>
     <dt>What do I do about my deleted files?</dt>
     <dd>Turn off your machine, so no processes can overwrite the disk the files are on. Boot from a USB stick like IanitorPE and start the PhotoRec-I tool to attempt to recover deleted files. Good luck.</dd>
+    <dt>Does it work with Secure Boot?</dt>
+    <dd>Yes. The builder makes the stick for Microsoft's 2011 Secure Boot certificate (older PCs, the default) or the 2023 one. If a PC will not start the stick, make a new one with 2023.</dd>
+    <dt>Does it need the internet?</dt>
+    <dd>Building does, the first time. The stick itself works without a network. Virus scan needs fresh signatures: tick "Get virus signatures now" when you build, or run <code>Update-IanitorStick.ps1</code> from the stick on any Windows PC with internet before you go.</dd>
+    <dt>Can it read Linux or Mac disks?</dt>
+    <dd>No. It recognises them (ext4, ZFS, LUKS and others), so they are named on screen and not taken for empty disks, but it does not read their files. For those, use a Linux rescue boot.</dd>
+    <dt>Can I use it on someone else's PC?</dt>
+    <dd>Only with the owner's permission. Account unlock removes a Windows password, and Viper wipes a disk for good: tools like these are for your own machines, or for machines you have been asked to fix.</dd>
+    <dt>Why not just use Hiren's BootCD?</dt>
+    <dd>Use what works for you. Hiren's BootCD PE is a ready-made download; IanitorPE is built by you, on your own PC, from Microsoft's current Windows PE, so it can be rebuilt whenever something changes, and every tool on it is open source or free.</dd>
   </dl>
 
   <h2>History and roadmap</h2>
