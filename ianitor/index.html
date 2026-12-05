@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ianitor — IanitorPE, a Windows Rescue Stick You Build Yourself (WinPE)</title>
+<meta name="description" content="Windows will not start? A disk is failing? Files gone? IanitorPE is a free Windows PE rescue stick you build yourself: it boots the PC from USB and helps you repair it or get your files off it. Part of Ianitor, rescue and repair tools for Windows, all open source or free.">
+<link rel="canonical" href="https://erlbon.github.io/ianitor/">
+<link rel="icon" href="../assets/img/ianitor.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ianitor — IanitorPE, a Windows rescue stick you build yourself">
+<meta property="og:description" content="Windows will not start? A disk is failing? Files gone? IanitorPE boots the PC from USB and helps you get it back, or get your files off it.">
+<meta property="og:url" content="https://erlbon.github.io/ianitor/">
+<meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/ianitor-desktop-menu.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* The parts of Ianitor: small cards, one per own tool (1715A) */
+  .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 16px 0; }
+  .parts .part { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 12px 14px; color: var(--text); text-decoration: none; }
+  .parts a.part:hover { border-color: var(--card-accent, var(--accent)); }
+  .parts .part img { width: 36px; height: 36px; flex-shrink: 0; border-radius: 6px; }
+  .parts .part strong { display: block; margin-bottom: 2px; }
+  .parts .part span { color: var(--text-dim); font-size: 0.93rem; }
+  .parts .part.main { grid-column: 1 / -1; }
+  .kind { color: var(--text-dim); font-size: 0.9rem; }
+  .format-table tbody th { white-space: normal; width: 26%; }
+  .faq dt { font-weight: 600; margin-top: 14px; }
+  .faq dd { margin: 4px 0 0; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ianitor",
+  "alternateName": "IanitorPE",
+  "description": "Ianitor is a project of rescue and repair tools for Windows PCs, all open source or free. Its main part, IanitorPE, is a Windows PE rescue stick that the user builds from their own Windows ADK with Ianitor's builder. It boots a PC from USB, runs in memory, and carries tools to check disks, get files off a failing or formatted disk, repair a Windows that will not start, scan for viruses, test hardware and reinstall Windows.",
+  "url": "https://erlbon.github.io/ianitor/",
+  "codeRepository": "https://github.com/Erlbon/Ianitor",
+  "operatingSystem": "Windows 10, Windows 11 (to build); any x64 PC (to boot)",
+  "applicationCategory": "UtilitiesApplication",
+  "license": "https://opensource.org/license/mit",
+  "featureList": [
+    "A Windows PE rescue stick built on your own PC from your own ADK",
+    "A desktop (RodaPE) and a menu sorted by problem: Disks, Windows, Hardware",
+    "Disk checks and a disk hub (Disk Generalmajor), a fake drive check (Litmus) and a disk wiper (Viper)",
+    "Data rescue: copy a failing disk (Effigi), recover a formatted NTFS disk (Salvage), TestDisk-I and PhotoRec-I",
+    "Boot repair, Windows repair, Startup doctor, Virus scan (ClamAV), PEroxide dejunker, Account unlock",
+    "Hardware sensors, memory test, crash dump reader, licence key saver",
+    "Every tool open source or free"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
+  "isPartOf": { "@type": "WebSite", "name": "Erlbon", "url": "https://erlbon.github.io/" }
+}
+</script>
+</head>
+<body data-app="ianitor">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/"><img class="mark" src="../assets/img/erlbon-solid-white.svg" alt="" width="26" height="26"> Erlbon</a>
+    <nav class="crumbs"><a href="/">Home</a> / Ianitor</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="icon" src="../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
+    <div>
+      <h1>Ianitor</h1>
+      <p class="tagline" style="margin-bottom:0">Windows will not start? A disk is failing? Files gone? <strong>IanitorPE</strong> is a rescue stick that boots the PC from USB and helps you get it back, or get your files off it.</p>
+    </div>
+  </div>
+  <p>Ianitor is the project behind it: rescue and repair tools for Windows, all open source or free.</p>
+
+  <div class="btn-row">
+    <a class="btn primary" href="#get-it">Get IanitorPE</a>
+    <a class="btn secondary" href="#problems">What it can fix</a>
+    <a class="btn secondary" href="history/">History and roadmap</a>
+  </div>
+
+  <div class="screenshots">
+    <figure>
+      <img src="../assets/img/screenshots/ianitor-desktop-menu.png" alt="The IanitorPE desktop with the IanitorPE menu open on its Disks tab: tiles for Disk Generalmajor, CrystalDiskInfo, Partition Expert, TestDisk, Viper, Dossier, Effigi, Salvage and PhotoRec." width="1280" height="800">
+      <figcaption>IanitorPE: the desktop and the IanitorPE menu, on the Disks tab. (A test PC with empty disks.)</figcaption>
+    </figure>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Windows Preinstallation Environment (WinPE) is the lifeboat of the Windows OS: it gives you a command prompt and just enough Windows to run a few commands, usually for setup or troubleshooting. If WinPE is a tiny open boat with oars, IanitorPE is a small ocean-going cruiser, with practical tools for most of the moments when a normal user panics.</p>
+  <p>IanitorPE is a modern take on the classic Hiren's BootCD. You start a broken PC from the stick, and the menu asks what is wrong, not which program you want. Ianitor has one firm rule: every tool is open source, or at least free. Where an open-source tool lacks a window, a fix or a Windows build, we make it, and send what we change back to its makers (<a href="history/">history</a>).</p>
+
+  <h2 id="problems">What it can do for you</h2>
+  <p>The IanitorPE menu has three tabs: Disks, Windows and Hardware. By problem:</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>The problem</th><th>The tools</th><th>What they are</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">My PC will not start</th>
+          <td>Boot repair, Windows repair (DISM and SFC), Startup doctor, Minidump reader (why it crashed), Logs, TestDisk-I (lost partitions)</td>
+          <td><span class="kind">ours; TestDisk-I over TestDisk (open source)</span></td>
+        </tr>
+        <tr>
+          <th scope="row">A disk is failing, or acting up</th>
+          <td>Disk Generalmajor (every disk at a glance), CrystalDiskInfo (the disk's own health data), Effigi (copy it to a new disk before it dies), Litmus (is this USB stick fake?)</td>
+          <td><span class="kind">ours; CrystalDiskInfo open source; Effigi over GNU ddrescue</span></td>
+        </tr>
+        <tr>
+          <th scope="row">I deleted or formatted something</th>
+          <td>PhotoRec-I (photos and documents), Salvage (a disk formatted by mistake), TestDisk-I (a lost partition)</td>
+          <td><span class="kind">ours, over PhotoRec, RecuperaBit and TestDisk (open source)</span></td>
+        </tr>
+        <tr>
+          <th scope="row">I need my files off this PC</th>
+          <td>Dossier (file manager), Find files, Unlock BitLocker, Effigi</td>
+          <td><span class="kind">ours</span></td>
+        </tr>
+        <tr>
+          <th scope="row">It has a virus, or is full of junk</th>
+          <td>Virus scan (with undo), PEroxide dejunker, Startup doctor</td>
+          <td><span class="kind">ours, over ClamAV and BleachBit (open source)</span></td>
+        </tr>
+        <tr>
+          <th scope="row">I am locked out of Windows</th>
+          <td>Account unlock</td>
+          <td><span class="kind">ours</span></td>
+        </tr>
+        <tr>
+          <th scope="row">I want a clean Windows</th>
+          <td>Licence mover (save the PC's keys and program list first), Viper (wipe a disk), Partition Expert, Install Windows</td>
+          <td><span class="kind">ours; Partition Expert free, closed source; Windows Setup from Microsoft</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Is the hardware OK?</th>
+          <td>Hardware (parts, sensors and a stress test), Memory test</td>
+          <td><span class="kind">ours, over LibreHardwareMonitor (open source); Windows Memory Diagnostic from Microsoft</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The desktop is <strong>RodaPE</strong>, the IanitorPE build of <a href="../roda/">Roda</a>, our fork of the Cairo desktop. Wi-Fi is in its top bar.</p>
+
+  <div class="screenshots pair">
+    <figure>
+      <img src="../assets/img/screenshots/ianitor-diskgeneralmajor.png" alt="Disk Generalmajor: a card per disk with its health, size and a map of its partitions, and buttons for the disk tools." width="1280" height="800" loading="lazy">
+      <figcaption>Disk Generalmajor: every disk at a glance, and the way into the other disk tools.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/screenshots/ianitor-testdisk-i.png" alt="TestDisk-I after a search: a list of the partitions found, each with a tick box, and buttons to show their files or write them back." width="1280" height="800" loading="lazy">
+      <figcaption>TestDisk-I: TestDisk's partition search, with a window and a tick per find.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/screenshots/ianitor-bootrepair.png" alt="Boot repair: the Windows installations found on the PC and a button to rebuild their boot files." width="1280" height="800" loading="lazy">
+      <figcaption>Boot repair: rebuilds the boot files of a Windows that will not start.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/screenshots/ianitor-builder.png" alt="The Ianitor builder window: sections for this PC, the Windows source, the tools, the folders and what to make, each with a mark when ready, and a Build Ianitor button." width="1280" height="800" loading="lazy">
+      <figcaption>The builder, on your own PC: work down the page, then press Build.</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="get-it">Get IanitorPE</h2>
+  <h3 id="no-iso">Why there is no ISO to download</h3>
+  <p>IanitorPE is built on Windows PE from Microsoft's Windows ADK. The ADK's licence lets you use Windows PE to install and recover Windows, but it does not allow anyone to publish it or hand it on for others to copy. So there is no ready-made ISO: you build IanitorPE yourself, from your own copy of the ADK, with Ianitor's builder. The builder downloads the other tools from their makers while it builds, and checks every file against its known fingerprint (SHA-256).</p>
+  <p>In practice it is one window. The first build takes longest, because it downloads the ADK and the tools; later builds reuse them. The stick is yours to keep, and to rebuild when a new version comes out.</p>
+
+  <h3 id="build-it">Build it</h3>
+  <p>You need Windows 10 or 11 (x64) with administrator rights, about 20 GB free, and an internet connection for the first build. The builder installs the Windows ADK and its Windows PE add-on for you, and it can download Windows' own image from Microsoft, or use a Windows 11 ISO you already have.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="https://github.com/Erlbon/Ianitor/releases/latest">Download the builder</a>
+  </div>
+  <p>On the release page, take <strong>Source code (zip)</strong>, unzip it, and double-click <code>Start-Builder.cmd</code>. Work down the window, each line shows a mark when it is ready, and press <strong>Build Ianitor</strong>. You always get an ISO, and you can also write a USB stick. The <a href="https://github.com/Erlbon/Ianitor#readme">README</a> explains each step, Secure Boot (2011 or 2023 certificates), extra drivers, how to fetch virus signatures before you go, and how to build from git.</p>
+
+  <h2>Status</h2>
+  <p>Pre-release. Tested in virtual machines, not yet on many real PCs. Tools marked beta in the menu have not been through a real case yet. Use it on a PC you can afford to experiment with, and tell us what happens.</p>
+  <p>Each version is named by its date and that day's release number, for example <code>2026-12-05#01</code>, shown at the bottom of the IanitorPE desktop. Which tools are ready, which are in test and which are planned: <a href="history/#roadmap">the roadmap</a>.</p>
+
+  <h2>The parts of Ianitor</h2>
+  <p>Ianitor is a project of named parts. IanitorPE is the biggest by far; most of the others live inside it today, and some will also get releases of their own (<a href="history/#roadmap">roadmap</a>).</p>
+  <div class="parts">
+    <div class="part main"><img src="../assets/img/ianitor.png" alt=""><div><strong>IanitorPE</strong><span>The rescue stick: Windows PE with a desktop, a menu sorted by problem, and every tool below. Made by the Ianitor builder, on your own PC.</span></div></div>
+    <a class="part" href="../roda/"><img src="../assets/img/roda.png" alt=""><div><strong>RodaPE</strong><span>The desktop: the IanitorPE build of Roda, our fork of Cairo.</span></div></a>
+    <div class="part"><img src="../assets/img/ianitor-tools/diskgeneralmajor.png" alt=""><div><strong>Disk Generalmajor</strong><span>Every disk at a glance; opens every disk tool with the disk chosen.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/litmus.png" alt=""><div><strong>Litmus</strong><span>Is this USB stick or card really as big as it says?</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/viper.png" alt=""><div><strong>Viper</strong><span>Disk wiper.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/effigi.png" alt=""><div><strong>Effigi</strong><span>Copy a failing disk onto a new one, or to and from image files.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/salvage.png" alt=""><div><strong>Salvage</strong><span>Get the files and folders back from a disk formatted by mistake.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/testdisk-i.png" alt=""><div><strong>TestDisk-I</strong><span>Find lost partitions and make a disk start again: TestDisk with a window.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor.png" alt=""><div><strong>PhotoRec-I</strong><span>Dig photos and documents out of a damaged disk or card: PhotoRec with a window.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/bootrepair.png" alt=""><div><strong>Boot repair</strong><span>Rebuild the boot files of a Windows that will not start.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/winrepair.png" alt=""><div><strong>Windows repair</strong><span>Check and repair system files (DISM and SFC).</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/startupdoctor.png" alt=""><div><strong>Startup doctor</strong><span>Turn off what starts with Windows. You can undo it.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/virusscan.png" alt=""><div><strong>Virus scan</strong><span>Scan a Windows with ClamAV; quarantine with undo.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/peroxide.png" alt=""><div><strong>PEroxide dejunker</strong><span>Clear caches, the old Windows folder and crash files (BleachBit underneath).</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/accountunlock.png" alt=""><div><strong>Account unlock</strong><span>Remove the password of a Windows account, or unlock it.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/minidump.png" alt=""><div><strong>Minidump reader</strong><span>Why did Windows crash? Reads the blue-screen reports.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/logs.png" alt=""><div><strong>Logs</strong><span>Every log from Ianitor and the PC's Windows, in one place.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/licencemover.png" alt=""><div><strong>Licence mover</strong><span>Save the PC's keys and program list before it is reinstalled.</span></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/hardware.png" alt=""><div><strong>Hardware</strong><span>What is in the PC, its sensors and a CPU stress test.</span></div></div>
+  </div>
+
+  <h2>Why Ianitor exists</h2>
+  <p>"Ianitor" is a Latin word that means doorkeeper, from ianua (door; the god of doors is Ianus, the Latin god Janus). You might be more familiar with the modern expression Janitor, as a caretaker. That is the sense of the project here: a one-stop shop for maintenance and anti-panic tools.</p>
+  <p>My first PC was a 286, way back. I have had a long and adventurous life with dubious hardware and spectacular crashes, so I consider myself well aware of what we can and cannot do. Some of the tricks a good technician knows look like magic (like sticking a faulty HDD in the freezer to make the head unstick), and others are more tedious long runs of sector-level reads in hope of catching anything.</p>
+  <p>There are a lot of data recovery software options available, most of them highly priced. Understandable, as the panic of an irreplaceable file loss opens the wallet wide. However, there are many free tools that will do the same job, albeit more unheard of. Most of them are not user-friendly, requiring both nerves of steel and deep technological understanding to operate.</p>
+  <p>Our mission is to build better interfaces for the functions we already have in the open-source world, port utilities from Linux which do not exist for Windows, and make things self-explanatory enough that those users with a tenuous grip on the English language also will be served. Mind the gap.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Will it change my disk?</dt>
+    <dd>Only if you tell it to. Many of the operations are non-destructive: we create a copy of a disk, from which we can run other commands. Especially with delicate hardware at the end of its service life, a light touch is required. Even if we fill the utilities with caveats and warnings, this tool does not protect you from user faults.</dd>
+    <dt>What do I do about my deleted files?</dt>
+    <dd>Turn off your machine, so no processes can overwrite the disk the files are on. Boot from a USB stick like IanitorPE and start the PhotoRec-I tool to attempt to recover deleted files. Good luck.</dd>
+  </dl>
+
+  <h2>History and roadmap</h2>
+  <p>How we choose and port tools, what we have changed in other people's programs and sent back to them, how Ianitor got here, and where it is going, tool by tool: <a href="history/">History and roadmap</a>.</p>
+
+  <h2>Credits and licence</h2>
+  <p>Ianitor's own code is MIT, except the PEroxide patch set (GPL-3.0). Windows PE, DISM and the ADK come from Microsoft, from your own installation. The tools keep their own licences, listed in the builder and in <code>tools-manifest.json</code>: among them TestDisk and PhotoRec (Christophe Grenier), RecuperaBit (Andrea Lazzarotto), GNU ddrescue, GPT fdisk, ntfs-3g, qemu-img, BleachBit, ClamAV, LibreHardwareMonitor with PawnIO, CrystalDiskInfo, 7-Zip, and the Cairo desktop under Roda. Every GPL program on the stick has its source beside it.</p>
+
+  <h2>Contact</h2>
+  <p>Questions, ideas and bug reports: <a href="mailto:erlbon@proton.me">erlbon@proton.me</a>. Say which version you have (the bottom line of the desktop) and what you did. More on the <a href="/contact/">contact page</a>.</p>
+
+  <h2>More tools</h2>
+  <div class="sibling-list">
+    <a href="../together/">How they fit together</a>
+    <a href="../roda/"><img src="../assets/img/roda.png" alt="">Roda</a>
+    <a href="../dossier/"><img src="../assets/img/dossier.png" alt="">Dossier</a>
+    <a href="../pluteus/"><img src="../assets/img/pluteus.png" alt="">Pluteus</a>
+    <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">The Redactor Tools</a>
+    <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
+    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">← Back to the front page</a> · Source on <a href="https://github.com/Erlbon/Ianitor">GitHub</a> · <a href="https://opensource.org/license/mit">MIT</a> · <!-- erlbon-contact:start line --> Questions and bug reports: <a href="mailto:erlbon@proton.me">erlbon@proton.me</a> <!-- erlbon-contact:end --> · <a href="/contact/">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
