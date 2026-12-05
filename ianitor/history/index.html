@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ianitor History and Roadmap — Porting Open-Source Rescue Tools and Giving Fixes Back</title>
-<meta name="description" content="How Ianitor works with other open-source projects: which rescue tools it ports to Windows or gives a window, which fixes it sends back upstream (TestDisk, PhotoRec, ntfs-3g), how the project got here, and the roadmap of every tool.">
+<meta name="description" content="How Ianitor works with other open-source projects: which rescue tools it ports to Windows or gives an interface, which fixes it sends back upstream (TestDisk, PhotoRec, ntfs-3g), how the project got here, and the roadmap of every tool.">
 <link rel="canonical" href="https://erlbon.github.io/ianitor/history/">
 <link rel="icon" href="../../assets/img/ianitor.png" type="image/png">
 
@@ -59,7 +59,7 @@
     <li><strong>The problem is not the operating system, but the encryption.</strong> chntpw's own registry hive parser would move to Windows almost unchanged. But since Windows 10 version 1607 the password records in the SAM are encrypted with AES instead of RC4, and chntpw only knows the old layout. A real port would mean writing the AES handling ourselves, which is the hard and risky part.</li>
     <li><strong>We did not need any of it.</strong> We never want to read or set a password, only remove it. A password's record in the SAM has a length; set that length to zero, and Windows treats the account as having no password. That removes data and writes nothing encrypted, so no crypto is needed at all.</li>
   </ul>
-  <p>So instead of porting chntpw, we wrote a small tool of our own, samreset, that does only that: list the local accounts, and blank a password, unlock an account or enable it, with a few byte changes of the same length, so the hive's structure is never touched. Account unlock is its window. It never reads, decrypts or cracks a password. The limits are the same for every offline reset: a Microsoft account's password lives on Microsoft's servers (Account unlock says what to do instead), a domain account lives on the domain controller, a BitLocker drive must be unlocked first, and files encrypted with the old password (EFS) and saved passwords are lost when it is blanked.</p>
+  <p>So instead of porting chntpw, we wrote a small tool of our own, samreset, that does only that: list the local accounts, and blank a password, unlock an account or enable it, with a few byte changes of the same length, so the hive's structure is never touched. Account unlock is its interface. It never reads, decrypts or cracks a password. The limits are the same for every offline reset: a Microsoft account's password lives on Microsoft's servers (Account unlock says what to do instead), a domain account lives on the domain controller, a BitLocker drive must be unlocked first, and files encrypted with the old password (EFS) and saved passwords are lost when it is blanked.</p>
 
   <h2>What we build on, and what we changed</h2>
   <ul class="feature-list">
