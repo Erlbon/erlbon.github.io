@@ -34,16 +34,14 @@
     <img class="icon" src="../../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
     <div>
       <h1>Ianitor: history and roadmap</h1>
-      <p class="tagline" style="margin-bottom:0">How we think about other people's tools: use the best open-source program for each job, give it a window or a Windows build where it lacks one, and send what we fix back to its makers. And where each tool is going next.</p>
+      <p class="tagline" style="margin-bottom:0">How we think about other people's tools: use the best open-source program for each job, give it a graphical interface or a Windows build where it lacks one, and send what we fix back to its makers. And where each tool is going next.</p>
     </div>
   </div>
 
   <h2>How we choose a tool</h2>
   <ul class="feature-list">
-    <li><strong>Open source first.</strong> A free closed tool is used only when it clearly does the job better, or when no open-source tool does it at all. Nothing on the stick costs money.</li>
-    <li><strong>Every job has a first and a second tool</strong>, from different makers where possible, so one tool's blind spot is not the end of a rescue.</li>
-    <li><strong>Before we settle for freeware, we look at porting.</strong> If an open-source tool is good but Linux-only, or lacks a window, we ask whether a Windows build or a window of our own would close the gap.</li>
-    <li><strong>We port what Windows lets us do well,</strong> and leave alone what it does not. Reading a disk byte by byte works on Windows; getting past the storage driver's own retries on a dying disk does not, so for the worst disks a Linux rescue boot stays the better tool.</li>
+    <li><strong>Open source first.</strong> We look at the available tools. If they are decent, we use them. If they are hard to use, we add an interface. If they are Linux-only, we port them to Windows. Only when there is a functional gap we cannot close do we use a free closed tool. If its free licence differentiates between private and commercial use, we will try to develop a similar program of our own. Nothing on this stick should cost money, no matter what you use it for.</li>
+    <li><strong>We only port what makes sense,</strong> not because we can. Reading a disk byte by byte works on Windows; getting past the storage driver's own retries on a dying disk does not, so for the worst disks a Linux rescue boot stays the better tool.</li>
   </ul>
 
   <h2>What we leave alone</h2>
@@ -53,14 +51,24 @@
     <li><strong>Linux and Mac disks.</strong> IanitorPE does not read their files. Our disk tools do recognise them (ext4, ZFS, LUKS and others), so they are named on screen and not taken for empty disks that can be wiped. For their files, use a Linux rescue boot.</li>
   </ul>
 
+  <h2 id="chntpw">A port we studied and did not make: chntpw</h2>
+  <p>Every rescue disk has a way to get into a Windows whose password is forgotten. On Linux rescue disks that is chntpw, the classic offline password tool. Windows had no open-source equivalent, so chntpw for Windows was the first port we looked at, on 28 November 2026, before settling for a freeware tool.</p>
+  <p>The study found three things:</p>
+  <ul class="feature-list">
+    <li><strong>chntpw is abandoned.</strong> Its last release was in 2014, and it is documented as failing on modern Windows 10 (<a href="https://bugzilla.redhat.com/show_bug.cgi?id=1596755">Red Hat bug 1596755</a>, "chntpw no longer clears W10-1803 passwords"). No trustworthy Windows build of it exists: one recipe cross-compiles the old code, with no sign that the result was ever run.</li>
+    <li><strong>The problem is not the operating system, but the encryption.</strong> chntpw's own registry hive parser would move to Windows almost unchanged. But since Windows 10 version 1607 the password records in the SAM are encrypted with AES instead of RC4, and chntpw only knows the old layout. A real port would mean writing the AES handling ourselves, which is the hard and risky part.</li>
+    <li><strong>We did not need any of it.</strong> We never want to read or set a password, only remove it. A password's record in the SAM has a length; set that length to zero, and Windows treats the account as having no password. That removes data and writes nothing encrypted, so no crypto is needed at all.</li>
+  </ul>
+  <p>So instead of porting chntpw, we wrote a small tool of our own, samreset, that does only that: list the local accounts, and blank a password, unlock an account or enable it, with a few byte changes of the same length, so the hive's structure is never touched. Account unlock is its window. It never reads, decrypts or cracks a password. The limits are the same for every offline reset: a Microsoft account's password lives on Microsoft's servers (Account unlock says what to do instead), a domain account lives on the domain controller, a BitLocker drive must be unlocked first, and files encrypted with the old password (EFS) and saved passwords are lost when it is blanked.</p>
+
   <h2>What we build on, and what we changed</h2>
   <ul class="feature-list">
-    <li><strong>TestDisk and PhotoRec</strong> (Christophe Grenier, GPL): our own Windows build from upstream's development code, with patches for GPT disks, a status file and a stop file so our windows can show real progress, and a repair command for the MFT. <strong>TestDisk-I</strong> and <strong>PhotoRec-I</strong> are our windows over them; TestDisk itself is unchanged underneath.</li>
+    <li><strong>TestDisk and PhotoRec</strong> (Christophe Grenier, GPL): our own Windows build from upstream's development code, with patches for GPT disks, a status file and a stop file so our interfaces can show real progress, and a repair command for the MFT. <strong>TestDisk-I</strong> and <strong>PhotoRec-I</strong> are our graphical interfaces for them; TestDisk itself is unchanged underneath.</li>
     <li><strong>GNU ddrescue, GPT fdisk's sgdisk, and ntfs-3g's ntfscat and ntfscluster</strong>: Linux tools, built for Windows (with MSYS2) for <strong>Effigi</strong>, our tool for copying a failing disk to a new one. ddrescue does the copying; sgdisk writes the new disk's partition table; ntfscat and ntfscluster read which parts of an NTFS disk are in use, so only those are copied. GPT fdisk needed a small build patch, and ntfs-3g a patch to read raw Windows disks.</li>
-    <li><strong>RecuperaBit</strong> (Andrea Lazzarotto, GPL): the engine of <strong>Salvage</strong>, which rebuilds the files of a formatted NTFS disk. Used unchanged; Salvage is our window and driver around it.</li>
+    <li><strong>RecuperaBit</strong> (Andrea Lazzarotto, GPL): the engine of <strong>Salvage</strong>, which rebuilds the files of a formatted NTFS disk. Used unchanged; Salvage is our graphical interface and driver around it.</li>
     <li><strong>BleachBit</strong> (GPL): the engine of <strong>PEroxide dejunker</strong>. BleachBit's own files are unchanged; our patch set lets it clean a Windows that is not running, guarded so it never leaves that Windows' folders.</li>
     <li><strong>Cairo desktop</strong> (Apache-2.0): forked as <a href="../../roda/">Roda</a>; its build for the stick is RodaPE, the IanitorPE desktop.</li>
-    <li><strong>ClamAV, LibreHardwareMonitor with PawnIO, CrystalDiskInfo, 7-Zip, qemu-img</strong>: used unchanged, with our own windows where they had none (Virus scan, Hardware).</li>
+    <li><strong>ClamAV, LibreHardwareMonitor with PawnIO, CrystalDiskInfo, 7-Zip, qemu-img</strong>: used unchanged, with our own graphical interfaces where they had none (Virus scan, Hardware).</li>
   </ul>
   <p>Every GPL program on the stick has its complete source beside it, with our patches and build scripts.</p>
 
@@ -91,22 +99,22 @@
         <tr><th>Tool</th><th>State</th><th>A release of its own</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Disk Generalmajor</th><td>Ready</td><td></td></tr>
-        <tr><th scope="row">Litmus (fake drive check)</th><td>Ready</td><td></td></tr>
+        <tr><th scope="row">Disk Generalmajor</th><td>Ready</td><td>Not decided</td></tr>
+        <tr><th scope="row">Litmus (fake drive check)</th><td>Ready</td><td>Not decided</td></tr>
         <tr><th scope="row">TestDisk-I</th><td>In test (a test round in the virtual machine)</td><td>Planned</td></tr>
         <tr><th scope="row">PhotoRec-I</th><td>In test (a test round in the virtual machine)</td><td>Planned</td></tr>
         <tr><th scope="row">Effigi</th><td>In test (real read errors, and a timeout test)</td><td>Planned</td></tr>
-        <tr><th scope="row">Salvage</th><td>In test (a real formatted disk)</td><td></td></tr>
-        <tr><th scope="row">Viper</th><td>In test (a wipe of a scratch disk)</td><td></td></tr>
-        <tr><th scope="row">Boot repair, Windows repair, Startup doctor, Virus scan, PEroxide dejunker, Account unlock, Logs</th><td>In test (a real Windows to work on)</td><td></td></tr>
-        <tr><th scope="row">Wi-Fi</th><td>In test (a real PC with Wi-Fi)</td><td></td></tr>
-        <tr><th scope="row">Minidump reader, Licence mover, Hardware</th><td>Ready</td><td></td></tr>
+        <tr><th scope="row">Salvage</th><td>In test (a real formatted disk)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Viper</th><td>In test (a wipe of a scratch disk)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Boot repair, Windows repair, Startup doctor, Virus scan, PEroxide dejunker, Account unlock, Logs</th><td>In test (a real Windows to work on)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Wi-Fi</th><td>In test (a real PC with Wi-Fi)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Minidump reader, Licence mover, Hardware</th><td>Ready</td><td>Not decided</td></tr>
         <tr><th scope="row">RodaPE (the desktop)</th><td>Ready</td><td>Roda is its own project (<a href="../../roda/">Roda</a>)</td></tr>
         <tr><th scope="row">Dossier, Find files</th><td>Ready</td><td>Dossier is its own project (<a href="../../dossier/">Dossier</a>)</td></tr>
-        <tr><th scope="row">CrystalDiskInfo, Partition Expert, Memory test, Registry Editor, Install Windows</th><td>Ready (other makers' tools)</td><td></td></tr>
-        <tr><th scope="row">Web browser, Tailscale (reach a broken PC far away), Remote desktop, PuTTY, VNC viewer</th><td>Planned</td><td></td></tr>
+        <tr><th scope="row">CrystalDiskInfo, Partition Expert, Memory test, Registry Editor, Install Windows</th><td>Ready (other makers' tools)</td><td>No: not ours</td></tr>
+        <tr><th scope="row">Web browser, Tailscale (reach a broken PC far away), Remote desktop, PuTTY, VNC viewer</th><td>Planned (other makers' tools, to be added to the stick)</td><td>No: not ours</td></tr>
         <tr><th scope="row">Pluteus (share this PC's files with other PCs)</th><td>Planned</td><td>Pluteus is its own project (<a href="../../pluteus/">Pluteus</a>)</td></tr>
-        <tr><th scope="row">App Transfer (list the PC's programs for the new Windows), Driver installer</th><td>Planned</td><td></td></tr>
+        <tr><th scope="row">App Transfer (list the PC's programs for the new Windows), Driver installer</th><td>Planned (our own)</td><td>Not decided</td></tr>
       </tbody>
     </table>
   </div>

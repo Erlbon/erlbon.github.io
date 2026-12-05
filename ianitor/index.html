@@ -95,7 +95,7 @@
 
   <h2>What it is</h2>
   <p>Windows Preinstallation Environment (WinPE) is the lifeboat of the Windows OS: it gives you a command prompt and just enough Windows to run a few commands, usually for setup or troubleshooting. If WinPE is a tiny open boat with oars, IanitorPE is a small ocean-going cruiser, with practical tools for most of the moments when a normal user panics.</p>
-  <p>IanitorPE is a modern take on the classic Hiren's BootCD. You start a broken PC from the stick, and the menu asks what is wrong, not which program you want. Ianitor has one firm rule: every tool is open source, or at least free. Where an open-source tool lacks a window, a fix or a Windows build, we make it, and send what we change back to its makers (<a href="history/">history</a>).</p>
+  <p>IanitorPE is a modern take on the classic Hiren's BootCD. You start a broken PC from the stick, and the menu asks what is wrong, not which program you want. Ianitor has one firm rule: every tool is open source, or at least free. Where an open-source tool lacks a graphical interface, a fix or a Windows build, we make it, and send what we change back to its makers (<a href="history/">history</a>).</p>
 
   <h2 id="problems">What it can do for you</h2>
   <p>The IanitorPE menu has three tabs: Disks, Windows and Hardware. By problem:</p>
@@ -157,7 +157,7 @@
     </figure>
     <figure>
       <img src="../assets/img/screenshots/ianitor-testdisk-i.png" alt="TestDisk-I after a search: a list of the partitions found, each with a tick box, and buttons to show their files or write them back." width="1280" height="800" loading="lazy">
-      <figcaption>TestDisk-I: TestDisk's partition search, with a window and a tick per find.</figcaption>
+      <figcaption>TestDisk-I: TestDisk's partition search, with a graphical interface and a tick per find.</figcaption>
     </figure>
     <figure>
       <img src="../assets/img/screenshots/ianitor-bootrepair.png" alt="Boot repair: the Windows installations found on the PC and a button to rebuild their boot files." width="1280" height="800" loading="lazy">
@@ -200,14 +200,14 @@
     <div class="part main"><img src="../assets/img/ianitor-tools/diskgeneralmajor.png" alt=""><div><strong>Disk Generalmajor</strong><span>Every disk at a glance, partitions and chkdsk, and the way into the tools below.</span><small class="engine">Engine: our own, with Windows' own disk tools and chkdsk.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/effigi.png" alt=""><div><strong>Effigi</strong><span>"Copy to a new disk": copy a failing disk onto a new one, or to and from image files.</span><small class="engine">Engine: GNU ddrescue <span class="ported">ported</span>, GPT fdisk's sgdisk <span class="ported">ported</span>, ntfs-3g's ntfscat and ntfscluster <span class="ported">ported</span>; qemu-img for image files.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/litmus.png" alt=""><div><strong>Litmus</strong><span>"Fake drive check", on USB sticks and cards: is it really as big as it says?</span><small class="engine">Engine: our own, using the method of f3 (Fight Flash Fraud).</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/testdisk-i.png" alt=""><div><strong>TestDisk-I</strong><span>"Find lost partitions": TestDisk with a window; also makes a disk start again.</span><small class="engine">Engine: TestDisk (Christophe Grenier), our build with our patches.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/testdisk-i.png" alt=""><div><strong>TestDisk-I</strong><span>"Find lost partitions": TestDisk with a graphical interface; also makes a disk start again.</span><small class="engine">Engine: TestDisk (Christophe Grenier), our build with our patches.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/salvage.png" alt=""><div><strong>Salvage</strong><span>"Recover formatted disk": the files and folders back from a disk formatted by mistake.</span><small class="engine">Engine: RecuperaBit (Andrea Lazzarotto); PhotoRec as the second try.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/viper.png" alt=""><div><strong>Viper</strong><span>"Wipe this disk": a disk wiper that first shows what is really on the disk, Linux and ZFS disks included.</span><small class="engine">Engine: our own.</small></div></div>
   </div>
 
   <h3>The other tools</h3>
   <div class="parts">
-    <div class="part"><img src="../assets/img/ianitor.png" alt=""><div><strong>PhotoRec-I</strong><span>Dig photos and documents out of a damaged disk or card: PhotoRec with a window.</span><small class="engine">Engine: PhotoRec (Christophe Grenier), our build with our patches.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor.png" alt=""><div><strong>PhotoRec-I</strong><span>Dig photos and documents out of a damaged disk or card: PhotoRec with a graphical interface.</span><small class="engine">Engine: PhotoRec (Christophe Grenier), our build with our patches.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/bootrepair.png" alt=""><div><strong>Boot repair</strong><span>Rebuild the boot files of a Windows that will not start.</span><small class="engine">Engine: Windows' own bcdboot, bootrec and chkdsk.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/winrepair.png" alt=""><div><strong>Windows repair</strong><span>Check and repair system files (DISM and SFC).</span><small class="engine">Engine: Windows' own DISM and SFC.</small></div></div>
     <div class="part"><img src="../assets/img/ianitor-tools/startupdoctor.png" alt=""><div><strong>Startup doctor</strong><span>Turn off what starts with Windows. You can undo it.</span><small class="engine">Engine: our own.</small></div></div>
