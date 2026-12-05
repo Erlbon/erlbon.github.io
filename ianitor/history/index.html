@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ianitor History and Roadmap — Porting Open-Source Rescue Tools and Giving Fixes Back</title>
+<meta name="description" content="How Ianitor works with other open-source projects: which rescue tools it ports to Windows or gives a window, which fixes it sends back upstream (TestDisk, PhotoRec, ntfs-3g), how the project got here, and the roadmap of every tool.">
+<link rel="canonical" href="https://erlbon.github.io/ianitor/history/">
+<link rel="icon" href="../../assets/img/ianitor.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ianitor history and roadmap: porting open-source rescue tools and giving fixes back">
+<meta property="og:description" content="Which tools Ianitor ports or builds on, what it changes, and which fixes it has sent back to their makers.">
+<meta property="og:url" content="https://erlbon.github.io/ianitor/history/">
+<meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/ianitor-desktop-menu.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .format-table tbody th { white-space: normal; width: 45%; }
+</style>
+</head>
+<body data-app="ianitor">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/"><img class="mark" src="../../assets/img/erlbon-solid-white.svg" alt="" width="26" height="26"> Erlbon</a>
+    <nav class="crumbs"><a href="/">Home</a> / <a href="../">Ianitor</a> / History and roadmap</nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="icon" src="../../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
+    <div>
+      <h1>Ianitor: history and roadmap</h1>
+      <p class="tagline" style="margin-bottom:0">How we think about other people's tools: use the best open-source program for each job, give it a window or a Windows build where it lacks one, and send what we fix back to its makers. And where each tool is going next.</p>
+    </div>
+  </div>
+
+  <h2>How we choose a tool</h2>
+  <ul class="feature-list">
+    <li><strong>Open source first.</strong> A free closed tool is used only when it clearly does the job better, or when no open-source tool does it at all. Nothing on the stick costs money.</li>
+    <li><strong>Every job has a first and a second tool</strong>, from different makers where possible, so one tool's blind spot is not the end of a rescue.</li>
+    <li><strong>Before we settle for freeware, we look at porting.</strong> If an open-source tool is good but Linux-only, or lacks a window, we ask whether a Windows build or a window of our own would close the gap.</li>
+    <li><strong>We port what Windows lets us do well,</strong> and leave alone what it does not. Reading a disk byte by byte works on Windows; getting past the storage driver's own retries on a dying disk does not, so for the worst disks a Linux rescue boot stays the better tool.</li>
+  </ul>
+
+  <h2>What we leave alone</h2>
+  <p>The cases where we decided not to port show the thinking as well as the ports do.</p>
+  <ul class="feature-list">
+    <li><strong>The worst dying disks.</strong> Effigi copies a failing disk with GNU ddrescue, built for Windows. But on Windows the storage driver retries a bad sector on its own before ddrescue sees the error, and that wears a dying disk further. A Linux rescue system gives more control over that. So for a disk that is close to the end, a Linux rescue boot stays the better tool, and we say so rather than pretend.</li>
+    <li><strong>Linux and Mac disks.</strong> IanitorPE does not read their files. Our disk tools do recognise them (ext4, ZFS, LUKS and others), so they are named on screen and not taken for empty disks that can be wiped. For their files, use a Linux rescue boot.</li>
+  </ul>
+
+  <h2>What we build on, and what we changed</h2>
+  <ul class="feature-list">
+    <li><strong>TestDisk and PhotoRec</strong> (Christophe Grenier, GPL): our own Windows build from upstream's development code, with patches for GPT disks, a status file and a stop file so our windows can show real progress, and a repair command for the MFT. <strong>TestDisk-I</strong> and <strong>PhotoRec-I</strong> are our windows over them; TestDisk itself is unchanged underneath.</li>
+    <li><strong>GNU ddrescue, GPT fdisk and ntfs-3g's ntfsclone and ntfsresize</strong>: Linux tools, built for Windows for <strong>Effigi</strong>, our tool for copying a failing disk to a new one. ntfs-3g needed a patch to read and write raw Windows disks.</li>
+    <li><strong>RecuperaBit</strong> (Andrea Lazzarotto, GPL): the engine of <strong>Salvage</strong>, which rebuilds the files of a formatted NTFS disk. Used unchanged; Salvage is our window and driver around it.</li>
+    <li><strong>BleachBit</strong> (GPL): the engine of <strong>PEroxide dejunker</strong>. BleachBit's own files are unchanged; our patch set lets it clean a Windows that is not running, guarded so it never leaves that Windows' folders.</li>
+    <li><strong>Cairo desktop</strong> (Apache-2.0): forked as <a href="../../roda/">Roda</a>; its build for the stick is RodaPE, the IanitorPE desktop.</li>
+    <li><strong>ClamAV, LibreHardwareMonitor with PawnIO, CrystalDiskInfo, 7-Zip, qemu-img</strong>: used unchanged, with our own windows where they had none (Virus scan, Hardware).</li>
+  </ul>
+  <p>Every GPL program on the stick has its complete source beside it, with our patches and build scripts.</p>
+
+  <h2>Fixes we sent back</h2>
+  <p>When we find a bug in someone else's program, we report it upstream with a test case, and offer our patch.</p>
+  <ul class="feature-list">
+    <li>TestDisk: <a href="https://github.com/cgsecurity/testdisk/issues/221">a swapped libuuid check in the build gives new GPT entries a zero GUID</a> (issue 221).</li>
+    <li>PhotoRec: <a href="https://github.com/cgsecurity/testdisk/issues/222">a wrong position in the JSON log at the end of a pass</a> (issue 222).</li>
+    <li>PhotoRec: <a href="https://github.com/cgsecurity/testdisk/issues/223">"/cmd resume" and "/logname" refused as the last arguments</a> (issue 223).</li>
+    <li>PhotoRec: our test results on <a href="https://github.com/cgsecurity/testdisk/issues/134">resuming a session from a path with spaces</a> (issue 134), and on <a href="https://github.com/cgsecurity/testdisk/pull/214">the minimum picture size filter</a> (pull request 214, which we also ship).</li>
+    <li>TestDisk: <a href="https://github.com/cgsecurity/testdisk/issues/224">on a GPT disk, an NTFS boot sector is also read as its own backup, so a "phantom" partition overlaps the real one and both are left out</a> (issue 224, with our patch).</li>
+    <li>ntfs-3g: <a href="https://github.com/tuxera/ntfs-3g/issues/241">raw Windows disks fail under Cygwin/MSYS2</a> (issue 241).</li>
+  </ul>
+
+  <h2>How Ianitor got here</h2>
+  <ul class="feature-list">
+    <li><strong>November 2026.</strong> Hiren's BootCD PE had its last release in March 2024, on media whose Secure Boot signature is being revoked. Ianitor started as a maintained replacement. The first bootable IanitorPE ran on 28 November, on plain Windows PE from the ADK.</li>
+    <li><strong>Late November and early December.</strong> Our own tools replaced the single-purpose utilities one by one, the menu was sorted by problem, and the Cairo desktop became Roda.</li>
+    <li><strong>4-5 December.</strong> The disk tools came together under Disk Generalmajor, with our builds of TestDisk and PhotoRec, Effigi and Salvage. The first reports went upstream.</li>
+    <li><strong>5 December 2026.</strong> The first tagged version, <code>2026-12-05#01</code>.</li>
+  </ul>
+
+  <h2 id="roadmap">Where it is going</h2>
+  <p>Every tool, and where it stands. <strong>Ready</strong>: works, and has been through our tests. <strong>In test</strong>: marked beta in the menu, because it has not yet met a real case (what it still needs is in brackets). <strong>Planned</strong>: decided, not built yet; these are hidden from the menu in a normal build. This table is updated at each release.</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>Tool</th><th>State</th><th>A release of its own</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Disk Generalmajor</th><td>Ready</td><td></td></tr>
+        <tr><th scope="row">Litmus (fake drive check)</th><td>Ready</td><td></td></tr>
+        <tr><th scope="row">TestDisk-I</th><td>In test (a test round in the virtual machine)</td><td>Planned</td></tr>
+        <tr><th scope="row">PhotoRec-I</th><td>In test (a test round in the virtual machine)</td><td>Planned</td></tr>
+        <tr><th scope="row">Effigi</th><td>In test (real read errors, and a timeout test)</td><td>Planned</td></tr>
+        <tr><th scope="row">Salvage</th><td>In test (a real formatted disk)</td><td></td></tr>
+        <tr><th scope="row">Viper</th><td>In test (a wipe of a scratch disk)</td><td></td></tr>
+        <tr><th scope="row">Boot repair, Windows repair, Startup doctor, Virus scan, PEroxide dejunker, Account unlock, Logs</th><td>In test (a real Windows to work on)</td><td></td></tr>
+        <tr><th scope="row">Wi-Fi</th><td>In test (a real PC with Wi-Fi)</td><td></td></tr>
+        <tr><th scope="row">Minidump reader, Licence mover, Hardware</th><td>Ready</td><td></td></tr>
+        <tr><th scope="row">RodaPE (the desktop)</th><td>Ready</td><td>Roda is its own project (<a href="../../roda/">Roda</a>)</td></tr>
+        <tr><th scope="row">Dossier, Find files</th><td>Ready</td><td>Dossier is its own project (<a href="../../dossier/">Dossier</a>)</td></tr>
+        <tr><th scope="row">CrystalDiskInfo, Partition Expert, Memory test, Registry Editor, Install Windows</th><td>Ready (other makers' tools)</td><td></td></tr>
+        <tr><th scope="row">Web browser, Tailscale (reach a broken PC far away), Remote desktop, PuTTY, VNC viewer</th><td>Planned</td><td></td></tr>
+        <tr><th scope="row">Pluteus (share this PC's files with other PCs)</th><td>Planned</td><td>Pluteus is its own project (<a href="../../pluteus/">Pluteus</a>)</td></tr>
+        <tr><th scope="row">App Transfer (list the PC's programs for the new Windows), Driver installer</th><td>Planned</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Also planned: a tools release on GitHub, so the builder can fetch our own builds (TestDisk-I, Effigi's Linux tools and the others) instead of needing them on the builder's PC.</p>
+
+  <p><a href="../">← Back to Ianitor</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">← Back to the front page</a> · Source on <a href="https://github.com/Erlbon/Ianitor">GitHub</a> · <a href="https://opensource.org/license/mit">MIT</a> · <!-- erlbon-contact:start line --> Questions and bug reports: <a href="mailto:erlbon@proton.me">erlbon@proton.me</a> <!-- erlbon-contact:end --> · <a href="/contact/">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
