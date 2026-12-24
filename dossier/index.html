@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dossier — A Free Dual-Pane File Manager for Windows, macOS and Linux with SFTP, WebDAV, FTP and Archives as Folders</title>
-<meta name="description" content="Dossier is a free, open-source dual-pane file manager for Windows, macOS and Linux: two panels with tabs, one shared selection, safe planned copies and moves, archives and servers (SFTP, SCP, WebDAV, FTP, OPDS, Subsonic, Tailscale) shown as folders, a viewer, search, duplicates, compare and synchronize, and a command line.">
+<meta name="description" content="Dossier is a free, open-source file manager with two panels for Windows, macOS and Linux. It shows archives, servers and Tailscale devices as folders, and has a command line.">
 <link rel="canonical" href="https://erlbon.github.io/dossier/">
 <link rel="icon" href="../assets/img/dossier.png" type="image/png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dossier — A Free Dual-Pane File Manager for Windows, macOS and Linux">
-<meta property="og:description" content="Two panels, one selection, safe planned changes, and archives and servers as folders. Free and open source.">
+<meta property="og:description" content="A file manager with two panels that shows archives and servers as folders. Free and open source.">
 <meta property="og:url" content="https://erlbon.github.io/dossier/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/dossier-main-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,27 +22,31 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Dossier",
-  "description": "A free, open-source dual-pane file manager for Windows, macOS and Linux. Two panels with tabs and one shared selection, planned and confirmed copies, moves and deletes, archives and servers shown as folders, a viewer and editor, search, duplicate finder, compare and synchronize, a command line and a local MCP server.",
+  "description": "A free, open-source dual-pane file manager for Windows, macOS and Linux. It shows archives and servers as folders. It has a viewer, an editor, search, a duplicate finder, folder compare and synchronize, a command line and a local MCP server.",
   "url": "https://erlbon.github.io/dossier/",
   "downloadUrl": "https://github.com/Erlbon/dossier/releases/latest",
   "codeRepository": "https://github.com/Erlbon/dossier",
   "operatingSystem": "Windows 10, Windows 11, macOS (Apple silicon), Linux (x86_64)",
   "applicationCategory": "UtilitiesApplication",
-  "softwareVersion": "0.8",
+  "softwareVersion": "0.17",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "screenshot": "https://erlbon.github.io/assets/img/screenshots/dossier-main-dark.jpg",
   "featureList": [
-    "Two panels with tabs, one selection shared by both, F-key bar and command line",
-    "Every copy, move, rename and delete is planned and shown first; a name that is taken is asked about; copies can be verified",
-    "Archives shown as folders: zip and 7z built in, RAR, ISO, tar and more through 7-Zip or NanaZip; change a zip in place, pack, unpack and convert",
-    "SFTP, SCP, WebDAV, FTP and FTPS servers as folders, read-only by default; OPDS book catalogues and Subsonic music servers (read-only)",
-    "Home page with drives, places, pinned folders, network shares, servers and the devices of a Tailscale network",
-    "Search, duplicate finder, compare and synchronize, batch rename, checksums, saved selections, folder sizes with each item's share",
-    "A stopped copy can be finished: only what is missing or changed is copied; a server connection that drops mid-copy is made again from the saved login",
-    "Viewer for text, pictures with EXIF, SVG drawings, hex and Markdown; editor; thumbnails with the covers of comics, films and PDFs; tags inside music, comic and video files shown as columns",
-    "Folder notes shown under the listing and folder layouts that remember how each folder is shown",
-    "Command line in the same program with --dry-run and --json, and a local MCP server for AI assistants that only proposes changes you approve",
-    "Light, dark or system colour scheme; the programs bar, the function key bar and the command line can be dragged where you want them"
+    "Two panels with tabs, F-key bar and command line; or Explorer mode with one panel and a folder tree",
+    "Asks about each name that is taken; deleted and replaced files go to the Recycle Bin on drives that have one",
+    "Copies can be verified, paused and continued",
+    "Archives shown as folders: zip and 7z built in, RAR, ISO, tar and more through 7-Zip or NanaZip",
+    "SFTP, SCP, WebDAV, FTP, FTPS and Google Drive as folders, read-only by default",
+    "OPDS book catalogues and Subsonic music servers as read-only folders",
+    "Home page with drives, places, network shares, servers and the devices of a Tailscale network",
+    "Search, duplicate finder, compare and synchronize, batch rename, checksums, folder sizes and Space map",
+    "Health check for damaged zips, empty files, bad names and junk files",
+    "Viewer for text, pictures, PDF, documents, spreadsheets, Markdown and hex, and a text editor",
+    "Thumbnails of comics, films and PDF files, and columns with the tags inside music, comic and video files",
+    "Folder notes shown below the files",
+    "Command line in the same program with --dry-run and --json",
+    "Local MCP server for AI assistants, off by default",
+    "Light, dark and metal themes"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
@@ -64,72 +68,162 @@
     <img class="icon" src="../assets/img/dossier.png" alt="Dossier icon" width="72" height="72">
     <div>
       <h1>Dossier</h1>
-      <p class="tagline" style="margin-bottom:0">A dual-pane file manager for Windows, macOS and Linux, for people with servers and a tailnet. A plan before every change, servers and your Tailscale devices as ordinary folders, notes inside folders, and an AI assistant that only proposes. Everything built in, no plugins.</p>
+      <p class="tagline" style="margin-bottom:0">A dual-pane file manager for Windows, macOS and Linux. It shows servers, archives and your Tailscale devices as ordinary folders, and asks before it replaces a file. Everything is built in, so you need no plugins.</p>
     </div>
   </div>
 
   <div class="btn-row">
     <a class="btn primary" href="https://github.com/Erlbon/dossier/releases/latest">Download for Windows, macOS or Linux</a>
     <a class="btn secondary" href="https://github.com/Erlbon/dossier">Source on GitHub</a>
-    <a class="btn secondary" href="https://github.com/Erlbon/dossier/blob/main/CHANGELOG.md">What changed, build by build</a>
+    <a class="btn secondary" href="https://github.com/Erlbon/dossier/blob/main/CHANGELOG.md">What changed</a>
   </div>
-  <p class="note">On Windows, <code>dossier-setup.exe</code> installs it for you alone and starts in under a second, or take the one-file <code>dossier.exe</code>, nothing to install. For a Mac with Apple silicon there is a zip, for Linux a tar.gz. Free, GPL-3.0-or-later.</p>
+  <p class="note">Version 0.17. For Windows there is an installer and a one-file program, for a Mac with Apple silicon a zip, and for Linux a tar.gz. Free, GPL-3.0-or-later.</p>
 
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/dossier-main-dark.jpg" alt="Dossier's main window in the dark scheme: two folder panels side by side, the left one showing a photo folder with two pictures marked and a folder note under the list, the programs bar above, the command line and the F2 to F8 key bar below." width="2415" height="1400">
-      <figcaption>Two panels, one selection (the marked pictures), a Markdown note under the listing, the programs bar and the F-key bar.</figcaption>
+      <img src="../assets/img/screenshots/dossier-main-dark.jpg" alt="The main window of Dossier with the dark theme. Two folder panels are side by side. The left panel shows a photo folder with two marked pictures and a folder note. The key bar, F2 to F8, is at the bottom." width="2415" height="1400">
+      <figcaption>Two panels, with two marked pictures and a Markdown note below the files.</figcaption>
     </figure>
     <div class="screenshots pair">
       <figure>
-        <img src="../assets/img/screenshots/dossier-main-light.jpg" alt="The same window in the light scheme." width="2415" height="1400" loading="lazy">
-        <figcaption>The light scheme (or follow the system).</figcaption>
+        <img src="../assets/img/screenshots/dossier-main-light.jpg" alt="The same window with the light theme." width="2415" height="1400" loading="lazy">
+        <figcaption>The light theme. Dossier can also follow the theme of your system.</figcaption>
       </figure>
       <figure>
-        <img src="../assets/img/screenshots/dossier-home-dark.jpg" alt="Dossier's Home page: local drives, places, pinned folders, network shares, servers and devices of a Tailscale network, each with a coloured light." width="2415" height="1750" loading="lazy">
+        <img src="../assets/img/screenshots/dossier-home-dark.jpg" alt="The Home page of Dossier: drives, places, pinned folders, network shares, servers and the devices of a Tailscale network. Each one has a coloured light." width="2415" height="1750" loading="lazy">
         <figcaption>The Home page: drives, places, pinned folders, servers and your Tailscale devices.</figcaption>
       </figure>
     </div>
   </div>
 
+  <h2>What happens to your files</h2>
+  <p><strong>Warning:</strong> Make a backup of important files before you use Dossier on them. Servers, network drives, and USB sticks and memory cards on Windows have no Recycle Bin. There, deleted and replaced files are gone for good.</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>What you do</th><th>What happens</th><th>Undo (Ctrl+Z)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Delete</th>
+          <td>Dossier asks first. The file goes to the Recycle Bin (the Trash on Linux and macOS), if the drive has one.</td>
+          <td>No. Restore the file from the Recycle Bin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Replace a file</th>
+          <td>Dossier asks what to do with each name that is taken. The old file goes to the Recycle Bin, if the drive has one.</td>
+          <td>No. Restore the file from the Recycle Bin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Copy</th>
+          <td>The original does not change.</td>
+          <td>No.</td>
+        </tr>
+        <tr>
+          <th scope="row">Move on the same drive, rename, new folder</th>
+          <td>Only the place or the name changes.</td>
+          <td>Yes.</td>
+        </tr>
+        <tr>
+          <th scope="row">Move to another drive</th>
+          <td>Dossier copies the file first, and then removes the original.</td>
+          <td>No.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Warning:</strong> Look at both panels before you press <strong>F5</strong> (copy) or <strong>F6</strong> (move), or before you drop files. These start at once. Dossier asks only about names that are taken, and before it replaces files for good. Press Ctrl+F5 or Ctrl+F6 to see a box with the destination first.</p>
+  <p>The page <a href="https://github.com/Erlbon/dossier/blob/main/docs/files-and-undo.md">What happens to your files</a> has the details.</p>
+
   <h2>What it does</h2>
   <ul class="feature-list">
-    <li><strong>Two panels, tabs, one selection.</strong> Mark files in either panel; a command works on the marks of the panel you start it from. F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete, drag and drop, and the clipboard.</li>
-    <li><strong>Changes are planned first.</strong> Every copy, move, rename and delete is worked out and shown before it happens. A name that is already taken is asked about, per file. Copies can be read back and compared, and a copy that stopped can be finished: only what is missing or changed is copied, with no questions. A big file goes on where it stopped, between disks and to or from SFTP, SCP and FTP servers. The copy box shows a bar for the file as well as for the whole job, with Pause and Cancel. Renames and same-drive moves can be undone; deletes go to the recycle bin (not on a network drive or a server, which say so).</li>
-    <li><strong>Archives as folders.</strong> Open a zip, 7z, RAR and most other archives like a folder (zip and 7z with nothing else installed); change a zip in place, pack, unpack, and convert other archives to zip.</li>
-    <li><strong>Servers as folders.</strong> SFTP, SCP (for servers with a shell but no SFTP), WebDAV (Nextcloud, a NAS), FTP and FTPS. Open <strong>OPDS book catalogues</strong> (Calibre, Calibre-Web, Kavita, Komga) and <strong>Subsonic music servers</strong> (Navidrome, Airsonic) as read-only folders and copy a book or a track out. Servers are read-only until you switch writing on; host keys and certificates are shown and pinned; passwords go to the system&rsquo;s password store only if you ask. A connection that drops in the middle of a copy is made again from the saved login, and the copy carries on.</li>
-    <li><strong>A Home page</strong> with your drives (a light says whether each one answers), places, pinned folders, network shares, servers, and the devices of your <strong>Tailscale</strong> network, read from the Tailscale program you already run.</li>
-    <li><strong>Search, find duplicates, compare and synchronize, batch rename, checksums, saved selections, folder sizes</strong> (with each item&rsquo;s share of the folder), <strong>a folder tree</strong>, and a log of a big copy saved as a table when you ask for it.</li>
-    <li><strong>A viewer</strong> for text (any size and encoding, column selection), pictures with their EXIF, SVG drawings (sharp at any zoom), hex, and rendered Markdown, with the mouse wheel stepping through the pictures of a folder; <strong>thumbnails</strong> that show the cover of a comic (zip, RAR, 7z or tar), a film (MKV or MP4) or a PDF; <strong>an editor</strong>; and <strong>columns and a Properties box</strong> that show the tags inside music, comic and video files, plus tags you put on files yourself.</li>
-    <li><strong>Folder notes</strong> (<code>README.md</code>, <code>about.md</code>) shown under the listing like a repository page, and <strong>folder layouts</strong> that remember how each folder is shown.</li>
-    <li><strong>Your look.</strong> Light, dark or the system&rsquo;s scheme, two icon sets or your own, fonts, bold on or off, and the programs bar, the function key bar and the command line can each be dragged to the top or the bottom.</li>
+    <li><strong>Two panels with tabs.</strong> Mark files in one panel, and copy or move them to the other. F3 views, F4 edits, F5 copies, F6 moves, F7 makes a folder and F8 deletes.</li>
+    <li><strong>Explorer mode</strong> shows one panel with a folder tree, if you do not want two panels.</li>
+    <li><strong>Careful copies.</strong> Dossier can read each copy back and compare it. If a copy stopped, it copies only what is missing or changed. You can pause and cancel a copy.</li>
+    <li><strong>Archives as folders.</strong> Dossier opens zip and 7z files by itself. It opens RAR, ISO, tar and other archives through 7-Zip or NanaZip. It can change zip files, pack, unpack and convert.</li>
+    <li><strong>Servers as folders.</strong> SFTP, SCP, WebDAV (Nextcloud, a NAS), FTP, FTPS and Google Drive. A new server is read-only until you change that in its settings.</li>
+    <li><strong>Catalogues as folders.</strong> OPDS book catalogues (Calibre-Web, Kavita, Komga) and Subsonic music servers (Navidrome, Airsonic) are read-only. You can copy a book or a track from them.</li>
+    <li><strong>Home page.</strong> It shows your drives, folders, network shares, servers and the devices of your <strong>Tailscale</strong> network.</li>
+    <li><strong>Find and compare.</strong> Search, find duplicate files, compare two folders, make checksums, and see how large each folder is. The Space map shows what fills a drive.</li>
+    <li><strong>Batch rename</strong> shows all the new names first.</li>
+    <li><strong>Health check</strong> finds damaged zips, empty files, bad names and junk files.</li>
+    <li><strong>Viewer</strong> for text, pictures, PDF, documents, spreadsheets, Markdown and hex. Thumbnails show the covers of comics, films and PDF files.</li>
+    <li><strong>Editor</strong> for text files.</li>
+    <li><strong>Tags.</strong> Columns show the tags in music, comics, video and photos. You can change the tags of music and comics, and give files tags of your own.</li>
+    <li><strong>Folder notes.</strong> The <code>README.md</code> or <code>about.md</code> of a folder shows below its files.</li>
+    <li><strong>Your look.</strong> Choose a light or a dark theme, the icons and the fonts, and move the bars to the top or the bottom.</li>
   </ul>
+  <p><strong>Warning:</strong> Check the direction before you press <strong>Synchronize</strong>. The two choices that make one side the same as the other delete all the files that are only on that side. On a drive without a Recycle Bin, those files are gone for good.</p>
 
   <h2>Command line and AI assistants</h2>
-  <p>The same program runs from a terminal, a batch file or Task Scheduler. <code>--dry-run</code> shows what would happen, <code>--json</code> gives output for scripts, nothing is overwritten unless you say so, and what is deleted goes to the recycle bin.</p>
+  <p>The same program also runs from a terminal, a batch file or Task Scheduler. <code>--json</code> gives output for scripts. If a name is taken, a copy or a move skips that file, unless you choose something else.</p>
+  <p><strong>Warning:</strong> Use <code>--dry-run</code> first with a command that changes files. It shows the plan and changes nothing. Without it, the command asks no question. Deleted files go to the Recycle Bin, but on a drive without one they are gone for good.</p>
   <pre class="cli-example"><code>dossier find D:\Photos --name "*.jpg" --min-size 5M --newer 2024-01-01 --json -o big.json
 dossier dups D:\Photos E:\Backup --keep oldest --delete --dry-run
 dossier compare D:\Music E:\Music --sync update_right --dry-run
-dossier copy D:\Music\*.flac E:\Music --on-conflict newer --verify
+dossier copy D:\Music\*.flac E:\Music --on-conflict newer --verify --dry-run
 dossier checksum D:\Archive\* &gt; sums.txt</code></pre>
-  <p>Commands: <code>ls</code>, <code>info</code>, <code>find</code>, <code>checksum</code>, <code>copy</code>, <code>move</code>, <code>delete</code>, <code>dups</code>, <code>compare</code>, <code>check</code>, <code>tag</code>, <code>touch</code>, <code>link</code>. See the <a href="https://github.com/Erlbon/dossier/blob/main/docs/cli.md">command line guide</a>.</p>
-  <p><code>dossier mcp</code> starts a local <strong>MCP server</strong> so an AI assistant such as Claude can look at the folders you list and propose changes. It is off until you switch it on in Settings, sees only the folders you allow, and every change it proposes is shown to you in words and runs only when you press Run in the window. If you allow it, it can also carry out its own plans while you are away (started from your phone, say): inside the folders you listed, never overwriting, never deleting for good, and listed for you afterwards. See the <a href="https://github.com/Erlbon/dossier/blob/main/docs/assistant.md">assistant guide</a>.</p>
+  <p>Commands: <code>ls</code>, <code>info</code>, <code>find</code>, <code>checksum</code>, <code>copy</code>, <code>move</code>, <code>delete</code>, <code>dups</code>, <code>compare</code>, <code>check</code>, <code>tag</code>, <code>touch</code>, <code>link</code>. The <a href="https://github.com/Erlbon/dossier/blob/main/docs/cli.md">command line guide</a> describes each one.</p>
+  <p><code>dossier mcp</code> starts a local <strong>MCP server</strong>. An AI assistant can then look at your files and propose changes:</p>
+  <ul class="feature-list">
+    <li>It is off until you switch it on in <strong>Settings &gt; Assistant Access</strong>.</li>
+    <li>The assistant sees only the folders that you list.</li>
+    <li>It cannot change files until you allow that with a separate switch.</li>
+    <li>You see each change in words. It runs only when you press <strong>Run</strong>.</li>
+    <li>With one more switch, the assistant carries out its plans without a question. It then never overwrites a file. A delete without a Recycle Bin still waits for you.</li>
+  </ul>
+  <p>See the <a href="https://github.com/Erlbon/dossier/blob/main/docs/assistant.md">assistant guide</a>.</p>
 
   <h2>Install</h2>
-  <p>From the <a href="https://github.com/Erlbon/dossier/releases/latest">latest release</a>: <code>dossier-setup.exe</code> installs Dossier for you alone (no administrator rights, a Start menu entry, a clean uninstall, <code>/VERYSILENT</code> for a silent install) and starts in under a second. <code>dossier.exe</code> is the same program as one file to put anywhere; it takes about three seconds to start. Either way it keeps its settings in your user profile in a plain <code>dossier.ini</code>, never in the registry, and Help &gt; Check for Updates keeps it up to date: every file is checked against the release&rsquo;s own list of sizes and checksums, and if a copy cannot update itself it says why. Windows 10 or 11. Neither file is code-signed, so Windows SmartScreen may ask the first time.</p>
-  <p>For macOS (Apple silicon) and Linux (x86_64), the same release has <code>dossier-mac-arm64-&lt;build&gt;.zip</code> and <code>dossier-linux-x86_64-&lt;build&gt;.tar.gz</code>. These two do not update themselves yet: download the new one from the release page.</p>
-  <p>To run it from source: <code>git clone https://github.com/Erlbon/dossier</code>, <code>python -m pip install -r requirements.txt</code>, <code>python -m dossier</code> (Python 3.10 or newer).</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>System</th><th>File</th><th>What it is</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Windows 10 or 11</th>
+          <td><code>dossier-setup.exe</code></td>
+          <td>The installer. It installs Dossier for you alone and needs no administrator rights.</td>
+        </tr>
+        <tr>
+          <th scope="row">Windows 10 or 11</th>
+          <td><code>dossier.exe</code></td>
+          <td>The whole program in one file, with nothing to install. It takes about three seconds to start.</td>
+        </tr>
+        <tr>
+          <th scope="row">macOS (Apple silicon)</th>
+          <td><code>dossier-mac-arm64-&lt;build&gt;.zip</code></td>
+          <td>The file <code>How to open Dossier.txt</code> in the zip shows how to open it the first time.</td>
+        </tr>
+        <tr>
+          <th scope="row">Linux (x86_64)</th>
+          <td><code>dossier-linux-x86_64-&lt;build&gt;.tar.gz</code></td>
+          <td>Unpack it, then start <code>./dossier/dossier</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All the files are in the <a href="https://github.com/Erlbon/dossier/releases/latest">latest release</a>.</p>
+  <ul class="feature-list">
+    <li><strong>Windows</strong>: Dossier is not signed, so Windows SmartScreen can stop it the first time. Press <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+    <li><strong>Updates on Windows</strong>: <strong>Help &gt; Check for Updates</strong> downloads the new version, checks it and installs it.</li>
+    <li><strong>Updates on macOS and Linux</strong>: download the new file from the release page.</li>
+    <li>On Windows, the settings are in a file <code>dossier.ini</code> in your user profile, not in the registry.</li>
+    <li>To run Dossier from source, read the <a href="https://github.com/Erlbon/dossier/blob/main/docs/DEVELOPING.md">developer page</a>.</li>
+  </ul>
 
   <h2>Things to know</h2>
   <ul class="feature-list">
-    <li>The servers (SFTP, SCP, WebDAV, FTP, OPDS, Subsonic) have been tested against test servers and Git&rsquo;s own <code>sftp-server</code>, not against many real ones. Please report what a real server does differently.</li>
-    <li>A file in a catalogue or an archive opens by being downloaded first and handed to the program Windows has for it; nothing streams.</li>
-    <li>RAR, ISO, tar and other archives besides zip and 7z need <a href="https://www.7-zip.org/">7-Zip</a> or NanaZip installed.</li>
-    <li>Dossier writes the tags of mp3, flac, ogg, opus, m4a and cbz files; video files are read only. For work on many files at once, see the <a href="../redactors/">Redactor Tools</a>.</li>
+    <li>The server functions were tested with test servers, not with many real servers. Please report a server that works differently.</li>
+    <li>If you open a file in a catalogue or an archive, Dossier first downloads or unpacks it. Then it starts the program for that type of file.</li>
+    <li>RAR, ISO, tar and most other archives need <a href="https://www.7-zip.org/">7-Zip</a> or NanaZip on your computer.</li>
+    <li>Dossier does not change the tags of video files. To edit many files at once, see the <a href="../redactors/">Redactor Tools</a>.</li>
   </ul>
 
   <h2>Licence</h2>
-  <p>GPL-3.0-or-later. Dossier is free and open source and will not be sold. Its function list follows an older file manager (The Next Tool, discontinued 2007); no code, text, graphics or name of that program is used. Icons are from the Tabler and Lucide sets; the full credits are in <a href="https://github.com/Erlbon/dossier/blob/main/CREDITS.md">CREDITS.md</a>.</p>
+  <p>GPL-3.0-or-later. Dossier is free and open source, and it will not be sold. Its functions follow an older file manager, The Next Tool, which stopped in 2007. It uses no code, text, graphics or name from that program.</p>
+  <p>The icons come from the Tabler and Lucide sets. See the full <a href="https://github.com/Erlbon/dossier/blob/main/CREDITS.md">credits</a>.</p>
 
   <h2>More tools</h2>
   <div class="sibling-list">
@@ -138,7 +232,7 @@ dossier checksum D:\Archive\* &gt; sums.txt</code></pre>
     <a href="../pluteus/"><img src="../assets/img/pluteus.png" alt="">Pluteus</a>
     <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
     <a href="../roda/"><img src="../assets/img/roda.png" alt="">Roda</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 </main>
 

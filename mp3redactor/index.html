@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MP3 Redactor — Bulk MP3 Tag &amp; Integrity Checker for Windows &amp; Linux</title>
-<meta name="description" content="The ɯP3 Redactor is a free Windows and Linux app for bulk MP3 tag editing, file integrity checks, BPM and key detection, and loudness measurement.">
+<title>MP3 Redactor — Bulk MP3 Tag Editor &amp; Integrity Checker for Windows &amp; Linux</title>
+<meta name="description" content="The ɯP3 Redactor is a free MP3 tag editor for Windows and Linux. It edits many files at once, checks them for damage, and finds BPM, key and loudness.">
 <link rel="canonical" href="https://erlbon.github.io/mp3redactor/">
 <link rel="icon" href="../assets/img/mp3redactor.png" type="image/png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="The ɯP3 Redactor — Bulk MP3 Tag &amp; Integrity Checker">
-<meta property="og:description" content="Free Windows and Linux app for bulk MP3 tag editing, integrity checks, BPM/key detection, and loudness measurement.">
+<meta property="og:title" content="The ɯP3 Redactor — Bulk MP3 Tag Editor &amp; Integrity Checker">
+<meta property="og:description" content="A free MP3 tag editor for Windows and Linux. It edits many files at once, checks them for damage, and finds BPM, key and loudness.">
 <meta property="og:url" content="https://erlbon.github.io/mp3redactor/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/mp3redactor-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@type": "SoftwareApplication",
   "name": "The ɯP3 Redactor",
   "alternateName": "MP3 Redactor",
-  "description": "A Windows and Linux GUI utility for bulk-checking and bulk-editing MP3 metadata, with mp3tag-inspired UX: integrity checks, BPM and key detection, loudness measurement, and tag editing.",
+  "description": "A Windows and Linux program that edits the tags of many MP3 files at once and works like mp3tag. It checks files for damage, finds BPM and key, and measures loudness.",
   "url": "https://erlbon.github.io/mp3redactor/",
   "downloadUrl": "https://github.com/Erlbon/mp3redactor/releases/latest",
   "operatingSystem": "Windows, Linux",
@@ -31,34 +31,24 @@
   "softwareVersion": "2026-11-28#01",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "featureList": [
-    "Make chaptered M4B audiobooks from MP3 files, with Audible lookup and Audiobookshelf layout",
-    "Command line: the same program with a command name, for scripts and scheduled tasks (--json, --dry-run, exit codes)",
-    "Integrity check (mp3val) and full-decode Deep Check",
-    "BPM, musical key and loudness detection",
-    "Bulk ID3 tag editing with cover art and lyrics",
-    "MusicBrainz lookup and AcoustID identification by sound",
-    "Discogs lookup (needs your own free Discogs token)",
-    "Redact: check, fix and fill in a folder in one click",
-    "Scan results stamped into the MP3 file",
-    "Move into folders and tags from the folder path",
-    "Search and Replace and Change Case",
-    "Tidy Whitespace: find and remove stray spaces, tabs, line breaks and invisible characters in tags",
-    "Parse Filename / Field: fill tags from the filename, the folder path or another tag",
-    "Paste a Discogs or MusicBrainz album link into the lookups",
-    "Export and Import Settings",
-    "Find Duplicates (Analyze menu): identical audio, same MusicBrainz recording, same artist, title and length; review-only",
-    "Preferences dialog (Tools > Preferences, Ctrl+,)",
-    "Search and Replace can rename files",
-    "BPM detection works on Linux through an ffmpeg decode fallback",
-    "Discogs token in the operating system's credential store",
+    "Edit ID3 tags, covers and lyrics of many MP3 files at the same time",
+    "Integrity check (mp3val) and full-decode Deep Check, with the result kept in the file",
+    "BPM, musical key and loudness (ReplayGain)",
     "Online lookups: MusicBrainz, AcoustID fingerprints, Discogs (your own token), Cover Art Archive and LRCLIB lyrics",
-    "Offline album lookup in a local MusicBrainz core-data database built from a dump you download (never bundled)",
-    "File > Play: a player window that starts playing at once, with play/pause, seek and volume; also a toolbar Play button and a large Play button under the cover in the side panel",
-    "Offer to convert a folder of FLAC, WAV, OGG, M4A and other audio to MP3 when it holds no MP3 files",
-    "File > Include Subfolders, folder drops and a folder on the command line",
-    "Filter List (Ctrl+F) and Auto-Number with a Number Tracks preset",
-    "Opt-in History (off by default): tag changes recorded and undoable after the app was closed; included in Export / Import Settings",
-    "Progress dialog with Cancel for conversions, checks and M4B builds; Redact keeps the window responsive on a slow file",
+    "Offline album lookup in a local MusicBrainz database that you build from its data dump",
+    "Redact: check, fix and fill in a folder in one run",
+    "Convert FLAC, WAV, OGG, M4A and other audio files to MP3",
+    "Make M4B audiobooks with chapters, with Audible lookup and Audiobookshelf layout",
+    "Find Duplicates: identical audio, same MusicBrainz recording, or same artist, title and length",
+    "Rename, export and move files with a pattern, and Undo Last Rename",
+    "Read tags from file names, folder names or another tag",
+    "Search and Replace, Change Case, Auto-Number and Tidy Whitespace",
+    "Player window that never changes the file",
+    "Folder notes for the Pluteus media server",
+    "History of changes to the tags (off by default)",
+    "Export and Import Settings",
+    "Discogs token in the operating system's credential store",
+    "Command line for scripts and scheduled tasks (--json, --dry-run, exit codes)",
     "Windows and Linux downloads"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -81,7 +71,7 @@
     <img class="icon" src="../assets/img/mp3redactor.png" alt="The ɯP3 Redactor icon" width="72" height="72">
     <div>
       <h1>The ɯP3 Redactor</h1>
-      <p class="tagline" style="margin-bottom:0">A free Windows and Linux utility for bulk-checking and bulk-editing MP3 metadata, mp3tag-inspired.</p>
+      <p class="tagline" style="margin-bottom:0">A free Windows and Linux program that edits the tags of many MP3 files at once, and checks the files for damage. It works like mp3tag.</p>
     </div>
   </div>
 
@@ -92,63 +82,130 @@
 
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/mp3redactor-1.jpg" alt="The ɯP3 Redactor's main window: a bulk edit tags panel on the left with Title/Artist/Album Artist/Album/Genre fields, and a loaded MP3 library table on the right with Filename/Title/Artist/Album Artist/Album/Track columns." width="995" height="642" loading="lazy">
-      <figcaption>Bulk-editing tags across a selected batch of an MP3 library.</figcaption>
+      <img src="../assets/img/screenshots/mp3redactor-1.jpg" alt="The main window of the ɯP3 Redactor. A panel with tag fields is on the left. A table of MP3 files is on the right." width="995" height="642" loading="lazy">
+      <figcaption>Editing the tags of several selected MP3 files at once.</figcaption>
     </figure>
   </div>
 
   <h2>What it does</h2>
-  <p>Load a folder of MP3s into a sortable table, select any number of them, and run checks or edits across the whole selection at once — the same batch-first workflow as the rest of the Redactor family.</p>
+  <p>The program works like <strong>mp3tag</strong>. Open a folder of MP3 files in a table, select some files, and edit or check all of them at once.</p>
+
+  <h2>What happens to your files</h2>
+  <p><strong>Warning:</strong> Make a backup of your music first. <strong>Save All</strong> and <strong>Redact</strong> change your files on disk, and some changes have no way back.</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>What you do</th><th>What happens to the old file</th><th>The way back</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Save All</th>
+          <td>The new tags replace the old ones in the same file.</td>
+          <td>No copy is made. Use Undo and save again to get old text back. A replaced cover cannot come back.</td>
+        </tr>
+        <tr>
+          <th scope="row">Redact</th>
+          <td>It goes to the Recycle Bin (Trash on Linux).</td>
+          <td>Restore it from the Recycle Bin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Fix Integrity Issues</th>
+          <td>The program changes the file at once and keeps the original as <code>&lt;name&gt;.mp3.bak</code>.</td>
+          <td>Delete the new file, and remove <code>.bak</code> from the name of the original.</td>
+        </tr>
+        <tr>
+          <th scope="row">Import and Convert</th>
+          <td>The default keeps it. You can also choose the Recycle Bin or a quarantine folder.</td>
+          <td>Restore it from the place that you chose.</td>
+        </tr>
+        <tr>
+          <th scope="row">Create M4B Audiobook</th>
+          <td>The MP3 files do not change.</td>
+          <td>A replaced older audiobook goes to the Recycle Bin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Rename, Move</th>
+          <td>It gets a new name or a new folder.</td>
+          <td><strong>File &gt; Undo Last Rename</strong>, also after a restart.</td>
+        </tr>
+        <tr>
+          <th scope="row">Delete Files, Find Duplicates</th>
+          <td>It goes to the Recycle Bin.</td>
+          <td>Restore it from the Recycle Bin.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Network drives and removable drives have no Recycle Bin that the program can trust. There, Redact keeps the original beside the new file as <code>&lt;name&gt;.redact-orig.mp3</code>.</p>
+  <p><strong>Warning:</strong> Do not tick <strong>Delete .bak backup files automatically after a successful fix</strong> (<strong>Tools &gt; Preferences &gt; Fixing</strong>) unless you have a backup. The program then deletes the original for good, and you cannot get it back.</p>
 
   <h2>Features</h2>
+
+  <h3>Edit tags</h3>
   <ul class="feature-list">
-    <li><strong>File integrity check</strong> via <code>mp3val</code>, plus a <strong>Deep Check Integrity</strong> pass that does a real full decode, catching corrupt or truncated audio a header-only scan can miss.</li>
-    <li><strong>BPM detection</strong> (in-process, via <code>aubio</code>) and <strong>musical key detection</strong> (via <code>keyfinder-cli</code>, run concurrently across files for a large speedup on multi-core machines).</li>
-    <li><strong>Bulk tag editing</strong> — Title/Artist/Album Artist/Album/Track/Disc/Year/Genre/Composer/Comment/Language via a tag panel, undoable, with Genre/Language quick-pick lists and fully manageable columns.</li>
-    <li><strong>Cover art</strong> — a Cover column with thumbnails and a preview in the side panel. Set a cover from an image file, or from each file's own <code>cover.jpg</code>/<code>folder.jpg</code> so a selection spanning several albums gets each album's art at once. Remove or export covers too. <strong>Metadata &gt; Cover &gt; Get from MusicBrainz&hellip;</strong> and <strong>Get from Discogs&hellip;</strong> look up each folder&rsquo;s release and save only its cover to the matched files (one Undo step); the Discogs lookup has a <strong>Save Cover</strong> button too.</li>
-    <li><strong>MusicBrainz lookup</strong> — finds the release each folder belongs to (one album per folder) and matches every file to its track: title, artist, album artist, album, track, disc, year and the MusicBrainz Album/Track IDs, the way MusicBrainz Picard writes them. Other editions are offered too, and every change goes through the per-field overwrite review. With the free <code>fpcalc</code> tool it also <strong>identifies songs by their sound</strong> (AcoustID fingerprints), so even a folder of tagless "Track 01" files is found.</li>
-    <li><strong>Lyrics</strong> — fetch lyrics from <a href="https://lrclib.net">LRCLIB</a> (free, no API key) for one file or a whole selection, and edit them in a dedicated lyrics editor. Saved as a standard ID3v2 lyrics frame.</li>
-    <li><strong>Measure Loudness</strong> — single-pass <code>loudnorm</code> measurement written as a standard ReplayGain tag, picked up by any ReplayGain-aware player.</li>
-    <li><strong>Import &amp; Convert to MP3</strong> — brings FLAC/WAV/OGG/M4A and other formats into the library via <code>libmp3lame</code> at a chosen bitrate.</li>
-    <li><strong>Rename / Export / Move</strong> and <strong>Parse Filename → Metadata</strong>, pattern-based (<code>%track% - %artist% - %title%</code> by default) and previewed before committing. An optional <strong>ASCII-safe filenames</strong> option turns accented letters and typographic punctuation into plain ASCII (é→e, æ→ae, ß→ss). Renames can be taken back with <strong>File &gt; Undo Last Rename</strong>, even after a restart.</li>
-    <li><strong>Find Duplicates</strong> (<strong>Analyze &gt; Find Duplicates&hellip;</strong>, also in the Ctrl+K palette): compares <em>all loaded files</em> and opens a review window of possible duplicates &mdash; identical audio (tags ignored, so retagging never changes it), the same MusicBrainz recording, or the same artist, title and length (within 2 seconds). Each group shows how strong the match is and why; the same track on different albums is only a weak match (&ldquo;probably a compilation or another release&rdquo;). Duplicates are not errors in a music library, so nothing is selected or changed for you. You can reveal or open a file, select the rows in the main list, mark a group <strong>Not Duplicates</strong> (remembered across runs, even after a rename or retag), or move chosen files to the Recycle Bin after a confirmation: one file of each group must stay, and a file with unsaved edits is never moved.</li>
-    <li><strong>Search and Replace</strong> has a <strong>Filename</strong> column: the preview lists every old and new name, applying renames the files on disk (a taken name gets &ldquo;Name (2).mp3&rdquo;, nothing is overwritten) and <strong>File &gt; Undo Last Rename</strong> takes it back.</li>
-    <li><strong>Preferences</strong> (<strong>Tools &gt; Preferences&hellip;</strong>, Ctrl+,): the family&rsquo;s shared Preferences dialog with four pages &mdash; <em>Filenames</em> (ASCII-safe filenames, zero-padding, Auto-Numbering padding), <em>Library</em>, <em>Fixing</em> (delete .bak backups after a successful fix) and <em>Tools</em> (where the external tools are). OK / Cancel / Apply, and Reset to Defaults for the page you are on; your stored settings are read and written exactly as before.</li>
-    <li><strong>Create M4B Audiobook</strong> (File menu): joins the MP3 files of a folder into one chaptered <code>.m4b</code>, a chapter per file in disc / track / name order, re-encoded to AAC at 32 to 128 kbps (the MP3s are never touched). One book from a folder, or a batch with one book per folder, put beside the files or into an <a href="https://www.audiobookshelf.org/">Audiobookshelf</a> library as <code>Author/Series/Title/Title.m4b</code> with an optional <code>metadata.opf</code> and cover beside it. <strong>Look Up</strong> asks Audible (then Open Library) for narrator, series and number, publisher, year, language, description and cover. An older audiobook that is replaced goes to the Recycle Bin.</li>
-    <li><strong>Play</strong> (<strong>File &gt; Play</strong>, Ctrl+P, a <strong>Play</strong> button on the toolbar next to Open Folder, the right-click menu, and a large <strong>Play</strong> button under the cover in the side panel): a small separate player window for the one selected file that starts playing at once, with play/pause, a seek bar and volume, to check that it plays and the tail is intact without leaving the app. It only reads the file, and the main window stays usable. Select exactly one file; the side-panel button is enabled only then.</li>
-    <li><strong>Opening a folder of FLAC, WAV, OGG, M4A or other audio</strong> that holds no MP3 files now says how many and which kinds, and offers to convert them to MP3 beside the originals (which are kept) and load the new files; the same bitrate question as Import &amp; Convert follows. <strong>File &gt; Include Subfolders</strong> (on by default, shared by all four apps) decides whether a folder, a dropped folder and Refresh List look in subfolders; a folder or file given on the command line (<code>mp3redactor.exe D:\Music</code>) or dropped on the window is opened too.</li>
-    <li><strong>Filter List</strong> (<strong>Edit &gt; Filter List</strong>, Ctrl+F) shows only the files whose filename, title, artist, album or path contains your text; selections and Select All reach only what is shown. <strong>Edit &gt; Auto-Number</strong> now has a <em>Preset</em> choice and its &ldquo;Number Tracks&rdquo; preset replaces the separate Metadata &gt; Number Tracks command.</li>
-    <li><strong>History</strong> (<strong>Tools &gt; History&hellip;</strong>, opt-in, <strong>off by default</strong>): once you turn it on under Tools &gt; Preferences &gt; History, every tag change the app writes (Save, Redact, the command line&rsquo;s <code>set</code>) is recorded with the old and new value, and <strong>Restore Old Values</strong> writes the old ones back, even after the app was closed. It follows a file when it is renamed or moved, keeps no covers, and Delete History sends the file to the Recycle Bin. The on/off setting is part of Export / Import Settings.</li>
-    <li><strong>Progress for everything slow</strong>: Redact runs each file on a worker thread, and Import &amp; Convert, the Analyze checks and Create M4B Audiobook run in the background under a progress dialog whose Cancel also stops the running conversion. Routine results go to the status bar instead of a box, and actions that do nothing now say why.</li>
-    <li>Quick single-file rename by double-clicking a filename, without the full pattern tool.</li>
+    <li><strong>Bulk tag editing</strong>: title, artist, album artist, album, track, disc, year, genre, composer, comment, language and more.</li>
+    <li><strong>Covers</strong>: use an image file, the image in each album folder, or a cover from MusicBrainz or Discogs. You can also export and remove covers.</li>
+    <li><strong>Search and Replace</strong> (Ctrl+H) works on tags and on file names. <strong>Change Case</strong> and <strong>Auto-Number</strong> show the result first.</li>
+    <li><strong>Tidy Whitespace</strong> finds extra spaces, tabs, line breaks and invisible characters in the tags.</li>
+    <li><strong>Parse Filename / Field</strong> (Ctrl+I) fills tags from the file name, the folders or another tag.</li>
+    <li><strong>Filter List</strong> (Ctrl+F) shows only the files that contain your text.</li>
+    <li><strong>History</strong> keeps the old text tags, also after you close the program. It is off until you turn it on in <strong>Tools &gt; Preferences &gt; History</strong>. It keeps no covers.</li>
+    <li><strong>Play</strong> (Ctrl+P) plays the selected file in a small window. It never changes the file.</li>
+    <li>A save changes only the tags that you edited. It keeps the ID3 version of the file.</li>
+    <li><strong>Command palette</strong> (Ctrl+K): type a part of a command name to find the command and start it.</li>
   </ul>
 
-  <p><strong>Scripting:</strong> info, set, rename, move, convert, analyze, m4b and redact also run from the command line: see the <a href="#cli">command line guide</a> below.</p>
-
-  <h2 id="redact">Redact, and everything since</h2>
-  <p>Everything below is in the current release. Redact is the one-click path; the individual tools above remain available.</p>
-  <p><strong>Redact steps:</strong> tidy stray whitespace in the tags, integrity check (mp3val) and fix what it can, BPM, key, loudness (ReplayGain), fill empty tags from the folder path, fill missing tags from MusicBrainz / AcoustID (the local MusicBrainz database first when one is set up), fill empty tags from Discogs (only when a token is stored), add a missing cover (folder image, the Cover Art Archive, or Discogs when a token is stored), and fetch missing lyrics from LRCLIB. Existing tag values are never replaced unless the recipe says so. Optional, off by default: Deep Check (slow), rename by pattern (on once you have used Rename / Export) and move into library folders. Each new file is verified (it opens, same audio length, tags read back) before it replaces the original.</p>
+  <h3>Check and measure</h3>
   <ul class="feature-list">
-    <li><strong>Redact</strong>: one click on the toolbar (or Edit &gt; Redact, Ctrl+Shift+E) runs an editable recipe of steps on the selected files, or on all loaded files after asking. Each changed file is saved in place and its original goes to the Recycle Bin, so the Recycle Bin is the undo. Guesses are applied only at or above a confidence threshold (90% by default); weaker ones are listed under <strong>Needs review</strong> and never written. Files with unsaved edits or that failed to load are skipped and named in the report. A saved recipe keeps the patterns it was saved with (the editor shows a <strong>pattern trail</strong> of where each pattern comes from), so changing the Rename / Export pattern later does not silently change what Redact does.</li>
-    <li><strong>Tidy Whitespace</strong> (Edit &gt; Tidy Whitespace&hellip;): lists every tag with stray whitespace (spaces at the start or end, double spaces, tabs or line breaks in a one-line field, non-breaking spaces and invisible zero-width characters) with the hidden characters made visible, and tidies the ones you tick. Like Search and Replace, nothing is written until you Save, and Undo takes it back. Comment and Lyrics keep their line breaks. Redact&rsquo;s first step does the same, so the lookups after it search with clean values.</li>
-    <li><strong>Parse Filename / Field</strong> (Metadata menu, Ctrl+I): fills tags from the filename, the folder path or another tag, for example splitting a Title of &ldquo;Artist - Song&rdquo; into Artist and Title. A <code>%dummy%</code> placeholder skips text you don&rsquo;t want.</li>
-    <li><strong>Paste an album link</strong>: the Discogs and MusicBrainz lookups have a <strong>Link</strong> box; paste the release&rsquo;s web address and that exact release is used.</li>
-    <li><strong>Compilations found</strong>: Discogs and MusicBrainz (online and the local database) now find compilations whose Album Artist is a series name rather than &ldquo;Various&rdquo;, such as the &ldquo;Bloodstains Across &hellip;&rdquo; discs. A busy MusicBrainz is asked again after a short wait instead of failing the lookup.</li>
-    <li><strong>Move into folders</strong>: Rename / Export / Move has a third mode that files each item into a folder tree under a library root, using a pattern with <code>/</code> in it. The preview shows each new path, nothing is overwritten (a taken name gets &ldquo;(2)&rdquo;), and <strong>File &gt; Undo Last Rename</strong> puts everything back and offers to remove the folders the move created.</li>
-    <li><strong>Metadata from the folder path</strong>: Parse Filename also reads folders. A pattern containing <code>/</code> is matched against the file name and the folders above it, counted from your library root, with a confidence shown per file. Redact has a matching step that fills only empty fields.</li>
-    <li><strong>Export / Import Settings</strong> (File menu): your recipe, pattern history, column layout and defaults in one JSON file for a new install or a second computer. Import shows every change before applying anything. Passwords, API keys and tokens are never included; tool paths and folders are offered unticked as &ldquo;this computer only&rdquo;.</li>
-    <li><strong>Command palette</strong> (Ctrl+K): type part of any menu command to find and run it. The menus follow one layout in all four apps: File, Edit, View, Metadata, Analyze, Tools, Help. <strong>Open in Default App</strong> is in the right-click menu, and <strong>Ctrl+Shift+A saves every changed file</strong> (Save All).</li>
-    <li><strong>Discogs lookup</strong> (Metadata &gt; Look Up &gt; Discogs, also in the right-click menu): finds the release each folder belongs to, shows its cover next to yours (and can save it to the files), lists other pressings (label, catalogue number, year, country) and sends every change through the per-field overwrite review. It needs <strong>your own free Discogs token</strong> (Tools &gt; API Keys), stored in your operating system&rsquo;s credential store, never in the settings file or a log. Publisher (label), Catalog Number and Release Country are editable fields, hidden in the table until you show them.</li>
-    <li><strong>Scan results stay in the file</strong>: Integrity and Deep Check results are saved inside the MP3 as ID3 frames (<code>REDACTOR_INTEGRITY</code> and <code>REDACTOR_DEEP_CHECK</code>: the result and a UTC timestamp), written when you Save, so the record survives copying. The columns show <code>OK &middot; date time</code>; files never scanned still say UNCHECKED.</li>
-    <li><strong>A failed tool is not a bad file</strong>: if mp3val or ffmpeg times out, crashes or cannot start, the status is <strong>TOOL ERROR</strong> (shown in orange), nothing is stamped and nothing is &ldquo;fixed&rdquo;. The same goes for BPM, key, loudness, the format probe and the lyrics fetch: a failure shows as TOOL ERROR with the reason in the tooltip and is never written to a tag, while genuine results such as &ldquo;no tempo found&rdquo; stay as they were.</li>
-    <li><strong>A failed lyrics fetch no longer wipes lyrics</strong>: when Look Up &gt; Lyrics finds nothing, or the search fails (for example offline), a file&rsquo;s existing lyrics are left alone. Previously they were blanked in memory and the next Save removed the lyrics tag.</li>
-    <li><strong>Search and Replace</strong> (Ctrl+H) and <strong>Change Case</strong> work on the selected files in memory (Undo reverts, Save writes), and <strong>Remove from List</strong> drops files from the list without touching them on disk.</li>
-    <li><strong>Saving no longer damages tags</strong>: only the fields you changed are rewritten, multi-valued frames are kept, the file&rsquo;s ID3v2.3 or v2.4 version is kept, and the write goes through a temporary copy that replaces the file.</li>
-    <li><strong>Progress box fix</strong>: a &ldquo;Scanning&hellip;&rdquo; (or similar) progress box could stay on screen for good after its work had finished, when the work took about a third of a second or more. It now closes together with its work.</li>
+    <li><strong>Check Integrity</strong> finds damage in the structure of an MP3 file, with <code>mp3val</code>.</li>
+    <li><strong>Deep Check Integrity</strong> decodes the whole file. It finds broken audio that the quick check cannot find.</li>
+    <li>The result and its time go into the file when you save. They stay there when you copy the file.</li>
+    <li><strong>Tempo and key</strong>: the program finds the BPM and the musical key.</li>
+    <li><strong>Measure Loudness</strong> writes a ReplayGain tag. Players that know ReplayGain use it.</li>
+    <li>If a tool fails, the status is <strong>TOOL ERROR</strong>. The program then writes nothing and does not call the file bad.</li>
+    <li><strong>Find Duplicates</strong> compares the audio, the MusicBrainz recording, or the artist, title and length. You choose what to remove, and one file of each group always stays.</li>
+  </ul>
+
+  <h3>Look up tags</h3>
+  <ul class="feature-list">
+    <li><strong>MusicBrainz</strong> finds the album of each folder and the track for each file. You check each change before the program uses it.</li>
+    <li>With the free tool <code>fpcalc</code>, the program can <strong>identify a song by its sound</strong> (AcoustID), also if it has no tags.</li>
+    <li><strong>Discogs</strong> finds albums, labels, catalogue numbers and other pressings. It needs your own free token.</li>
+    <li>You can paste the web address of an album from MusicBrainz or Discogs. The program then uses that album.</li>
+    <li><strong>Lyrics</strong> come from <a href="https://lrclib.net">LRCLIB</a>, for one file or for a selection. If it finds nothing, your old lyrics stay.</li>
+  </ul>
+  <p><strong>Warning:</strong> Check your files for lyrics that you want to keep before you look up lyrics. A found text replaces the old text in the list, without Undo. The file changes only when you save.</p>
+
+  <h3>Rename, convert and make audiobooks</h3>
+  <ul class="feature-list">
+    <li><strong>Rename / Export / Move</strong> (Ctrl+E) makes file names from the tags, exports copies, or moves files into folders. A preview shows each new name first.</li>
+    <li>If a name is taken, the new name gets a number, such as <code>(2)</code>. No other file is replaced.</li>
+    <li><strong>ASCII-safe filenames</strong> changes accented letters to plain letters: é to e, æ to ae, ß to ss.</li>
+    <li><strong>Import and Convert</strong> (File menu) changes FLAC, WAV, OGG, M4A and other audio files to MP3. You choose the bitrate.</li>
+    <li>If a folder has other audio files but no MP3 files, the program offers to convert them.</li>
+    <li><strong>Create M4B Audiobook</strong> joins the MP3 files of a folder into one <code>.m4b</code> file, with a chapter for each file.</li>
+    <li>It can look up the book on Audible and Open Library, and use the folder layout of <a href="https://www.audiobookshelf.org/">Audiobookshelf</a>.</li>
+    <li><strong>Create Notes</strong> (Tools menu) drafts folder notes for <a href="../pluteus/">Pluteus</a>. The <a href="../folderredactor/">Ⅎolder Redactor</a> does this for more kinds of library.</li>
+  </ul>
+
+  <h2 id="redact">Redact: many jobs in one run</h2>
+  <p><strong>Redact</strong> (Ctrl+Shift+E) works through a list of steps, the recipe, on the selected files.</p>
+  <p><strong>Warning:</strong> Look at the steps before you start. Redact starts at once, without a question, and saves each changed file in place. The original goes to the Recycle Bin. Undo cannot reverse it: restore the original from the Recycle Bin.</p>
+  <ul class="feature-list">
+    <li><strong>On by default</strong>: tidy the spaces, check and fix the file, and measure tempo, key and loudness.</li>
+    <li>Also on: fill empty tags, add a missing cover and get missing lyrics.</li>
+    <li>The empty tags come from the folder names, MusicBrainz and AcoustID, and Discogs if you saved a token. A local MusicBrainz database comes first.</li>
+    <li><strong>Off by default</strong>: the deep check, and moving files into folders. The rename step is on only after you used a rename pattern.</li>
+    <li>Redact does not replace a tag that has a value, unless you choose that in the recipe.</li>
+    <li>If the program is less than 90% sure of a value, it does not write it. The report lists it under <strong>Needs review</strong>.</li>
+    <li>The program checks each new file before it replaces the old one: it opens, and the audio has the same length.</li>
+    <li>Redact skips files with changes that you did not save. If nothing is selected, the program asks before it works on all the files.</li>
+    <li><strong>Export / Import Settings</strong> (File menu) copies your recipe, patterns and columns to another computer in one JSON file. Import shows every change first. The file never holds passwords or API keys.</li>
   </ul>
 
   <h2 id="sources">Where the metadata comes from</h2>
-  <p>The ɯP3 Redactor works on its own: tag editing, integrity checks, BPM, key and loudness need no outside source. Lookups are optional and every one is a review step. Online sources are only asked when you run a lookup. The local database is built from a file <strong>you</strong> download; the app never bundles or downloads it. <a href="#redact">Redact</a> asks the local MusicBrainz database first when one is set up, then online MusicBrainz and AcoustID only for what is still missing, then Discogs when a token is stored. It fills empty tags only, and matches below the confidence threshold (90% by default) are listed under Needs review and not written. The <a href="../redactors/#sources">hub</a> has all four apps side by side.</p>
+  <p>You can edit, check and measure files without any outside source. The program asks an online source only when you start a lookup, or when a Redact step needs one.</p>
+  <p>You download the local database yourself. The program does not have it inside. The hub page shows <a href="../redactors/#sources">the sources of all the Redactors</a>.</p>
 
   <h3>Online sources</h3>
   <div class="table-wrap">
@@ -159,33 +216,33 @@
       <tbody>
         <tr>
           <th scope="row"><a href="https://musicbrainz.org/">MusicBrainz</a></th>
-          <td>The release each folder belongs to, with every file matched to its track: title, artist, album artist, album, track, disc, year and the MusicBrainz Album / Track IDs. Other editions are offered too.</td>
-          <td>Nothing: no key or account.</td>
-          <td>Asked at most once a second, as MusicBrainz&rsquo;s terms ask. Metadata &gt; Look Up &gt; MusicBrainz.</td>
+          <td>Title, artist, album artist, album, track, disc, year and MusicBrainz IDs. It also shows other editions.</td>
+          <td>Nothing.</td>
+          <td>The program asks at most once each second, because the rules of MusicBrainz say so.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://acoustid.org/">AcoustID</a></th>
-          <td>Identifies a song by its sound: the file is fingerprinted and matched to MusicBrainz recordings, so files with useless tags and names can still be found.</td>
-          <td>The free Chromaprint tool <code>fpcalc</code> installed on your computer (<a href="https://acoustid.org/chromaprint">download from acoustid.org</a>; found on your PATH or located in Tools &gt; External Tools, which links to it; never bundled). No key from you: the app carries its own AcoustID application key.</td>
-          <td>Part of the MusicBrainz lookup; without <code>fpcalc</code> the lookup works from tags and folder names alone. Asked at most 3 times a second.</td>
+          <td>The recording that fits the sound of a file.</td>
+          <td>The free tool <code>fpcalc</code> (<a href="https://acoustid.org/chromaprint">Chromaprint</a>). You need no key.</td>
+          <td>It is part of the MusicBrainz lookup. Without <code>fpcalc</code>, the lookup uses tags and folder names.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://discogs.com/">Discogs</a></th>
-          <td>Title, artist, album artist, album, track, year, genre (Discogs genres plus styles; styles can be switched off), label, catalogue number and country; the release&rsquo;s cover is shown beside yours, can be saved to the files (also from Metadata &gt; Cover &gt; Get from Discogs, and by Redact&rsquo;s cover step), and other pressings are listed.</td>
-          <td>Your own free Discogs token (create one at discogs.com under Settings &gt; Developers). You register for it yourself; it is stored in your operating system&rsquo;s credential store.</td>
-          <td>Metadata &gt; Look Up &gt; Discogs. Asked about once a second; if Discogs answers &ldquo;too many requests&rdquo; the lookup stops.</td>
+          <td>Title, artist, album, track, year, genre, label, catalogue number, country, cover and other pressings.</td>
+          <td>Your own free Discogs token, stored in your operating system&rsquo;s credential store.</td>
+          <td>At most about one question each second. If Discogs says &ldquo;too many requests&rdquo;, the lookup stops.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://coverartarchive.org/">Cover Art Archive</a></th>
-          <td>The release&rsquo;s front cover: shown next to your own in the MusicBrainz lookup, saved by <strong>Metadata &gt; Cover &gt; Get from MusicBrainz</strong>, and used by Redact&rsquo;s cover step to add a missing cover (it needs the file&rsquo;s MusicBrainz Album Id tag).</td>
-          <td>Nothing: no key or account.</td>
-          <td>The cover step can be told not to ask it.</td>
+          <td>The front cover of an album.</td>
+          <td>Nothing.</td>
+          <td>In Redact, the file must have a MusicBrainz Album Id tag. You can turn this source off.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://lrclib.net">LRCLIB</a> lyrics</th>
-          <td>Plain song lyrics (not time-synced), found from artist and title, written to the file&rsquo;s lyrics frame.</td>
-          <td>Nothing: no key or account.</td>
-          <td>Fetched through the <code>lyricy</code> library, for one file or a selection, or by Redact&rsquo;s Fetch lyrics step (an existing lyrics tag is kept unless you tick Replace).</td>
+          <td>Plain lyrics, found by artist and title. No times.</td>
+          <td>Nothing.</td>
+          <td>In Redact, old lyrics stay, unless you tick Replace.</td>
         </tr>
       </tbody>
     </table>
@@ -200,58 +257,84 @@
       <tbody>
         <tr>
           <th scope="row">MusicBrainz core-data dump</th>
-          <td>The same album lookup, answered instantly with no network and no one-request-a-second wait: title, artist, album artist, album, track, disc, year, MusicBrainz IDs, and also publisher (the label), catalogue number and release country. No genre and no cover.</td>
-          <td>You download <code>mbdump.tar.bz2</code> yourself from musicbrainz.org (about 7 GB; it does not need unpacking) and build the database in Tools &gt; MusicBrainz Database. Build options include official releases only and which release types to keep; Cancel is safe.</td>
-          <td>About 5&ndash;6 GB stays on disk and a default build needs roughly 12 GB free while it runs (estimates). Metadata &gt; Look Up &gt; MusicBrainz (Local Database), in the same review dialog as the online lookup. Only MusicBrainz&rsquo;s CC0 core data is read, never its derived data such as tags and genres. AcoustID is still online and is skipped when offline.</td>
+          <td>The same album lookup without a network and without the wait. Also label, catalogue number and country. No genre and no cover.</td>
+          <td>The file <code>mbdump.tar.bz2</code> from musicbrainz.org, about 7 GB. You do not need to unpack it. <strong>Tools &gt; MusicBrainz Database</strong> shows the steps.</td>
+          <td>The database is about 5&ndash;6 GB, and you need about 12 GB free to make it (estimates). It uses only the CC0 core data of MusicBrainz.</td>
         </tr>
       </tbody>
     </table>
   </div>
-
-  <h3>From the file itself</h3>
-  <ul class="feature-list">
-    <li>The file&rsquo;s own <strong>tags</strong>: a MusicBrainz Album Id or Track Id tag identifies the exact release, and the Artist, Album and Year tags drive the text searches.</li>
-    <li>The <strong>filename</strong> and the <strong>folder path</strong>: Parse Filename reads fields from a pattern such as <code>%albumartist%/%album%/%track% - %title%</code>, and Redact has a matching step that fills only empty tags. An &ldquo;Artist - Album (Year)&rdquo; folder name also works as a search.</li>
-    <li>A <strong>folder image</strong>: <code>cover.jpg</code>, <code>folder.jpg</code> or <code>front.jpg</code> next to the files becomes the embedded cover (Set from Folder Image, or Redact&rsquo;s cover step).</li>
-  </ul>
   <p class="note">Data from Discogs. This application uses Discogs&rsquo; API but is not affiliated with, sponsored or endorsed by Discogs.</p>
-  <p class="note">Licences and required acknowledgements for these sources are collected under <a href="../redactors/#data-licences">Data and licences</a> on the hub.</p>
+  <p class="note">The licences of these sources, and the notices that they ask for, are in <a href="../redactors/#data-licences">Data and licences</a>.</p>
 
   <h2 id="cli">Command line</h2>
-  <p>The ɯP3 Redactor can be driven from a terminal, a batch file or Task Scheduler. It is the <strong>same program</strong>: there is no second download. <code>mp3redactor.exe</code> with a command name as its first argument runs that command and never opens a window; with no arguments, or with a file or folder, it opens the window as before. The commands use the same code as the window, so they give the same results, and not every window function has a command: these are the ones meant for scripting.</p>
+  <p>The ɯP3 Redactor also works without a window, from a terminal, a batch file or Task Scheduler. It is the same program, so there is no second download. Start it with a command name, and it opens no window. Not every function of the window has a command.</p>
   <div class="table-wrap">
     <table class="format-table">
       <thead>
         <tr><th>Command</th><th>What it does</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row"><code>info</code></th><td>Show each file's length, bitrate, cover and tags.</td></tr>
-        <tr><th scope="row"><code>set</code></th><td>Set or clear ID3 tags (<code>-s Artist=Queen -s Track=3</code>, <code>--clear Comment</code>) and save in place.</td></tr>
-        <tr><th scope="row"><code>rename</code></th><td>Rename from the tags with a pattern such as <code>%track% - %artist% - %title%</code>.</td></tr>
-        <tr><th scope="row"><code>move</code></th><td>Move or copy into a folder tree under your library root, <code>%albumartist%/%album%/%track% - %title%</code>.</td></tr>
-        <tr><th scope="row"><code>convert</code></th><td>Turn FLAC, WAV, OGG, M4A and the other formats into MP3 with ffmpeg.</td></tr>
-        <tr><th scope="row"><code>analyze</code></th><td>Integrity check, full decode, BPM, key and loudness, the same checks as the Analyze menu; nothing is written unless <code>--save</code>.</td></tr>
-        <tr><th scope="row"><code>m4b</code></th><td>Make one chaptered <code>.m4b</code> audiobook per folder of MP3 files, one chapter per file; <code>--library</code> writes Audiobookshelf's layout, <code>--lookup</code> fills in what is missing from Audible.</td></tr>
-        <tr><th scope="row"><code>redact</code></th><td>Run the same Redact recipe as the window: tidy whitespace, integrity, BPM, key, loudness, tags from the path, MusicBrainz and Discogs lookups, cover, rename, move.</td></tr>
+        <tr>
+          <th scope="row"><code>info</code></th>
+          <td>Shows the length, bitrate, cover and tags of each file. It changes nothing.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>set</code></th>
+          <td>Sets or clears tags (<code>-s Artist=Queen -s Track=3</code>, <code>--clear Comment</code>) and saves in place.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>rename</code></th>
+          <td>Renames files with a pattern, such as <code>%track% - %artist% - %title%</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>move</code></th>
+          <td>Moves or copies files into folders under your library root.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>convert</code></th>
+          <td>Changes FLAC, WAV, OGG, M4A and other files to MP3. It keeps the original, unless you add <code>--trash-original</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>analyze</code></th>
+          <td>Checks integrity, tempo, key and loudness. It writes to your files only with <code>--save</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>m4b</code></th>
+          <td>Makes one audiobook for each folder of MP3 files. <code>--library</code> uses the layout of Audiobookshelf, and <code>--lookup</code> asks Audible.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>notes</code></th>
+          <td>Drafts folder notes for Pluteus. It writes them only with <code>--write</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>redact</code></th>
+          <td>Runs the same Redact recipe as the window.</td>
+        </tr>
       </tbody>
     </table>
   </div>
+  <p><strong>Warning:</strong> Add <code>-n</code> (<code>--dry-run</code>) first to a command that changes files. It shows the result and changes nothing. Without it, the commands start at once and ask no questions. <code>set</code> and <code>analyze --save</code> keep no copy, and the command line has no Undo. To preview <code>analyze</code>, leave out <code>--save</code>. It has no <code>--dry-run</code>.</p>
   <pre class="cli-example"><code>mp3redactor info "D:\Music\Queen" --all
 mp3redactor set "D:\Music\Queen" -s AlbumArtist=Queen -n
 mp3redactor rename "D:\Music\Queen" -p "%track% - %title%" --zero-pad 2 -n
-mp3redactor analyze "D:\Music" --deep --bpm --save --json -o report.json
-mp3redactor convert "D:\Rips" --bitrate 256 --trash-original
-mp3redactor m4b "D:\Audiobooks" --library "D:\Library" --lookup --sidecar</code></pre>
-  <p>Every command takes files, folders (searched recursively; <code>-R</code> for the top level only) or wildcards. Every command that changes files has <code>-n</code> / <code>--dry-run</code> to preview the result first. <code>--json</code> prints one JSON document instead of text, <code>-o FILE</code> writes the result to a file, and <code>-q</code> silences progress. The exit code says how it went: 0 done, 1 some files failed, 2 bad arguments, 70 an internal error, 130 interrupted.</p>
+mp3redactor analyze "D:\Music" --deep --bpm --json -o report.json
+mp3redactor convert "D:\Rips" --bitrate 256 -n
+mp3redactor m4b "D:\Audiobooks" --library "D:\Library" --lookup --sidecar -n</code></pre>
   <ul class="feature-list">
-    <li><strong>Nothing is overwritten</strong>: a taken name gets <code>(2)</code>, <code>(3)</code>, and a file the pattern gives no name for is skipped, not called &ldquo;untitled&rdquo;. A mistyped <code>%token%</code> is refused instead of silently rendering as nothing.</li>
-    <li><strong>Nothing is deleted for good</strong>: an original replaced by Redact or a conversion goes to the Recycle Bin, or to the folder you give with <code>--trash-dir</code>, for a machine that has none.</li>
-    <li><strong>No undo</strong>: unlike the window, the command line is not recorded in the app's rename log. Preview with <code>--dry-run</code>.</li>
-    <li><strong>Your settings apply</strong>: the saved Redact recipe, library root, offline databases, and the zero-pad and ASCII choices from the Rename window are what the commands use, unless a flag says otherwise (<code>--recipe FILE</code>, <code>--root</code>, <code>--zero-pad</code>, <code>--ascii</code>).</li>
+    <li>You can give files, folders and wildcards. The program also looks in subfolders, unless you add <code>-R</code>.</li>
+    <li><code>--json</code> prints one JSON document. <code>-o FILE</code> writes the result to a file. <code>-q</code> hides the progress.</li>
+    <li>The exit code is 0 (done), 1 (some files failed), 2 (wrong arguments), 70 (error in the program) or 130 (you stopped it).</li>
+    <li><code>rename</code> and <code>move</code> never replace another file. If a name is taken, the new name gets <code>(2)</code>, <code>(3)</code> and so on.</li>
+    <li>If a pattern has a wrong <code>%token%</code>, the program refuses it. If a file has no value for the pattern, the program skips that file.</li>
+    <li>The commands use the settings of the window: the Redact recipe, the library root and the local databases. Options such as <code>--recipe FILE</code> and <code>--root</code> replace them.</li>
+    <li><code>redact</code> and <code>m4b</code> send each replaced file to the Recycle Bin, or to the folder that you give with <code>--trash-dir</code>.</li>
+    <li>The program first looks for a Discogs token in <code>DISCOGS_TOKEN</code>, and then uses the saved token.</li>
   </ul>
-  <p><code>m4b</code> never touches the MP3 files. Anything a run would replace (an older audiobook, <code>metadata.opf</code>, a cover image) goes to the Recycle Bin, or to the folder you give with <code>--trash-dir</code>. A Discogs token is read from the <code>DISCOGS_TOKEN</code> environment variable if it is set, else from the app's saved one.</p>
-  <h3>Using it from scripts (Windows)</h3>
-  <p>The Windows program is a windowed one, so an interactive shell does not wait for it. For automation ask for the result in a file, wait for the process, and read the exit code:</p>
+  <p>The <a href="https://github.com/Erlbon/mp3redactor/blob/main/ABOUT.md#command-line">full command line reference</a> on GitHub lists every option and JSON field.</p>
+
+  <h3>Use it in a Windows script</h3>
+  <p>A Windows terminal does not wait for this program. In a script, write the result to a file, wait for the program, and read the exit code:</p>
   <pre class="cli-example"><code>mp3redactor.exe analyze "D:\Music" --deep --json --output "%TEMP%\check.json"
 if errorlevel 1 echo something failed
 
@@ -260,13 +343,20 @@ start /wait mp3redactor.exe redact "D:\Incoming" --quiet
 # PowerShell
 $p = Start-Process mp3redactor.exe -ArgumentList 'redact','D:\Incoming','--json','-o','C:\Temp\redact.json' -Wait -PassThru
 $p.ExitCode</code></pre>
-  <p>In a batch file write <code>%%</code> for each <code>%</code> of a pattern (<code>-p "%%series%% %%title%%"</code>), as cmd expands a single <code>%name%</code> itself. On Linux the program behaves like any command-line tool. The full reference, with every option and JSON field, is in the <a href="https://github.com/Erlbon/mp3redactor#command-line">repository README</a>.</p>
+  <p>In a batch file, write <code>%%</code> for each <code>%</code> of a pattern: <code>-p "%%track%% - %%title%%"</code>. On Linux, the program works like any other command-line tool.</p>
 
-  <h2>Requirements</h2>
-  <p>Three downloads on each release: <code>mp3redactor-setup.exe</code> installs it on Windows for you alone (no administrator rights, a Start menu entry), <code>mp3redactor.exe</code> is one file to run from anywhere, and <code>mp3redactor-linux-x86_64.tar.gz</code> for 64-bit Linux (Ubuntu 22.04+, Debian 12+, Fedora 36+, Mint 21+ and the like — unpack and run; settings live in <code>~/.config/mp3redactor/</code>). No separate Python install needed. Both Windows downloads update themselves through Help &gt; Check for Updates; a copy older than v2026-11-26-09 must be updated by hand once. On Linux, <strong>Detect BPM</strong> falls back to having <code>ffmpeg</code> decode the MP3 to a temporary WAV when aubio cannot open it directly; without ffmpeg it reports a TOOL ERROR. The integrity check and fix and key detection are built in (mp3val and <code>keyfinder-cli</code> are only fallbacks now). Deep integrity checks, loudness measurement and format conversion use <code>ffmpeg</code>/<code>ffprobe</code>, and fingerprinting uses <code>fpcalc</code>. The app never downloads or bundles these tools; point it at them with Tools &gt; External Tools... if they aren't on PATH. Full details and the changelog are in the <a href="https://github.com/Erlbon/mp3redactor">GitHub repository</a>.</p>
+  <h2>What you need</h2>
+  <ul class="feature-list">
+    <li><strong>Windows, 64-bit.</strong> <code>mp3redactor-setup.exe</code> installs the program for you alone and needs no administrator rights. <code>mp3redactor.exe</code> is one file that runs from any folder.</li>
+    <li><strong>Linux, 64-bit</strong> (x86_64): Ubuntu 22.04, Debian 12, Fedora 36, Mint 21, or later. Unpack <code>mp3redactor-linux-x86_64.tar.gz</code> and start <code>mp3redactor</code>. The settings are in <code>~/.config/mp3redactor/</code>.</li>
+    <li><strong>ffmpeg</strong> and <strong>ffprobe</strong>, for the deep check, loudness, conversion and audiobooks. They are not in the download. <strong>Tools &gt; External Tools</strong> has the links.</li>
+    <li>You do not need to install Python.</li>
+    <li>On Windows, <strong>Help &gt; Check for Updates</strong> installs a new version. Update a copy that is older than v2026-11-28-01 by hand, one time. On Linux, download the new file.</li>
+  </ul>
+  <p>The <a href="https://github.com/Erlbon/mp3redactor">GitHub repository</a> has the user guide and the <a href="https://github.com/Erlbon/mp3redactor/blob/main/CHANGELOG.md">changelog</a>.</p>
 
   <h2>The rest of the family</h2>
-  <p>The ɯP3 Redactor shares its UI and core editing patterns with three sibling tools, via <a href="https://github.com/Erlbon/redactor_common">redactor_common</a>:</p>
+  <p>The five Redactors work in the same way and share the code in <a href="https://github.com/Erlbon/redactor_common">redactor_common</a>:</p>
   <div class="sibling-list">
     <a href="../cbzredactor/"><img src="../assets/img/cbzredactor.png" alt="">The ƆBZ Redactor</a>
     <a href="../epubredactor/"><img src="../assets/img/epubredactor.png" alt="">The ƎPUB Redactor</a>
@@ -282,7 +372,7 @@ $p.ExitCode</code></pre>
     <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">All the Redactor Tools</a>
     <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
     <a href="../roda/"><img src="../assets/img/roda.png" alt="">Roda</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 </main>
 

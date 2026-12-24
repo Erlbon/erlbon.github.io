@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accipio — A Free Download Manager for Windows That Sorts Every Download into the Right Folder</title>
-<meta name="description" content="Accipio is a free, open-source download manager for Windows. Your own ordered rules put every download in the right folder by site, file type, name, size, time of day or video channel; aria2 for direct downloads, yt-dlp for YouTube and other video sites, and a Chrome and Edge extension that takes your clicked downloads.">
+<meta name="description" content="Accipio is a free, open-source download manager for Windows. Your own rules put each file in the right folder. It has a browser extension, and downloads from video sites.">
 <link rel="canonical" href="https://erlbon.github.io/accipio/">
 <link rel="icon" href="../assets/img/accipio.png" type="image/png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Accipio — A Free Download Manager for Windows with Rules">
-<meta property="og:description" content="Every download goes where your rules say: by site, file type, name, size, time of day or video channel. Direct downloads and video sites. Free and open source.">
+<meta property="og:description" content="A free, open-source download manager for Windows. Your own rules put each download in the right folder, by site, file type, name, size or time.">
 <meta property="og:url" content="https://erlbon.github.io/accipio/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/accipio-main-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Accipio",
-  "description": "A free, open-source download manager for Windows that puts each file where your rules say. Ordered rules by site, file type, name, size, time of day or video channel; folders that rotate by date; aria2 for direct downloads, yt-dlp for video sites; a browser extension for clicked downloads in Chrome, Edge, Opera, Brave, Vivaldi and Firefox.",
+  "description": "A free, open-source download manager for Windows. Your rules choose the folder of each file by site, file type, name, size, time of day or video channel. It uses aria2 for direct downloads and yt-dlp for video sites. A browser extension sends it the downloads that you click in Chrome, Edge, Opera, Brave, Vivaldi and Firefox.",
   "url": "https://erlbon.github.io/accipio/",
   "downloadUrl": "https://github.com/Erlbon/accipio/releases/latest",
   "codeRepository": "https://github.com/Erlbon/accipio",
@@ -32,29 +32,23 @@
   "license": "https://opensource.org/license/mit",
   "screenshot": "https://erlbon.github.io/assets/img/screenshots/accipio-main-dark.jpg",
   "featureList": [
-    "Named folders, file groups and site groups that rules point at, so one change moves every rule that uses them",
-    "Rules written as one sentence: from these site groups, these file groups, to this folder; the first rule that fits wins",
-    "Conditions: file groups and site groups picked as chips (a site matched on the page you clicked on), and under More conditions name (wildcards or regular expressions), size, time of day and weekday, and a video's channel, uploader, playlist or title",
-    "Folder templates with date tokens ({yyyy}, {MM}, {week}...) so folders rotate by the clock; missing folders are created",
-    "A renamer at the end of a rule: regular-expression lines, the first that fits renames the file, with a try-it field",
-    "Export and import of rules, folders and groups between PCs",
-    "Direct downloads on aria2; YouTube and other video sites on yt-dlp, with quality choices and Update yt-dlp in the Tools menu",
-    "A browser extension for Chrome, Edge, Opera, Brave, Vivaldi and Firefox that hands clicked downloads, with their cookies, to Accipio",
-    "Files only the browser can fetch (a file a page builds itself) are moved to where the rules say once the browser has saved them",
-    "Magnet links and .torrent files are passed on to your torrent program, to qBittorrent with the folder your rules choose",
-    "A place can be another Accipio: a rule sends downloads to the Accipio on another PC, paired with a code and encrypted, with those rows in a colour of their own",
-    "An Add box that checks pasted links and shows where each will go, and Why Here? for every download",
-    "A whole series as one link, such as saga-[001-150].cbz, checked link by link before anything starts",
-    "Archives (trial): a finished zip or tar shows what is inside and is unpacked as a folder, sorted by the rules, or kept packed, with Undo",
-    "Downloaded files carry Windows' from-the-internet mark, as the browser's own downloads do",
-    "Windows notifications when downloads are added, finish or fail",
-    "Progress on the taskbar button: one bar for all downloads, a badge with how many run, red when one failed",
-    "Settings shows the ffmpeg in use for video sites and installs it with winget when there is none",
-    "Settings in six pages with a plain sentence under each control; columns that can be hidden; Pause All and Resume All in the menu and on the tray icon",
-    "A playlist is never downloaded without your yes; a video link from a playlist is just that video",
-    "The window's X keeps Accipio running in the tray, so downloads go on",
-    "A per-user Windows installer with no admin rights, or a zip to run without installing",
-    "Help > Check for Updates downloads and installs a new version, checked against GitHub's checksum"
+    "Rules written as one sentence; the first rule that fits is used",
+    "Places, file groups and site groups that the rules use by name",
+    "Conditions: site, file type, name, size, time of day, day of the week, and the channel or playlist of a video",
+    "Folders that change with the date ({yyyy}, {MM}, {week}); missing folders are made",
+    "Renamer with regular expressions",
+    "Never overwrites a file: a taken name gets a number",
+    "Export and import of rules between PCs",
+    "Direct downloads with aria2; YouTube and other video sites with yt-dlp",
+    "Browser extension for Chrome, Edge, Opera, Brave, Vivaldi and Firefox",
+    "Asks before it downloads a whole playlist",
+    "A whole series as one link, such as saga-[001-150].cbz",
+    "Magnet links and .torrent files passed on to your torrent program (off by default)",
+    "Downloads sent to Accipio on another PC, paired with a code and encrypted (off by default)",
+    "Archives (trial): looks inside zip and tar files and unpacks them",
+    "Windows notifications, and progress on the taskbar button",
+    "Installer without administrator rights, or a zip file",
+    "Help > Check for Updates downloads, checks and installs a new version"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
@@ -76,64 +70,122 @@
     <img class="icon" src="../assets/img/accipio.png" alt="Accipio icon" width="72" height="72">
     <div>
       <h1>Accipio</h1>
-      <p class="tagline" style="margin-bottom:0">A download manager for Windows that puts each file where you want it. Every download runs through rules you write yourself, so books land in Books, installers in Programs, and this week&rsquo;s podcasts in a folder named after this week.</p>
+      <p class="tagline" style="margin-bottom:0">A download manager for Windows that puts each file in the folder that you want. You make the rules: for example, books go to Books, and podcasts go to a folder for each week.</p>
     </div>
   </div>
 
   <div class="btn-row">
     <a class="btn primary" href="https://github.com/Erlbon/accipio/releases/latest">Download for Windows</a>
     <a class="btn secondary" href="https://github.com/Erlbon/accipio">Source on GitHub</a>
-    <a class="btn secondary" href="https://github.com/Erlbon/accipio/blob/main/CHANGELOG.md">What changed, build by build</a>
+    <a class="btn secondary" href="https://github.com/Erlbon/accipio/blob/main/CHANGELOG.md">What changed</a>
   </div>
-  <p class="note">Build 2026-11-18#01. Copies of 2026-11-06-04 and -13 update once by hand: run this installer over them. An installer of about 39&nbsp;MB that needs no admin rights, or a zip to run without installing. Free; the source is MIT-licensed.</p>
+  <p class="note">Build 2026-11-18#01: an installer of about 39&nbsp;MB, or a zip file. To update a copy of 2026-11-06-04 or 2026-11-06-13, download this installer and run it. Free, and the source has the MIT licence.</p>
 
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/accipio-main-dark.jpg" alt="Accipio's main window in the dark scheme: a paste bar with Add, Rules and Settings buttons, filter buttons for all, active, done and failed downloads, and a table of six downloads with size, a progress bar, speed, time left, the folder each went to, the rule that placed it and its status." width="2065" height="578">
-      <figcaption>One table for everything: where each download went and which rule put it there. (Sample downloads.)</figcaption>
+      <img src="../assets/img/screenshots/accipio-main-dark.jpg" alt="The main window of Accipio with the dark theme. At the top is a bar for links, with the buttons Add, Rules and Settings. A table shows six downloads with size, progress, speed, folder, rule and status." width="2065" height="578">
+      <figcaption>The list shows the folder of each download, and the rule that chose it. (Sample downloads.)</figcaption>
     </figure>
     <figure>
-      <img src="../assets/img/screenshots/accipio-rules-dark.jpg" alt="Accipio's Rules window with four tabs, Folders, File Groups, Site Groups and Rules. A narrow list of three rules on the left; the rule Comics reads as a sentence: if downloaded from Comic sites, files that are Comics, go to Comics inbox, then a rename line turning saga 054 (digital).cbz into Saga #054.cbz. The test box below shows a file hosted on pixeldrain, clicked on getcomics.org, going to D:\Comics\_Inbox\2026-11." width="1925" height="1120" loading="lazy">
-      <figcaption>A rule reads as one sentence: from these sites, these kinds of file, to this folder, renamed like this. (Sample rules.)</figcaption>
+      <img src="../assets/img/screenshots/accipio-rules-dark.jpg" alt="The Rules window of Accipio. A list of three rules is on the left. The rule Comics sends comics from Comic sites to Comics inbox, and renames saga 054 (digital).cbz to Saga #054.cbz. A test box shows the result: D:\Comics\_Inbox\2026-11." width="1925" height="1120" loading="lazy">
+      <figcaption>A rule is one sentence: these sites, these types of file, this folder and this new name. (Sample rules.)</figcaption>
     </figure>
   </div>
 
+  <h2>What happens to your files</h2>
+  <p>Accipio never overwrites a file. If a name is taken, the new file gets a number, such as <code>book (1).pdf</code>. It never deletes a finished download. But these actions delete files, and you cannot undo them in Accipio:</p>
+  <p><strong>Warning:</strong> Do not use <strong>Remove from List</strong> on an unfinished download that you want to continue. It deletes the part that is already downloaded. Accipio asks first. <strong>Retry</strong> on a failed download also deletes that part, and does not ask.</p>
+  <p><strong>Warning:</strong> Move the files that you want to keep before you use <strong>Undo unpacking</strong>. It deletes the files that came out of an archive at once, not to the Recycle Bin. Files that you changed stay.</p>
+  <p><strong>Warning:</strong> Answer <strong>No</strong> when the uninstaller asks about your rules, settings and downloads, unless you are sure. <strong>Yes</strong> deletes the folder <code>%APPDATA%\Accipio</code> for good. Your downloaded files stay, if they are not in that folder.</p>
+  <p>The page <a href="https://github.com/Erlbon/accipio/blob/main/docs/your-files.md">What happens to your files</a> has the details.</p>
+
   <h2>What it does</h2>
-  <p>It starts empty: one folder, Default, and no rules, so everything goes to Default until you say otherwise. You set it up in four tabs, in this order:</p>
+
+  <h3>Rules</h3>
+  <p>At the start, Accipio has one folder, Default, and no rules. All downloads go to Default until you make a rule. You make the rules in <strong>Tools &gt; Rules</strong>:</p>
   <ul class="feature-list">
-    <li><strong>Places</strong> (called Folders before build 2026-11-17#10). First Default, which you point anywhere. Then named places, under Default (<em>Comics</em> = <code>%default%\Comics</code>) or anywhere else (<em>Comics inbox</em> = <code>D:\Comics\_Inbox\{yyyy}-{MM}</code>). Tokens such as <code>{yyyy}</code>, <code>{MM}</code>, <code>{week}</code>, <code>{domain}</code> and <code>{uploader}</code> make folders rotate by the clock; missing folders are created when a download starts. Rules pick a folder by name, so moving it here moves every rule that uses it.</li>
-    <li><strong>File groups:</strong> what a download is. Extensions (<code>cbz, cbr, cb7</code>) and name wildcards (<code>*invoice*</code>), any one of them enough. The built-in groups (Video, Audio, Images, Documents, Ebooks, Comics, Archives, Programs) can be edited, say to move <code>iso</code> out of Archives into a group of its own.</li>
-    <li><strong>Site groups</strong> (optional): where a download comes from. A site matches the page you clicked the link on, the file&rsquo;s own address, or either, so a link site whose files sit on file hosters is still caught through its page.</li>
-    <li><strong>Rules, each one sentence.</strong> <em>If downloaded from</em> these site groups, <em>files that are</em> these file groups <em>go to</em> this folder. Groups are picked from a list, several at once; none means anywhere or any file. Rarer conditions (the name, with wildcards or regular expressions; the size; the time of day and weekday; for videos the channel, uploader, playlist or title) are folded away under More conditions. Rules are tried in the order you drag them into, and the first rule that fits wins.</li>
-    <li><strong>A renamer, last in a rule.</strong> Lines of &ldquo;if the name contains <em>this regular expression</em>, rename to <em>that</em>&rdquo;, with the pattern&rsquo;s pieces as <code>{1}</code>, <code>{2}</code> and filters such as <code>{1|dots|title}</code>. The first line that fits renames the file; with none, the name is kept. A try-it field shows the result as you type.</li>
-    <li><strong>Export and import</strong> your rules, folders and groups, to set up a second PC the same way.</li>
-    <li><strong>&ldquo;Why here?&rdquo;</strong> Hover a download, or use Downloads &gt; Why Here?, to see which rule placed it and why. The <strong>Add box</strong> checks pasted links first and shows where each one will go.</li>
-    <li><strong>A whole series as one link.</strong> Paste <code>saga-[001-150].cbz</code>, <code>page[1-20:2].jpg</code>, <code>[a-z].pdf</code> or <code>{intro,main}.mp3</code> and the Add box shows it as one folded row, every link checked first; links that do not exist are left out.</li>
-    <li><strong>Archives, as a trial</strong> you switch on under Rules &gt; Archives. A finished zip or tar shows what is inside and where each file would go, then is unpacked as a folder, sorted file by file through your rules, or kept packed, with a suggestion to start from. &ldquo;Do this every time&rdquo; makes the choice a rule, and Undo takes it back. Comic and ebook files that are zips underneath are never opened.</li>
-    <li><strong>Direct downloads and video sites.</strong> Files come down with <a href="https://aria2.github.io/">aria2</a>; YouTube and other video sites with <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>, at best quality, up to 1080p or 720p, or as audio only (mp3). A video is fetched when you ask for it: the extension&rsquo;s toolbar button or a right-click on the page or on a link, or by pasting its address into Accipio. Tools &gt; Update yt-dlp keeps video sites working between Accipio releases. Full quality needs ffmpeg: Settings shows which one Accipio uses, installs it with winget when there is none, or lets you pick your own. A playlist is never downloaded without your yes: a video link that comes from a playlist is just that video, and Accipio asks whether you want the rest.</li>
-    <li><strong>Torrents are passed on, not downloaded.</strong> Settings &gt; Torrents chooses what happens to a magnet link or a .torrent file: leave them alone (the default), open them with the torrent program Windows uses, or send them to qBittorrent, saving in the folder your rules choose.</li>
-    <li><strong>Send downloads to the Accipio on another PC</strong> (off until you switch it on). A place can be another Accipio instead of a folder, so a rule can say &ldquo;comics go to Collector&rdquo;. The PC you click on hands the link over, and the other PC downloads it and files it by its own rules. The two are paired once with a code under Tools &gt; Other Accipios; everything between them is encrypted, and the collecting PC listens only on the addresses you tick. The row on the sending PC says in words how it went (waiting, sent, finished there or failed there), and rows that belong to another Accipio have a violet tint on both PCs. Sending torrents and video links to the Accipio on another PC has been tried between two real machines and works.</li>
-    <li><strong>Settings in pages, and a list you can arrange.</strong> Settings has a page each for downloads, video sites, the browser, torrents, notifications and the program, with a plain sentence under every control. In the list, Status stands beside the name, columns can be hidden, and the Rule column names the rule that placed each download. Pause All and Resume All are in the Downloads menu and on the tray icon.</li>
-    <li><strong>A browser extension</strong> for Chrome, Edge, Opera, Brave, Vivaldi and Firefox hands the downloads you click in the browser, with their cookies, straight to Accipio. Accipio says yes only once its own request has worked, so a download it cannot fetch stays with the browser instead of getting lost. If the download engine drops the connection while a download is being added, Accipio checks whether it arrived and sends it again, instead of passing it back to the browser. Its toolbar button turns that off and on, and a link menu item lets the browser download one file itself. Like the browser&rsquo;s own downloads, every file carries Windows&rsquo; &ldquo;from the internet&rdquo; mark, so SmartScreen still warns before a downloaded program runs. A file only the browser can fetch (one a page builds itself, or one the site refuses Accipio) is saved by the browser and then moved by Accipio to where the rules say; Settings &gt; Browser&rsquo;s own files switches that off.</li>
-    <li><strong>Windows notifications</strong> when downloads are added, finish or fail, grouped so a batch does not flood you; click a finished one to see the file in its folder. Each kind has its own sound: one of Windows&rsquo; notification sounds, none, or a .wav of your own, with a Play button to try it. Do not disturb keeps them quiet.</li>
-    <li><strong>Progress on the taskbar button.</strong> One bar for all downloads together, a badge with how many are running, yellow when all are paused and red when one failed while you were away. Hover the button for the same in words. Closing the window keeps Accipio running in the tray; File &gt; Exit quits.</li>
-    <li><strong>Nothing kept that you did not ask for.</strong> Finished downloads leave the list at the next start, a number of minutes after they finish, as soon as they finish, or only when you clear them: your choice. Cookies are wiped from the queue when a download finishes. A debug log, for a bug report, is off unless you switch it on, and never holds cookies.</li>
+    <li><strong>Places</strong>: the folders for your downloads. A folder can change with the date, such as <code>D:\Comics\_Inbox\{yyyy}-{MM}</code>. Accipio makes missing folders.</li>
+    <li><strong>File groups</strong>: types of file, by extension (<code>cbz, cbr</code>) or by name (<code>*invoice*</code>). Video, Audio, Images, Documents, Ebooks, Comics, Archives and Programs are there already.</li>
+    <li><strong>Site groups</strong> (optional): where a download comes from. A site can match the page with the link, or the address of the file.</li>
+    <li><strong>Rules</strong>: each rule is one sentence. &ldquo;If downloaded from these sites, files that are these types go to this place.&rdquo; The first rule that fits is used.</li>
+    <li><strong>More conditions</strong>: the name, the size, the time of day, the day of the week, or the channel of a video.</li>
+    <li><strong>Renamer</strong>: a rule can also give the file a new name, with regular expressions. You see the result while you type.</li>
+    <li><strong>Export and import</strong> copy your rules to another PC.</li>
+    <li><strong>Why Here?</strong> (Downloads menu) shows which rule chose the folder, and why.</li>
+  </ul>
+
+  <h3>Downloads</h3>
+  <ul class="feature-list">
+    <li><strong>Browser extension</strong> for Chrome, Edge, Opera, Brave, Vivaldi and Firefox. It sends the downloads that you click to Accipio, with their cookies. A button in the browser switches it off and on.</li>
+    <li>If Accipio cannot get a file, the download stays in the browser. The browser saves the file, and Accipio then moves it by your rules. You can switch that off in <strong>Settings &gt; Browser</strong>.</li>
+    <li><strong>Direct downloads</strong> use <a href="https://aria2.github.io/">aria2</a>.</li>
+    <li><strong>Video sites</strong>, such as YouTube, use <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. You choose best quality, 1080p, 720p or only the sound (mp3).</li>
+    <li><strong>Playlists</strong>: Accipio asks before it downloads a whole playlist.</li>
+    <li><strong>Series</strong>: paste one link for many files, such as <code>saga-[001-150].cbz</code>. Accipio checks each link first.</li>
+    <li><strong>Add box</strong>: it checks the links that you paste, and shows where each file will go.</li>
+    <li><strong>Archives</strong> (a trial, off until you switch it on): Accipio looks inside a zip or tar file, and unpacks it where you want. It keeps the archive, unless you choose the Recycle Bin.</li>
+    <li><strong>Torrents</strong>: Accipio does not download them. It can pass magnet links and <code>.torrent</code> files to your torrent program. This is off until you switch it on.</li>
+    <li><strong>Another PC</strong>: a rule can send downloads to Accipio on another PC of yours. You pair the two PCs once with a code, and the connection is encrypted. This is off until you switch it on. See <a href="https://github.com/Erlbon/accipio/blob/main/docs/other-accipios.md">the guide</a>.</li>
+  </ul>
+
+  <h3>Window</h3>
+  <ul class="feature-list">
+    <li><strong>One list</strong> shows each download, its folder, its rule and its status. You can hide columns.</li>
+    <li><strong>Notifications</strong> tell you when downloads are added, finish or fail. You can choose a sound for each type.</li>
+    <li><strong>Taskbar button</strong>: it shows the progress of all the downloads together.</li>
+    <li>The <strong>X</strong> of the window hides Accipio, and the downloads continue. To stop Accipio, choose <strong>File &gt; Exit</strong>.</li>
+    <li>You choose when finished downloads leave the list. Accipio deletes the cookies of a download when it finishes.</li>
+    <li>Windows marks each file as &ldquo;from the internet&rdquo;, as it does for a browser. So Windows can warn you before a downloaded program starts.</li>
   </ul>
 
   <h2>Install</h2>
-  <p>Download <code>Accipio-&lt;build&gt;-windows-x64-setup.exe</code> from the <a href="https://github.com/Erlbon/accipio/releases/latest">latest release</a> and run it. It installs for your user only, with no admin rights, connects Chrome and Edge to Accipio, and can start Accipio when you sign in and fetch ffmpeg (for full-quality video) with winget. To update, use Help &gt; Check for Updates: it downloads the new installer, checks it against GitHub&rsquo;s checksum (fetching it through GitHub&rsquo;s API when its usual download address fails) and runs it, and Accipio starts again with your rules, settings and downloads as they were (Preferences can do the check once a day; it is off unless you switch it on). Windows 10 or 11. The installer is not code-signed, so Windows SmartScreen may ask before it starts.</p>
-  <p>The browser extension is not in the Chrome Web Store yet, so it is loaded once by hand, which takes about a minute: open <code>chrome://extensions</code>, switch on Developer mode, choose Load unpacked and pick the extension folder. The installer&rsquo;s last page offers a help page with these steps and buttons that copy what to paste, and Accipio shows the same steps until the extension is in. Edge, Opera, Brave and Vivaldi load it the same way. Firefox gets a file signed by Mozilla, <code>extension-firefox\accipio-firefox.xpi</code> in Accipio&rsquo;s folder: on Firefox&rsquo;s Add-ons page, click the cogwheel and choose Install Add-on From File. If Free Download Manager or a similar program is installed, the installer says so: switch one of the two browser extensions off.</p>
-  <p>Would rather not install? The release also has a zip with the same program: unzip it anywhere and start <code>Accipio.exe</code>.</p>
+  <ol>
+    <li>Download <code>Accipio-&lt;build&gt;-windows-x64-setup.exe</code> from the <a href="https://github.com/Erlbon/accipio/releases/latest">latest release</a>.</li>
+    <li>Run it. It installs Accipio for you alone, and needs no administrator rights.</li>
+    <li>If Windows SmartScreen stops it, press <strong>More info</strong>, then <strong>Run anyway</strong>. The installer is not signed.</li>
+    <li>Add the browser extension, as below. The last page of the installer offers a help page with these steps.</li>
+  </ol>
+  <p>The installer can also start Accipio when you sign in, and get ffmpeg for you. Accipio needs ffmpeg for video in full quality.</p>
+  <p>There is also a zip file with the same program. Unzip it, keep the whole folder, and start <code>Accipio.exe</code>.</p>
+
+  <h3>Add the extension to Chrome, Edge, Opera, Brave or Vivaldi</h3>
+  <p>The extension is not in the Chrome Web Store, so you add it by hand one time.</p>
+  <ol>
+    <li>Open <code>chrome://extensions</code> in the browser.</li>
+    <li>Switch on <strong>Developer mode</strong>.</li>
+    <li>Choose <strong>Load unpacked</strong>.</li>
+    <li>Select the folder <code>_internal\extension</code> in the Accipio folder.</li>
+  </ol>
+
+  <h3>Add the extension to Firefox</h3>
+  <ol>
+    <li>Open the Add-ons page (Ctrl+Shift+A).</li>
+    <li>Click the cogwheel, and choose <strong>Install Add-on From File</strong>.</li>
+    <li>Select <code>_internal\extension-firefox\accipio-firefox.xpi</code> in the Accipio folder. Mozilla signed this file.</li>
+  </ol>
+  <p>The page <a href="https://github.com/Erlbon/accipio/blob/main/docs/browser.md">Connect your browser</a> has more help.</p>
+
+  <h3>Update</h3>
+  <p>Choose <strong>Help &gt; Check for Updates</strong>. Accipio downloads the new installer, checks it and runs it. Your rules, settings and downloads stay. For a check once a day, tick <strong>Check for a new version once a day</strong> in <strong>Settings &gt; Program</strong>.</p>
+  <p>If you use the zip file:</p>
+  <ol>
+    <li>Exit Accipio.</li>
+    <li>Delete the old <code>_internal</code> folder.</li>
+    <li>Unzip the new version over the old folder.</li>
+  </ol>
 
   <h2>Things to know</h2>
   <ul class="feature-list">
-    <li>There is <strong>no Linux or Mac build</strong>. The code is kept portable, but Windows is the only supported system today.</li>
-    <li>If another download manager (Free Download Manager, Internet Download Manager) has a browser extension, switch one of the two extensions off: both try to take the same downloads.</li>
-    <li>Not yet: running a command when a download finishes (the rules keep a command you write, but do not run it until that is safe), schedules, and a Chrome Web Store listing. Accipio does not download torrents itself; it passes them on to your torrent program.</li>
+    <li>Accipio needs Windows 10 or 11, 64-bit. There is <strong>no Linux or Mac version</strong>.</li>
+    <li>If another download manager has a browser extension, switch one of the two extensions off. Free Download Manager and Internet Download Manager have one. Otherwise both try to take the same downloads.</li>
+    <li>Accipio cannot run a command when a download finishes, or start downloads at a set time.</li>
+    <li>If a video site stops working, choose <strong>Tools &gt; Update yt-dlp</strong>. The page <a href="https://github.com/Erlbon/accipio/blob/main/docs/video-sites.md">Video sites</a> has more help.</li>
+    <li>The debug log is off until you switch it on. It holds the addresses of your downloads, so read it before you send it to someone.</li>
   </ul>
 
   <h2>Licence</h2>
-  <p>Accipio&rsquo;s own source code is MIT-licensed. The Windows build also contains GPL-3.0 libraries (PyQt6 and redactor_common), so the program as a whole is distributed under the GPL-3.0, and the source of everything in it is public. aria2 (GPL-2.0) runs as a separate program; yt-dlp is in the public domain. The full list is in the <a href="https://github.com/Erlbon/accipio#licences">README</a>.</p>
+  <p>The source code of Accipio has the MIT licence. The Windows build also contains GPL-3.0 libraries (PyQt6 and redactor_common), so the build as a whole has the GPL-3.0 licence. The source of every part is public.</p>
+  <p>aria2 (GPL-2.0) runs as a separate program, and yt-dlp is in the public domain. <a href="https://github.com/Erlbon/accipio/blob/main/CREDITS.md">CREDITS.md</a> lists every part.</p>
 
   <h2>More tools</h2>
   <div class="sibling-list">
@@ -142,7 +194,7 @@
     <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">The Redactor Tools</a>
     <a href="../pluteus/"><img src="../assets/img/pluteus.png" alt="">Pluteus</a>
     <a href="../roda/"><img src="../assets/img/roda.png" alt="">Roda</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 </main>
 

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CBZ Redactor — ComicInfo.xml Metadata Editor for Windows &amp; Linux</title>
-<meta name="description" content="The ƆBZ Redactor is a free Windows and Linux app for editing ComicInfo.xml metadata in CBZ comic archives, with lookups against Comic Vine, the Grand Comics Database, Bedetheque, and AniList and MangaUpdates for manga.">
+<meta name="description" content="The ƆBZ Redactor is a free Windows and Linux program that edits the ComicInfo.xml metadata in CBZ comic files. It looks up details in Comic Vine, GCD, Bedetheque, AniList and MangaUpdates.">
 <link rel="canonical" href="https://erlbon.github.io/cbzredactor/">
 <link rel="icon" href="../assets/img/cbzredactor.png" type="image/png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="The ƆBZ Redactor — CBZ / ComicInfo.xml Metadata Editor">
-<meta property="og:description" content="Free Windows and Linux app for editing ComicInfo.xml metadata in CBZ comic archives, with Comic Vine, GCD, Bedetheque, and AniList and MangaUpdates (manga) lookups.">
+<meta property="og:description" content="A free Windows and Linux program that edits the ComicInfo.xml metadata in CBZ comics. Lookups in Comic Vine, GCD, Bedetheque, AniList and MangaUpdates.">
 <meta property="og:url" content="https://erlbon.github.io/cbzredactor/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/cbzredactor-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   "@type": "SoftwareApplication",
   "name": "The ƆBZ Redactor",
   "alternateName": "CBZ Redactor",
-  "description": "A Windows and Linux desktop tool for viewing and editing the ComicInfo.xml metadata embedded in CBZ comic book archives, with lookups against Comic Vine, the Grand Comics Database, Bedetheque, and AniList and MangaUpdates for manga.",
+  "description": "A Windows and Linux desktop program that shows and edits the ComicInfo.xml metadata in CBZ comic files. It looks up details in Comic Vine, the Grand Comics Database, Bedetheque, AniList and MangaUpdates.",
   "url": "https://erlbon.github.io/cbzredactor/",
   "downloadUrl": "https://github.com/Erlbon/cbzredactor/releases/latest",
   "operatingSystem": "Windows, Linux",
@@ -31,35 +31,24 @@
   "softwareVersion": "2026-11-28#02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "featureList": [
-    "Edit ComicInfo.xml in CBZ archives in bulk",
-    "Command line: the same program with a command name, for scripts and scheduled tasks (--json, --dry-run, exit codes)",
-    "Lookups against Comic Vine, the Grand Comics Database and Bedetheque",
-    "Manga lookup: AniList and MangaUpdates merged, no key needed (series-level: title, summary, genres, credits, publisher, count)",
-    "Offline lookups in a local GCD database and a ComicRack library",
-    "Redact: convert, clean, fill in and fix in one click",
-    "Convert CBR, CB7 and CBT to CBZ",
-    "Validate / Fix Issues with a validation stamp in the file",
-    "Collection scan and report (report-only; each finding names the action that fixes it)",
-    "File > Preview: a read-only page reader window, with the page fitted to the window and Fit width",
-    "File > Include Subfolders for Load Folder and Refresh List",
-    "Rename / Export / Move macros on Ctrl+Shift+1 to Ctrl+Shift+5",
-    "Opt-in History (off by default): ComicInfo.xml changes recorded and undoable after the app was closed; included in Export / Import Settings",
-    "Progress dialog with Cancel for slow work; Redact keeps the window responsive on a slow file",
-    "Resize Images and Tag Low-Res Scans",
-    "Resize pages while converting, in the same pass",
-    "Page turner in the cover preview",
-    "Apply panel edits to all loaded files when nothing is selected",
-    "Full right-click menu on the file list",
-    "Move into folders and metadata from the folder path",
-    "Move to Folder: right-click files and move them into a folder you pick",
-    "Export and Import Settings",
-    "Preferences dialog (Tools > Preferences, Ctrl+,) with Filenames, Conversion, Resize defaults and Paths pages",
-    "Clean Up Archive Contents with separate options: remove junk files, move pages out of folders, rename pages",
-    "Find Duplicates by page content",
-    "Windows and Linux downloads",
-    "Comic Vine key and GCD password in the operating system's credential store",
+    "Edit ComicInfo.xml in many CBZ files at the same time",
     "Online lookups: Comic Vine (your own key), Grand Comics Database, Bedetheque, AniList and MangaUpdates (no key)",
-    "Local lookups from files you supply: a GCD data dump and your own ComicRack library"
+    "Local lookups in a GCD data dump and in your own ComicRack library",
+    "Redact: convert, clean up, fill in and repair in one run",
+    "Convert CBR, CB7 and CBT to CBZ, and resize the pages at the same time",
+    "Validate and Fix, with a validation stamp in the file",
+    "Resize Images and Tag Low-Res Scans",
+    "Clean Up Archive Contents and Remove Credit Pages",
+    "Find Duplicates by page content",
+    "Collection scan and report that changes no files",
+    "Rename, export and move files with a pattern, and Undo Last Rename",
+    "Read details from file names and folder names",
+    "Preview window for the pages of a comic",
+    "History of changes to the details (off by default)",
+    "Export and Import Settings",
+    "Comic Vine key and GCD password in the operating system's credential store",
+    "Command line for scripts and scheduled tasks (--json, --dry-run, exit codes)",
+    "Windows and Linux downloads"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
@@ -81,7 +70,7 @@
     <img class="icon" src="../assets/img/cbzredactor.png" alt="The ƆBZ Redactor icon" width="72" height="72">
     <div>
       <h1>The ƆBZ Redactor</h1>
-      <p class="tagline" style="margin-bottom:0">A free CBZ metadata editor for Windows and Linux — read and write <code>ComicInfo.xml</code> without touching the page images, plus opt-in tools for oversized scans and CBR/CBT/CB7 conversion.</p>
+      <p class="tagline" style="margin-bottom:0">A free CBZ metadata editor for Windows and Linux. It edits <code>ComicInfo.xml</code> and leaves the pages as they are. It can also resize scans and convert CBR, CB7 and CBT files.</p>
     </div>
   </div>
 
@@ -92,69 +81,142 @@
 
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/cbzredactor-1.jpg" alt="The ƆBZ Redactor's main window: a loaded comic library table on the right with Filename/Month/Day/Year columns, and the selected issue's ComicInfo.xml fields and cover preview in the left-hand panel." width="1105" height="748" loading="lazy">
-      <figcaption>Bulk-loaded library with the metadata panel and cover preview for the selected issue.</figcaption>
+      <img src="../assets/img/screenshots/cbzredactor-1.jpg" alt="The main window of the ƆBZ Redactor. A table of comics is on the right. The ComicInfo.xml fields and the cover of the selected issue are on the left." width="1105" height="748" loading="lazy">
+      <figcaption>A comic library in the table, with the details and the cover of the selected issue.</figcaption>
     </figure>
   </div>
 
-  <h2>What a CBZ is</h2>
-  <p>A CBZ file is a plain ZIP archive of sequentially-named comic page images, optionally with a <code>ComicInfo.xml</code> metadata file at its root — the de facto standard originating from ComicRack and documented by the <a href="https://anansi-project.github.io/docs/comicinfo/intro">Anansi Project</a>. Not every CBZ has one; the ƆBZ Redactor creates one on save if it's missing, rather than requiring it up front. Its field handling was checked directly against ComicTagger's own source to stay compatible with what readers like Kavita actually expect.</p>
+  <h2>What a CBZ file is</h2>
+  <p>A CBZ file is a ZIP file with one picture for each comic page. The details of the comic are in a file named <code>ComicInfo.xml</code> inside it. The format comes from ComicRack, and the <a href="https://anansi-project.github.io/docs/comicinfo/intro">Anansi Project</a> describes it.</p>
+  <p>If a comic has no such file, the program makes one when you save. The field rules were compared with the source code of ComicTagger, so that readers such as Kavita understand the result.</p>
+
+  <h2>What happens to your files</h2>
+  <p><strong>Warning:</strong> Make a backup of your comics first. The program changes your files in place, and some changes have no way back.</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>What you do</th><th>What happens to the file</th><th>The way back</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Save, Save All</th>
+          <td>The new details replace the old ones in the same file. The pages stay the same, byte for byte.</td>
+          <td>No copy is made. Use Undo and save again, or use History if you turned it on before.</td>
+        </tr>
+        <tr>
+          <th scope="row">Look Up</th>
+          <td>The program saves the found details at once. You can turn that off in Preferences.</td>
+          <td>The same as Save.</td>
+        </tr>
+        <tr>
+          <th scope="row">Redact</th>
+          <td>The changed file replaces the original.</td>
+          <td>The original goes to the Recycle Bin (Trash on Linux).</td>
+        </tr>
+        <tr>
+          <th scope="row">Clean Up Archive Contents, Remove Credit Pages</th>
+          <td>The changed file replaces the original.</td>
+          <td>The original goes to the Recycle Bin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Resize Images, in place</th>
+          <td>The smaller pages replace the original pages.</td>
+          <td>The original goes to the Recycle Bin, unless you turn that off. Then the large pages are lost.</td>
+        </tr>
+        <tr>
+          <th scope="row">Convert to CBZ</th>
+          <td>The program makes a new CBZ file.</td>
+          <td>The default keeps the original. You can also choose the Recycle Bin or a quarantine folder.</td>
+        </tr>
+        <tr>
+          <th scope="row">Rename, Move</th>
+          <td>The file gets a new name or a new folder.</td>
+          <td><strong>File &gt; Undo Last Rename</strong>, also after a restart.</td>
+        </tr>
+        <tr>
+          <th scope="row">Delete Files, Find Duplicates</th>
+          <td>The file leaves its folder.</td>
+          <td>The file goes to the Recycle Bin.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Some network drives and removable drives have no Recycle Bin that the program can trust. The program then keeps the original file and tells you.</p>
 
   <h2>Features</h2>
+
+  <h3>Edit</h3>
   <ul class="feature-list">
-    <li>Load one or many <code>.cbz</code> (or <code>.cbr</code>/<code>.cbt</code>/<code>.cb7</code>) files, or a whole folder, into a sortable, column-configurable table; multi-select for editing, saving, or looking up several issues at once.</li>
-    <li><strong>Bulk edit</strong> the full ComicInfo.xml v2.0 field set, plus draft v2.1 fields already understood by ComicTagger and Kavita (Translator, Tags, StoryArcNumber, GTIN) — a field left blank is left untouched, not cleared.</li>
-    <li><strong>Metadata lookups</strong> against Comic Vine, the Grand Comics Database, and Bedetheque, each with a cover preview and a confirm-before-write review step, and each matched issue's page recorded in <strong>Web</strong>. The Comic Vine lookup goes through the files one at a time with your cover beside Comic Vine's, never waits on a slow reply, and is driven like a player: ◀◀ back, ▶ use this issue, ▶▶ next file.</li>
-    <li><strong>Manga lookup</strong> (<strong>Metadata &gt; Look Up &gt; Manga (AniList + MangaUpdates)&hellip;</strong>): searches <a href="https://anilist.co">AniList</a> and <a href="https://www.mangaupdates.com">MangaUpdates</a> together, pairs the two answers by title and start year, and merges them: series title, summary, start date, genres and best-rated tags, author and artist (as Writer and Penciller), the publisher (the English one when known), the volume count of a finished series, the community rating, <strong>Manga = YesAndRightToLeft</strong> for Japanese manga and an adults-only age rating where AniList flags it. No key needed. Both are <em>series</em> databases, so every volume of a series gets the same answer (one request pair per batch) and the volume number is never touched; they hold no per-volume ISBN, date or cover. Other matching series are under Other Matches, the cover is shown for confirmation only, and if one service is down the other still answers. Data from AniList and MangaUpdates.</li>
-    <li><strong>Offline lookups</strong> in your own local copies: the GCD's downloadable database (milliseconds per file, no hourly limit), and your own <strong>ComicRack</strong> library, converted once from its <code>ComicDb.xml</code> — only descriptions of comics are copied, never file paths or reading history.</li>
-    <li><strong>Compare your ComicRack library with the GCD</strong>: series and issues the GCD doesn't have, and GCD issues missing credits, characters or a summary your library has — saved as spreadsheets, ready to contribute back.</li>
-    <li><strong>Read Filename Tags</strong>: scene-style filenames parsed into series, number, year and title, with bracketed tags sorted into Scan Information, Format and Notes — using pattern rules and a list of ~350 release groups. Only whole bracketed phrases count, so title words are never stripped.</li>
-    <li><strong>Overwrite review</strong>: any import that would replace metadata you already have shows old vs. new side by side, per field, per file, with a checkbox for exactly what to keep.</li>
-    <li><strong>Rename / Export / Move</strong> and its reverse, <strong>Parse Filename → Metadata</strong>, both built on a <code>%series% %number% - %title%</code>-style pattern using any ComicInfo field. An optional <strong>ASCII-safe filenames</strong> option turns accented letters and typographic punctuation into plain ASCII (é→e, æ→ae, ß→ss).</li>
-    <li><strong>Search/Replace</strong> and <strong>Case Conversion</strong> across any field, with a before/after preview and a per-row apply checkbox.</li>
-    <li><strong>Undo</strong> (up to 50 steps) for in-memory metadata edits — bulk edits, lookups, search/replace, case conversion and fixes — and <strong>File &gt; Undo Last Rename</strong> for renames, even after a restart.</li>
-    <li><strong>Validate / Fix Issues</strong>: checks each ComicInfo.xml and proposes a fix per problem — page count out of step with the archive, impossible dates, scene tags or file extensions left in the series or title, <code>[nn]</code>/<code>#007</code> issue numbers, stray spaces, language codes — reviewed per finding, applied as one undoable step.</li>
-    <li><strong>Collection scan &amp; report</strong>: on request, scans your whole organised collection into a small zipped CSV (only each archive's table of contents and ComicInfo are read), then reports what's out of place — files away from their series' folder, split series, file names that break their folder's pattern, duplicates, file names that disagree with ComicInfo, non-ZIP archives, missing ComicInfo, paths over Windows' 260-character limit. Optionally each cover is fingerprinted during the scan — kept in the scan file, or stored inside the CBZ as its ZIP comment (no extra file, no page or ComicInfo change) — so the report can confirm duplicates by cover and spot copies filed under different names. The folder layout is learned from the collection itself. The report is <strong>report-only</strong>: it never moves, renames, converts or rewrites anything. Each finding has a <strong>Fix with</strong> column naming the app action that fixes it (for example Repair &gt; Convert to CBZ, Repair &gt; Validate and Fix, or File &gt; Rename / Export / Move), and Save List writes that column too.</li>
-    <li><strong>Preferences</strong> (<strong>Tools &gt; Preferences&hellip;</strong>, Ctrl+,): the everyday settings in one dialog with four pages &mdash; <em>Filenames</em> (ASCII-safe filenames, zero-padding, Auto-Numbering padding), <em>Conversion</em> (what to do with CBR/CBT/CB7 files on load, originals to the Recycle Bin), <em>Resize defaults</em> and <em>Paths</em> (GCD local database, ComicRack library database, library root folder). OK / Cancel / Apply, and Reset to Defaults for the page you are on. It is the same dialog the other three Redactors have; settings keep their old places, so Export / Import Settings is unaffected.</li>
-    <li>Genre and Language quick-pick lists, drag-to-reorder and hideable columns, and a resizable cover-image panel — all persisted across restarts.</li>
-    <li><strong>Size column</strong>: each comic's typical page width, color-coded — yellow for low-res (under 1000px), green for acceptable (1000–1599px), orange for oversized (1600px and up). Double-page spreads and a single huge cover don't skew it. A File Size column is available too.</li>
-    <li><strong>Resize Images</strong>: shrink oversized pages to a target width (1440px by default), with double-page spreads kept at double width. Optional height limit, optional JPEG or WebP output, and a one-click "only oversized files" mode. Never upscales; export copies or resize in place (the original goes to the Recycle Bin). Your choices are remembered between runs. When you convert a CBR, CB7 or CBT you are offered the same resize in the same pass, so the pages are only written once.</li>
-    <li><strong>Preview</strong> (<strong>File &gt; Preview&hellip;</strong>, Ctrl+Shift+P, also in the right-click menu of one selected comic): a separate window that pages through the comic, to check in place that the pages are in order, the last page is intact and the cover matches. The page is fitted to the window (or to its width with Fit width); First / Previous / Next / Last, Left / Right, Page Up / Page Down, Home and End navigate. Only the page on screen and the next one are read from the archive, in the background; the window never writes to it.</li>
-    <li><strong>Include Subfolders</strong> (<strong>File &gt; Include Subfolders</strong>, on by default, shared by all four apps): Load Folder and Refresh List follow it, and folder scans run under a progress dialog. Untick it to load just the folder itself.</li>
-    <li><strong>Macros</strong>: the Rename / Export / Move macros are Ctrl+Shift+1 to Ctrl+Shift+5 (Ctrl+Alt+1..5 is AltGr+1..5 on a Norwegian or other European keyboard, so typing could run one by accident). Save All is Ctrl+Shift+A only.</li>
-    <li><strong>History</strong> (<strong>Tools &gt; History&hellip;</strong>, opt-in, <strong>off by default</strong>): once you turn it on under Tools &gt; Preferences &gt; History, every change to a file&rsquo;s ComicInfo.xml tags (Save, Redact, the command line&rsquo;s <code>set</code>) is recorded with the old and new value, and <strong>Restore Old Values</strong> writes them back, even after the app was closed; the pages are copied untouched. It follows a file when it is renamed, moved or converted to CBZ, and Delete History sends the file to the Recycle Bin. The on/off setting is part of Export / Import Settings.</li>
-    <li><strong>Progress for everything slow</strong>: Redact runs each file on a worker thread so the window stays responsive and Cancel works, and validation stamping, Find Duplicates, Collection Report moves, Check File on the databases, Test Login and every Comic Vine request show a progress dialog. Replacing an original sets it aside until the new file has taken its name, and only then sends it to the Recycle Bin.</li>
-    <li><strong>Page preview</strong>: the cover panel can turn pages (arrow buttons, Left/Right keys or Ctrl+wheel) to look beyond the first page. Pages are read only when you ask for them.</li>
-    <li><strong>Apply with nothing selected</strong>: type tags in the left-hand panel with no file selected and <em>Apply to All Files</em> writes them to every loaded file (it asks first for larger batches), only for the fields you filled in.</li>
-    <li><strong>Tag Low-Res Scans</strong>: marks low-res comics with a <code>Low-res scan</code> tag in ComicInfo.xml so you can find and replace them later — here, or in a comic server like Komga or Kavita.</li>
-    <li><strong>Scanner credit pages</strong>: tick a "scanned by" page once and it's remembered; every file containing it is flagged and can have it removed — matched visually, so it's recognised even after resizing or re-encoding.</li>
-    <li><strong>Find Duplicates</strong>: the same comic loaded more than once, matched by its pages rather than its name, with the best copy suggested (highest resolution, most pages, best-tagged).</li>
-    <li><strong>Clean Up Archive Contents</strong>: three separate options, each ticked or not as you like &mdash; <em>Remove junk files</em> (Thumbs.db, .DS_Store, __MACOSX, .nfo, .sfv ...), <em>Move pages out of folders</em> (pages keep their own names where that is safe; a short sequence number goes in front only where two names would clash or would not sort in reading order) and <em>Rename pages to 001, 002, ...</em>. Page order never changes, and a file that nothing would change is left untouched. In Redact the step now defaults to junk and folders on, <strong>page renaming off</strong>.</li>
-    <li><strong>CBR, CBT and CB7 support</strong>: list them unconverted and convert from the table, convert automatically on load, or be asked each time. An <strong>Ext</strong> column shows each file's real format, so a ZIP renamed to <code>.cbr</code> is caught (and converted by a simple copy). Every conversion is verified before anything else happens, and originals are kept or moved to the Recycle Bin — never permanently deleted.</li>
+    <li>Open one comic, many comics or a whole folder in a table. <strong>File &gt; Include Subfolders</strong> is on by default.</li>
+    <li><strong>Bulk edit</strong>: change one field in many comics at the same time. A field that you leave empty does not change.</li>
+    <li>All the fields of ComicInfo 2.0, and Translator, Tags, StoryArcNumber and GTIN from the 2.1 draft.</li>
+    <li><strong>Review</strong>: if an edit or an import replaces a value, the program shows the old and the new value side by side.</li>
+    <li><strong>Search and Replace</strong> and <strong>Change Case</strong> work on every field and show the result first.</li>
+    <li><strong>Undo</strong> goes back up to 50 changes to the details. It does not reverse a save, a resize, a conversion or Redact.</li>
+    <li><strong>History</strong> keeps the old details, also after you close the program. It is off until you turn it on in <strong>Tools &gt; Preferences &gt; History</strong>. It keeps no pictures.</li>
+    <li><strong>Preview</strong> (Ctrl+Shift+P) shows the pages of one comic in a window. It never changes the file.</li>
+    <li>You can sort, move and hide the columns.</li>
+    <li><strong>Command palette</strong> (Ctrl+K): type a part of a command name to find the command and start it.</li>
   </ul>
 
-  <p><strong>Scripting:</strong> every one of these has a command-line counterpart where it makes sense (info, set, convert, rename, move, redact): see the <a href="#cli">command line guide</a> below.</p>
-
-  <h2 id="redact">Redact, and everything since</h2>
-  <p>Everything below is in the current release. Redact is the one-click path; the individual tools above remain available.</p>
-  <p><strong>Redact steps:</strong> convert CBR/CB7/CBT to CBZ, clean up archive contents, fill empty fields from the filename, the folder path and a database (local GCD or ComicRack first, then Comic Vine when a key is saved), fix ComicInfo issues, and tag low-res scans. Optional, off by default: rename by pattern, fill empty fields from AniList and MangaUpdates (for a manga library), remove known credit pages, resize oversized pages to 1440 px, and move into folders.</p>
+  <h3>Look up details</h3>
   <ul class="feature-list">
-    <li><strong>Redact</strong>: one click on the toolbar (or Edit &gt; Redact, Ctrl+Shift+E) runs an editable recipe of steps on the selected files, or on all loaded files after asking. Each changed file is saved in place and its original goes to the Recycle Bin, so the Recycle Bin is the undo. Guesses are applied only at or above a confidence threshold (90% by default); weaker ones are listed under <strong>Needs review</strong> and never written. Files with unsaved edits or that failed to load are skipped and named in the report. A saved recipe keeps the patterns it was saved with (the editor shows a <strong>pattern trail</strong> of where each pattern comes from), so changing the Rename / Export pattern later does not silently change what Redact does.</li>
-    <li><strong>Move into folders</strong>: Rename / Export / Move has a third mode that files each item into a folder tree under a library root, using a pattern with <code>/</code> in it. The preview shows each new path, nothing is overwritten (a taken name gets &ldquo;(2)&rdquo;), and <strong>File &gt; Undo Last Rename</strong> puts everything back and offers to remove the folders the move created.</li>
-    <li><strong>Move to Folder</strong>: right-click one or more files (or File &gt; Move to Folder…, Ctrl+Shift+M) and pick a folder. The files move there with their names unchanged; no pattern needed. A name already in the folder is skipped, never overwritten, and <strong>File &gt; Undo Last Rename</strong> puts the batch back.</li>
-    <li><strong>Metadata from the folder path</strong>: Parse Filename also reads folders. A pattern containing <code>/</code> is matched against the file name and the folders above it, counted from your library root, with a confidence shown per file. Redact has a matching step that fills only empty fields.</li>
-    <li><strong>Export / Import Settings</strong> (File menu): your recipe, pattern history, column layout and defaults in one JSON file for a new install or a second computer. Import shows every change before applying anything. Passwords, API keys and tokens are never included; tool paths and folders are offered unticked as &ldquo;this computer only&rdquo;.</li>
-    <li><strong>Command palette</strong> (Ctrl+K): type part of any menu command to find and run it. The menus follow one layout in all four apps: File, Edit, View, Metadata, Repair, Tools, Help. <strong>Open in Default App</strong> is in the right-click menu, and <strong>Ctrl+Shift+A saves every changed file</strong> (Save All).</li>
-    <li><strong>API keys stay out of the settings file</strong>: the Comic Vine key and the GCD account are stored in your operating system&rsquo;s credential store (Windows Credential Manager, macOS Keychain or the Linux keyring), entered in one <strong>Tools &gt; API Keys&hellip;</strong> dialog that never shows the stored value. Where there is no credential store, the app asks before falling back to an unencrypted file.</li>
-    <li><strong>Validation stamp</strong>: Validate / Fix Issues records the result (OK, or ISSUES while something is left to fix) and the time inside the CBZ, in a small <code>&lt;RedactorScan&gt;</code> element in ComicInfo.xml, written when you Save. Other readers such as ComicRack, Kavita and ComicTagger skip it. If the pages change afterwards, the Status column says &ldquo;(changed since)&rdquo;.</li>
-    <li><strong>Collection tools</strong> (Scan Collection Folder, Collection Report, Compare Library with GCD) live in a <strong>Collection</strong> submenu under Tools.</li>
-    <li><strong>Archives from older tools keep their names</strong>: page and folder names without the ZIP &ldquo;UTF-8&rdquo; flag are shown correctly when their bytes are really UTF-8 (and Save flags them, repairing the file for other readers); names in a local code page are kept byte for byte rather than guessed. The collection scan and the editor now use one rule for finding <code>ComicInfo.xml</code> (a root one wins, otherwise the shallowest nested one), and Save writes a nested one at the archive root.</li>
-    <li><strong>Safer saves</strong>: Save, Remove Pages, Clean Up and Resize share one rewrite routine; the original is replaced only by a finished, checked copy, temp files are cleaned up after any failure, a failed conversion fails just that file instead of stopping the batch, and CBT archives are extracted without following <code>../</code> names, absolute paths or links.</li>
-    <li><strong>Progress box fix</strong>: a &ldquo;Scanning&hellip;&rdquo; (or similar) progress box could stay on screen for good after its work had finished, when the work took about a third of a second or more. It now closes together with its work.</li>
+    <li><strong>Comic Vine</strong>, <strong>Grand Comics Database</strong> and <strong>Bedetheque</strong> find one issue. The program shows the found cover beside your cover.</li>
+    <li><strong>Comic Vine</strong> goes through your files one at a time: ◀◀ goes back, ▶ uses this issue, and ▶▶ goes to the next file.</li>
+    <li><strong>Manga (AniList + MangaUpdates)</strong> finds a series, not one volume. All the volumes get the same details and keep their own number.</li>
+    <li><strong>Local databases</strong>: search a copy of the GCD database, or your own ComicRack library, without a network.</li>
+    <li><strong>Read Filename Tags</strong> reads series, number, year and title from the file name. It knows about 350 scan groups.</li>
+    <li><strong>Parse Filename</strong> reads details from the file name and the folders with a pattern, such as <code>%series% %number% - %title%</code>.</li>
+  </ul>
+  <p><strong>Warning:</strong> Tick <strong>Review changes before applying</strong> in the lookup window if your files already have details. Without it, the found details replace the old ones and are saved at once. No copy is made. The way back is Undo and a new save, or History.</p>
+
+  <h3>Rename and move</h3>
+  <ul class="feature-list">
+    <li><strong>Rename / Export / Move</strong> (Ctrl+E) makes file names from the details, exports copies, or moves files into folders. A preview shows each new name first.</li>
+    <li>If a name is taken, the new name gets a number, such as <code>(2)</code>. No other file is replaced.</li>
+    <li><strong>ASCII-safe filenames</strong> changes accented letters to plain letters: é to e, æ to ae, ß to ss.</li>
+    <li><strong>Macros</strong>: save up to five patterns and start them with Ctrl+Shift+1 to Ctrl+Shift+5.</li>
+    <li><strong>Move to Folder</strong> (Ctrl+Shift+M) moves the selected files to one folder. It skips a name that is already there.</li>
+  </ul>
+
+  <h3>Repair and convert</h3>
+  <ul class="feature-list">
+    <li><strong>Validate and Fix</strong> finds wrong page counts, impossible dates, wrong language codes and file name text in the title. You choose the repairs.</li>
+    <li><strong>Validation stamp</strong>: the result of the check and its time go into <code>ComicInfo.xml</code> when you save. Other readers skip it.</li>
+    <li><strong>Convert to CBZ</strong> changes CBR, CB7 and CBT files. The program checks each new file before it touches the original.</li>
+    <li><strong>Clean Up Archive Contents</strong> removes files that are not pages, takes pages out of folders and gives pages plain numbers. Each is a separate choice. The page order stays the same.</li>
+    <li><strong>Remove Credit Pages</strong>: tick a &ldquo;scanned by&rdquo; page once. The program then finds the same picture in other files, also in another size.</li>
+    <li><strong>Resize Images</strong> makes large pages smaller: 1440 pixels wide by default, and twice that for a double page. It can write JPEG or WebP.</li>
+    <li>The <strong>Size</strong> column shows the usual page width: yellow is under 1000 pixels, green is 1000 to 1599, orange is 1600 or more.</li>
+    <li><strong>Tag Low-Res Scans</strong> adds the tag <code>Low-res scan</code>, so that you can find these comics later, also in Komga or Kavita.</li>
+    <li><strong>Find Duplicates</strong> compares the pages, not the names. It suggests the copy to keep.</li>
+  </ul>
+
+  <h3>Check a whole collection</h3>
+  <ul class="feature-list">
+    <li><strong>Scan Collection Folder</strong> makes a list of all your comics. It reads only the table of contents and the details of each file.</li>
+    <li><strong>Collection Report</strong> lists files in the wrong folder, split series, duplicates, wrong formats, missing details and paths that are too long for Windows.</li>
+    <li>The report changes nothing. The column <strong>Fix with</strong> names the command that repairs each problem.</li>
+    <li><strong>Compare Library with GCD</strong> lists what your ComicRack library has and the GCD does not have, and the reverse.</li>
+  </ul>
+  <p><strong>Warning:</strong> Choose <strong>Don't fingerprint covers</strong> or <strong>Fingerprint covers (kept in the scan file)</strong> if a scan must not change your comics. The third choice writes a cover fingerprint into each CBZ file. No copy is made, and you cannot undo it.</p>
+
+  <h2 id="redact">Redact: many jobs in one run</h2>
+  <p><strong>Redact</strong> (Ctrl+Shift+E) works through a list of steps, the recipe, on the selected files.</p>
+  <p><strong>Warning:</strong> Select only the files that you want to change. Redact starts at once, without a question, and saves each file in place. The original goes to the Recycle Bin. Undo cannot reverse it: restore the original from the Recycle Bin.</p>
+  <ul class="feature-list">
+    <li><strong>On by default</strong>: convert to CBZ, clean up the archive, fill empty fields, repair the details, and tag low-res scans.</li>
+    <li>The empty fields come from the file name, the folders, the local databases and then Comic Vine, if you saved a key.</li>
+    <li><strong>Off by default</strong>: remove credit pages, resize pages, look up manga, rename, and move into folders. The clean-up step also keeps the page names.</li>
+    <li>If the program is less than 90% sure of a value, it does not write it. The report lists it under <strong>Needs review</strong>.</li>
+    <li>Redact skips files with changes that you did not save, and names them in the report.</li>
+    <li>If nothing is selected, the program asks before it works on all the files.</li>
+    <li><strong>Export / Import Settings</strong> (File menu) copies your recipe, patterns and columns to another computer in one JSON file. Import shows every change first. The file never holds passwords or API keys.</li>
   </ul>
 
   <h2 id="sources">Where the metadata comes from</h2>
-  <p>The ƆBZ Redactor works on its own: editing, Validate / Fix Issues, resizing and conversion need no outside source. Lookups are optional, and every one is a review-then-Apply step. Online sources are only asked when you run a lookup. Local databases are built from files <strong>you</strong> download or already own; the app never bundles or downloads them. <a href="#redact">Redact</a> uses a local database first when one is set up, then Comic Vine when a key is saved, and applies only matches at or above its confidence threshold. The <a href="../redactors/#sources">hub</a> has all four apps side by side.</p>
+  <p>You can edit, repair, resize and convert without any outside source. The program asks an online source only when you start a lookup, or when a Redact step needs one.</p>
+  <p>You download the local databases yourself. The program has none of them inside. The hub page shows <a href="../redactors/#sources">the sources of all the Redactors</a>.</p>
 
   <h3>Online sources</h3>
   <div class="table-wrap">
@@ -165,27 +227,27 @@
       <tbody>
         <tr>
           <th scope="row"><a href="https://comicvine.gamespot.com/api/">Comic Vine</a></th>
-          <td>Series, issue title, summary, date, creator credits, characters / teams / locations, publisher; the issue&rsquo;s Comic Vine page goes in Web.</td>
-          <td>Your own free Comic Vine API key. You register for it yourself; it is stored in your operating system&rsquo;s credential store.</td>
-          <td>Metadata &gt; Look Up &gt; Comic Vine.</td>
+          <td>Series, title, summary, date, credits, characters, teams, locations and publisher. The address of the issue goes in Web.</td>
+          <td>Your own free API key, stored in your operating system&rsquo;s credential store.</td>
+          <td><strong>Metadata &gt; Look Up &gt; Comic Vine</strong>.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://www.comics.org/api/">Grand Comics Database</a> (web API)</th>
-          <td>The same fields from GCD, with structured credits; the issue&rsquo;s GCD page goes in Web. Needs a series name and an issue number.</td>
-          <td>No key. An optional free GCD account raises GCD&rsquo;s hourly limit for anonymous use; the password is stored in your credential store.</td>
-          <td>Metadata &gt; Look Up &gt; Grand Comics Database. GCD data is under the licence described in <a href="../redactors/#data-licences">Data and licences</a>.</td>
+          <td>The same fields, from GCD. The address of the issue goes in Web.</td>
+          <td>A series name and an issue number. A free GCD account is optional and raises the hourly limit.</td>
+          <td>The <a href="../redactors/#data-licences">GCD licence</a> applies to the data.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://anilist.co/">AniList</a> and <a href="https://www.mangaupdates.com/">MangaUpdates</a> (manga)</th>
-          <td>Series level only: title, summary, start date, genres and tags, author and artist, publisher (the English one when MangaUpdates has it), volume count of a finished series, rating, Manga flag and age rating; AniList&rsquo;s page goes in Web. Nothing per volume (no ISBN, date or cover).</td>
-          <td>No key. Two free public APIs; AniList&rsquo;s request limit is low, so requests are spaced and a series is asked about once per run.</td>
-          <td>Metadata &gt; Look Up &gt; Manga, and the Redact step &ldquo;Fill empty fields from AniList and MangaUpdates (manga)&rdquo; (off by default). Credit: data from AniList and MangaUpdates.</td>
+          <td>Details of the series: title, summary, start date, genres, author, artist, publisher, number of volumes, rating and age rating.</td>
+          <td>No key.</td>
+          <td>They have no ISBN, date or cover for one volume. Data from AniList and MangaUpdates.</td>
         </tr>
         <tr>
           <th scope="row"><a href="https://www.bedetheque.com/">Bedetheque</a></th>
-          <td>Francophone comics (bande dessin&eacute;e): credits, publisher, date, ISBN, summary; the album&rsquo;s page goes in Web. Needs a series name and an issue number.</td>
-          <td>No key. Read from Bedetheque&rsquo;s web pages, one issue at a time, through a Cloudflare-passing helper (cloudscraper), not from an official API.</td>
-          <td>Because it reads web pages, it can stop working if the site changes.</td>
+          <td>Comics in French (bande dessin&eacute;e): credits, publisher, date, ISBN and summary.</td>
+          <td>A series name and an issue number. No key.</td>
+          <td>The program reads the web pages of the site, with the cloudscraper library. It can stop working if the site changes.</td>
         </tr>
       </tbody>
     </table>
@@ -200,60 +262,78 @@
       <tbody>
         <tr>
           <th scope="row">GCD data dump (SQLite)</th>
-          <td>Series, title, date, genre, characters, publisher, language, structured credits (writer, penciller, inker, colorist, letterer, editor) and the issue&rsquo;s GCD page. No cover images.</td>
-          <td>You download GCD&rsquo;s SQLite dump yourself from comics.org (a free account is needed to download it; <code>current.zip</code> is about 2 GB and holds a database of about 7 GB) and point the app at the unzipped <code>.db</code> file. The app only reads it.</td>
-          <td>Milliseconds per file, no hourly limit. Tools &gt; GCD Local Database explains the steps.</td>
+          <td>Series, title, date, genre, characters, publisher, language, credits and the address of the issue. No covers.</td>
+          <td>A free account at comics.org, to download the file: about 2 GB, or 7 GB unpacked.</td>
+          <td>No hourly limit. <strong>Tools &gt; GCD Local Database</strong> shows the steps. The program never changes this file.</td>
         </tr>
         <tr>
           <th scope="row">Your ComicRack library</th>
-          <td>Series, issues, credits, characters, summaries and the Comic Vine link, from your own library. File paths, sizes and reading history are never copied.</td>
-          <td>Your own <code>ComicDb.xml</code> (plain or zipped); Tools &gt; ComicRack Library Database converts it once into a local database (about 30&ndash;40 seconds for 234,000 books on the author&rsquo;s library).</td>
-          <td>Also feeds <strong>Compare ComicRack Library with GCD</strong>, which saves what your library has that the GCD lacks (and the reverse) as spreadsheets.</td>
+          <td>Series, issues, credits, characters, summaries and Comic Vine links from your own library.</td>
+          <td>Your own <code>ComicDb.xml</code>, plain or zipped.</td>
+          <td><strong>Tools &gt; ComicRack Library Database</strong> makes the local database. It leaves out file paths and reading history.</td>
         </tr>
       </tbody>
     </table>
   </div>
-
-  <h3>From the file itself</h3>
-  <ul class="feature-list">
-    <li>The <strong>filename</strong>: Read Filename Tags and Parse Filename read series, number, year and title, and sort scene-style bracketed tags (scan group, format, notes).</li>
-    <li>The <strong>folder path</strong>: a pattern with <code>/</code> reads the folders above the file, counted from your library root; Redact has a matching step that fills only empty fields.</li>
-  </ul>
-  <p class="note">Licences and required acknowledgements for these sources are collected under <a href="../redactors/#data-licences">Data and licences</a> on the hub.</p>
+  <p class="note">The licences of these sources, and the notices that they ask for, are in <a href="../redactors/#data-licences">Data and licences</a>.</p>
 
   <h2 id="cli">Command line</h2>
-  <p>The ƆBZ Redactor can be driven from a terminal, a batch file or Task Scheduler. It is the <strong>same program</strong>: there is no second download. <code>cbzredactor.exe</code> with a command name as its first argument runs that command and never opens a window; with no arguments, or with a file or folder, it opens the window as before. The commands use the same code as the window, so they give the same results, and not every window function has a command: these are the ones meant for scripting.</p>
+  <p>The ƆBZ Redactor also works without a window, from a terminal, a batch file or Task Scheduler. It is the same program, so there is no second download. Start it with a command name, and it opens no window. Not every function of the window has a command.</p>
   <div class="table-wrap">
     <table class="format-table">
       <thead>
         <tr><th>Command</th><th>What it does</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row"><code>info</code></th><td>Show each comic's format, page count and ComicInfo fields.</td></tr>
-        <tr><th scope="row"><code>set</code></th><td>Set or clear ComicInfo fields (<code>-s Series=Saga -s Number=3</code>, <code>--clear Notes</code>) and save in place.</td></tr>
-        <tr><th scope="row"><code>convert</code></th><td>Turn CBR, CB7, CBT (and a <code>.cbz</code> that is really another format) into a real <code>.cbz</code> beside the original; <code>--resize</code> shrinks the pages in the same pass.</td></tr>
-        <tr><th scope="row"><code>rename</code></th><td>Rename from the metadata with a pattern such as <code>%series% %number% - %title%</code>.</td></tr>
-        <tr><th scope="row"><code>move</code></th><td>Move or copy into a folder tree under your library root, <code>%publisher%/%series%/%series% %number%</code>.</td></tr>
-        <tr><th scope="row"><code>redact</code></th><td>Run the same Redact recipe as the window: convert, clean up, credit pages, resize, fill from the file name and path, lookups, validate and fix, tag, rename, move.</td></tr>
+        <tr>
+          <th scope="row"><code>info</code></th>
+          <td>Shows the real format, the page count and the ComicInfo fields. It changes nothing.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>set</code></th>
+          <td>Sets or clears fields (<code>-s Series=Saga -s Number=3</code>, <code>--clear Notes</code>) and saves in place.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>convert</code></th>
+          <td>Makes a CBZ file beside each CBR, CB7 or CBT file. It keeps the original, unless you add <code>--trash-original</code>. <code>--resize</code> also makes the pages smaller.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>rename</code></th>
+          <td>Renames files with a pattern, such as <code>%series% %number% - %title%</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>move</code></th>
+          <td>Moves or copies files into folders under your library root.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>redact</code></th>
+          <td>Runs the same Redact recipe as the window.</td>
+        </tr>
       </tbody>
     </table>
   </div>
+  <p><strong>Warning:</strong> Add <code>-n</code> (<code>--dry-run</code>) first to a command that changes files. It shows the result and changes nothing. Without it, the commands start at once and ask no questions. <code>set</code> keeps no copy, and the command line has no Undo.</p>
   <pre class="cli-example"><code>cbzredactor info "D:\Comics\Saga" --fields series,number,year
 cbzredactor set "D:\Comics\Saga" -s Publisher="Image Comics" -s Year=2012 -n
-cbzredactor convert "D:\Incoming" --resize --trash-original
+cbzredactor convert "D:\Incoming" --resize -n
 cbzredactor rename "D:\Comics\Saga" -p "%series% %number% - %title%" --zero-pad 3 -n
-cbzredactor move "D:\Incoming" -p "%publisher%/%series%/%series% %number%" --root "D:\Library"
-cbzredactor redact "D:\Incoming" --disable lookup --trash-dir "D:\Trash" --json -o report.json</code></pre>
-  <p>Every command takes comics, folders (searched recursively; <code>-R</code> for the top level only) or wildcards. Every command that changes comics has <code>-n</code> / <code>--dry-run</code> to preview the result first. <code>--json</code> prints one JSON document instead of text, <code>-o FILE</code> writes the result to a file, and <code>-q</code> silences progress. The exit code says how it went: 0 done, 1 some comics failed, 2 bad arguments, 70 an internal error, 130 interrupted.</p>
+cbzredactor move "D:\Incoming" -p "%publisher%/%series%/%series% %number%" --root "D:\Library" -n
+cbzredactor redact "D:\Incoming" --disable lookup -n --json -o report.json</code></pre>
   <ul class="feature-list">
-    <li><strong>Nothing is overwritten</strong>: a taken name gets <code>(2)</code>, <code>(3)</code>, and a file the pattern gives no name for is skipped, not called &ldquo;untitled&rdquo;. A mistyped <code>%token%</code> is refused instead of silently rendering as nothing.</li>
-    <li><strong>Nothing is deleted for good</strong>: an original replaced by Redact or a conversion goes to the Recycle Bin, or to the folder you give with <code>--trash-dir</code>, for a machine that has none.</li>
-    <li><strong>No undo</strong>: unlike the window, the command line is not recorded in the app's rename log. Preview with <code>--dry-run</code>.</li>
-    <li><strong>Your settings apply</strong>: the saved Redact recipe, library root, offline databases, and the zero-pad and ASCII choices from the Rename window are what the commands use, unless a flag says otherwise (<code>--recipe FILE</code>, <code>--root</code>, <code>--zero-pad</code>, <code>--ascii</code>).</li>
+    <li>You can give comics, folders and wildcards. The program also looks in subfolders, unless you add <code>-R</code>.</li>
+    <li><code>--json</code> prints one JSON document. <code>-o FILE</code> writes the result to a file. <code>-q</code> hides the progress.</li>
+    <li>The exit code is 0 (done), 1 (some files failed), 2 (wrong arguments), 70 (error in the program) or 130 (you stopped it).</li>
+    <li><code>rename</code> and <code>move</code> never replace another file. If a name is taken, the new name gets <code>(2)</code>, <code>(3)</code> and so on.</li>
+    <li>If a pattern has a wrong <code>%token%</code>, the program refuses it. If a file has no value for the pattern, the program skips that file.</li>
+    <li>The commands use the settings of the window: the Redact recipe, the library root and the local databases. Options such as <code>--recipe FILE</code> and <code>--root</code> replace them.</li>
+    <li><code>redact</code> sends each original to the Recycle Bin, or to the folder that you give with <code>--trash-dir</code>.</li>
+    <li><code>set</code>, <code>rename</code> and <code>move</code> skip a CBR, CB7 or CBT file. Convert it first.</li>
+    <li>The program first looks for a Comic Vine key in <code>COMICVINE_API_KEY</code>, and then uses the saved key.</li>
   </ul>
-  <p>A Comic Vine key is read from the <code>COMICVINE_API_KEY</code> environment variable if it is set, else from the app's saved one. A CBR, CB7 or CBT is skipped by <code>set</code>, <code>rename</code> and <code>move</code> until it has been converted.</p>
-  <h3>Using it from scripts (Windows)</h3>
-  <p>The Windows program is a windowed one, so an interactive shell does not wait for it. For automation ask for the result in a file, wait for the process, and read the exit code:</p>
+  <p>The <a href="https://github.com/Erlbon/cbzredactor#command-line">full command line reference</a> on GitHub lists every option and JSON field.</p>
+
+  <h3>Use it in a Windows script</h3>
+  <p>A Windows terminal does not wait for this program. In a script, write the result to a file, wait for the program, and read the exit code:</p>
   <pre class="cli-example"><code>cbzredactor.exe redact "D:\Incoming" --json --output "%TEMP%\redact.json"
 if errorlevel 1 echo something failed
 
@@ -262,20 +342,27 @@ start /wait cbzredactor.exe redact "D:\Incoming" --quiet
 # PowerShell
 $p = Start-Process cbzredactor.exe -ArgumentList 'redact','D:\Incoming','--json','-o','C:\Temp\redact.json' -Wait -PassThru
 $p.ExitCode</code></pre>
-  <p>In a batch file write <code>%%</code> for each <code>%</code> of a pattern (<code>-p "%%series%% %%title%%"</code>), as cmd expands a single <code>%name%</code> itself. On Linux the program behaves like any command-line tool. The full reference, with every option and JSON field, is in the <a href="https://github.com/Erlbon/cbzredactor#command-line">repository README</a>.</p>
+  <p>In a batch file, write <code>%%</code> for each <code>%</code> of a pattern: <code>-p "%%series%% %%title%%"</code>. On Linux, the program works like any other command-line tool.</p>
 
-  <h2>Requirements</h2>
-  <p>Three downloads on each release: <code>cbzredactor-setup.exe</code> installs it on Windows for you alone (no administrator rights, a Start menu entry), <code>cbzredactor.exe</code> is one file to run from anywhere, and <code>cbzredactor-linux-x86_64.tar.gz</code> for 64-bit Linux (Ubuntu 22.04+, Debian 12+, Fedora 36+, Mint 21+ and the like — unpack and run; settings live in <code>~/.config/cbzredactor/</code>). No separate Python install needed. Both Windows downloads update themselves through Help &gt; Check for Updates; a copy older than v2026-11-28-02 must be updated by hand once. Full details and the changelog are in the <a href="https://github.com/Erlbon/cbzredactor">GitHub repository</a>.</p>
+  <h2>What you need</h2>
+  <ul class="feature-list">
+    <li><strong>Windows, 64-bit.</strong> <code>cbzredactor-setup.exe</code> installs the program for you alone and needs no administrator rights. <code>cbzredactor.exe</code> is one file that runs from any folder.</li>
+    <li><strong>Linux, 64-bit</strong> (x86_64): Ubuntu 22.04, Debian 12, Fedora 36, Mint 21, or later. Unpack <code>cbzredactor-linux-x86_64.tar.gz</code> and start <code>cbzredactor</code>. The settings are in <code>~/.config/cbzredactor/</code>.</li>
+    <li>For CBR files: a program that can read RAR files, such as <code>unrar</code>, <code>unar</code>, <code>bsdtar</code> or <code>7z</code>, in your <code>PATH</code>.</li>
+    <li>You do not need to install Python.</li>
+    <li>On Windows, <strong>Help &gt; Check for Updates</strong> installs a new version. Update a copy that is older than v2026-11-28-02 by hand, one time. On Linux, download the new file.</li>
+  </ul>
+  <p>The <a href="https://github.com/Erlbon/cbzredactor">GitHub repository</a> has the user guide and the <a href="https://github.com/Erlbon/cbzredactor/blob/main/CHANGELOG.md">changelog</a>.</p>
 
   <h2>Inspirations</h2>
-  <p>Two older tools shaped parts of this one — no code from either is used:</p>
+  <p>Two older programs gave ideas for this one. It uses no code from them.</p>
   <ul class="feature-list">
-    <li><strong><a href="https://zentastic.subcutis.net/blog/2012/01/30/zencbr-comic-book-archive-maintenance-utility/">ZenCBR</a></strong> by the late Shannon Larratt — the scene-tag handling behind Read Filename Tags (matching whole bracketed phrases against a learned list of release groups) and its name-cleaning rules. The built-in tag list was seeded from a ZenCBR training list.</li>
-    <li><strong><a href="https://github.com/tomek-o/CbxConverter">CbxConverter</a></strong> by tomek-o — the Size column and the Resize Images options (height limit, output format, width presets), done here in-process with Pillow instead of ImageMagick.</li>
+    <li><strong><a href="https://zentastic.subcutis.net/blog/2012/01/30/zencbr-comic-book-archive-maintenance-utility/">ZenCBR</a></strong> by the late Shannon Larratt: the way to read scan tags in file names. The first list of scan groups comes from ZenCBR.</li>
+    <li><strong><a href="https://github.com/tomek-o/CbxConverter">CbxConverter</a></strong> by tomek-o: the Size column and the choices of Resize Images.</li>
   </ul>
 
   <h2>The rest of the family</h2>
-  <p>The ƆBZ Redactor shares its UI and core editing patterns with three sibling tools, via <a href="https://github.com/Erlbon/redactor_common">redactor_common</a>:</p>
+  <p>The five Redactors work in the same way and share the code in <a href="https://github.com/Erlbon/redactor_common">redactor_common</a>:</p>
   <div class="sibling-list">
     <a href="../epubredactor/"><img src="../assets/img/epubredactor.png" alt="">The ƎPUB Redactor</a>
     <a href="../mp3redactor/"><img src="../assets/img/mp3redactor.png" alt="">The ɯP3 Redactor</a>
@@ -291,7 +378,7 @@ $p.ExitCode</code></pre>
     <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">All the Redactor Tools</a>
     <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
     <a href="../roda/"><img src="../assets/img/roda.png" alt="">Roda</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 </main>
 
