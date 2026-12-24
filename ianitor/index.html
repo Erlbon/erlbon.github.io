@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ianitor — IanitorPE, a Windows Rescue Stick You Build Yourself (WinPE)</title>
-<meta name="description" content="Windows will not start? A disk is failing? Files gone? IanitorPE is a free Windows PE rescue stick you build yourself: it boots the PC from USB and helps you repair it or get your files off it. Part of Ianitor, rescue and repair tools for Windows, all open source or free.">
+<meta name="description" content="Windows will not start? A disk is failing? Files are gone? IanitorPE is a free Windows PE (WinPE) rescue stick that you build yourself. It starts the PC from USB. It helps you repair Windows or save your files.">
 <link rel="canonical" href="https://erlbon.github.io/ianitor/">
 <link rel="icon" href="../assets/img/ianitor.png" type="image/png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ianitor — IanitorPE, a Windows rescue stick you build yourself">
-<meta property="og:description" content="Windows will not start? A disk is failing? Files gone? IanitorPE boots the PC from USB and helps you get it back, or get your files off it.">
+<meta property="og:description" content="Windows will not start? A disk is failing? Files are gone? IanitorPE starts the PC from USB and helps you repair Windows or save your files.">
 <meta property="og:url" content="https://erlbon.github.io/ianitor/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/ianitor-desktop-menu.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-  /* The parts of Ianitor: small cards, one per own tool (1715A) */
+  /* The parts of Ianitor: small cards, one per own tool */
   .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 16px 0; }
   .parts .part { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 12px 14px; color: var(--text); text-decoration: none; }
   .parts a.part:hover { border-color: var(--card-accent, var(--accent)); }
@@ -35,7 +35,7 @@
   .steps { margin: 12px 0 18px; padding-left: 1.4em; }
   .steps li { margin: 4px 0; }
   .for-tech { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--panel-border); color: var(--text-dim); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  /* 1753A: on a narrow screen each table row becomes a small card (page-local; style.css is the site thread's call) */
+  /* On a narrow screen each table row becomes a small card (only on this page) */
   @media (max-width: 600px) {
     .format-table thead { display: none; }
     .format-table, .format-table tbody, .format-table tr, .format-table th, .format-table td { display: block; width: auto; }
@@ -51,7 +51,7 @@
   "@type": "SoftwareApplication",
   "name": "Ianitor",
   "alternateName": "IanitorPE",
-  "description": "Ianitor is a project of rescue and repair tools for Windows PCs, all open source or free. Its main part, IanitorPE, is a Windows PE rescue stick that the user builds from their own Windows ADK with Ianitor's builder. It boots a PC from USB, runs in memory, and carries tools to check disks, get files off a failing or formatted disk, repair a Windows that will not start, scan for viruses, test hardware and reinstall Windows.",
+  "description": "Ianitor is a project of rescue and repair tools for Windows PCs, all open source or free. Its main part, IanitorPE, is a Windows PE (WinPE) rescue stick. You build it with the Ianitor builder from your own copy of the Windows ADK. It starts a PC from USB and runs in memory. Its tools check disks, save files from a failing or formatted disk, repair Windows, scan for viruses, test hardware and reinstall Windows.",
   "url": "https://erlbon.github.io/ianitor/",
   "codeRepository": "https://github.com/Erlbon/Ianitor",
   "operatingSystem": "Windows 10, Windows 11 (to build)",
@@ -63,7 +63,7 @@
     "Disk checks and a disk hub (Disk Generalmajor), a fake drive check (Litmus) and a disk wiper (Viper)",
     "Data rescue: copy a failing disk (Effigi), recover a formatted NTFS disk (Salvage), TestDisk-I and PhotoRec-I",
     "Boot repair, Windows repair, Startup doctor, Virus scan (ClamAV), PEroxide dejunker, Account unlock",
-    "Hardware sensors, memory test, crash dump reader, licence key saver",
+    "Hardware sensors, memory test, crash dump reader, Windows key saver",
     "Every tool open source or free"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -86,16 +86,16 @@
     <img class="icon" src="../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
     <div>
       <h1>Ianitor</h1>
-      <p class="tagline" style="margin-bottom:0">Windows will not start? A disk is failing? Files gone? <strong>IanitorPE</strong> is a rescue stick that boots the PC from USB and helps you get it back, or get your files off it.</p>
+      <p class="tagline" style="margin-bottom:0">Windows will not start? A disk is failing? Files are gone? <strong>IanitorPE</strong> is a USB rescue stick. It starts the PC and helps you repair Windows or save your files.</p>
     </div>
   </div>
-  <p>Ianitor is the project behind it: rescue and repair tools for Windows, all open source or free.</p>
+  <p>IanitorPE is part of Ianitor, a project of rescue and repair tools for Windows. All the tools are open source or free.</p>
 
   <p><strong>How it works:</strong></p>
   <ol class="steps">
-    <li>On any working Windows 10 or 11 PC, build the stick (there is no ready-made download; <a href="#no-iso">the reason is below</a>).</li>
+    <li><a href="#build-it">Build the stick</a> on a Windows 10 or 11 PC that works. There is no ready-made download (<a href="#no-iso">read why</a>).</li>
     <li><a href="#start-it">Start the broken PC from the stick.</a></li>
-    <li>Pick what is wrong in the menu.</li>
+    <li>In the menu, choose the tool for your problem.</li>
   </ol>
 
   <div class="btn-row">
@@ -107,17 +107,18 @@
   <div class="screenshots">
     <figure>
       <img src="../assets/img/screenshots/ianitor-desktop-menu.png" alt="The IanitorPE desktop with the IanitorPE menu open on its Disks tab: tiles for Disk Generalmajor, Disk space, CrystalDiskInfo, TestDisk, Viper, Dossier, Find files, Effigi, Salvage and PhotoRec." width="1280" height="800">
-      <figcaption>IanitorPE: the desktop and the IanitorPE menu, on the Disks tab. (The pictures on this page were drawn by the tools themselves with made-up disks and PCs.)</figcaption>
+      <figcaption>The IanitorPE desktop, with the menu open on the Disks tab. The disks and PCs in the pictures on this page are examples, not real ones.</figcaption>
     </figure>
   </div>
 
   <h2>What it is</h2>
-  <p>Windows Preinstallation Environment (WinPE) is the lifeboat of the Windows OS: it gives you a command prompt and just enough Windows to run a few commands, usually for setup or troubleshooting. If WinPE is a tiny open boat with oars, IanitorPE is a boat with a toolbox and an outboard engine: a desktop, a menu sorted by problem, and tools for the common ways a PC goes wrong.</p>
-  <p>IanitorPE is a rescue disk of the same kind as Hiren's BootCD. You start a broken PC from the stick, and the menu asks what is wrong, not which program you want. Ianitor has one firm rule: every tool is open source, or at least free. Where an open-source tool lacks a graphical interface, a fix or a Windows build, we make it, and report what we find to its makers, with our patch (<a href="history/">history</a>).</p>
+  <p>Windows PE (Windows Preinstallation Environment, or WinPE) is a very small Windows from Microsoft. People use it to install Windows and to find faults. It gives you a command prompt and little more. IanitorPE adds a desktop, a menu sorted by problem, and tools for the common faults of a PC.</p>
+  <p>IanitorPE is a rescue disk of the same type as Hiren's BootCD. You start the broken PC from the stick. The menu is sorted by problem, so you do not need to know the names of the programs.</p>
+  <p>Ianitor has one firm rule: every tool is open source, or at least free. Some open-source tools have no graphical interface, have a fault, or do not run on Windows. We then make the missing part, and tell the makers what we found (<a href="history/">history</a>).</p>
 
   <h2 id="problems">What it can do for you</h2>
-  <p>Many of our own tools are pretty fresh, consider them beta. We have tested that they work, and we continue to test them vigorously, but keep in mind that there are configurations that we have not gotten around to testing yet. Unforeseen errors might occur.</p>
-  <p>The IanitorPE menu has three tabs: Disks, Windows and Hardware. By problem:</p>
+<p><strong>Warning:</strong> Copy your important files to another disk before you change a disk or repair Windows. Many of our tools are in beta. We test them, but we have not tested all types of PC, so errors can occur.</p>
+  <p>The IanitorPE menu has three tabs: Disks, Windows and Hardware. This table is sorted by problem:</p>
   <div class="table-wrap">
     <table class="format-table">
       <thead>
@@ -126,18 +127,18 @@
       <tbody>
         <tr>
           <th scope="row">My PC will not start</th>
-          <td>Boot repair, Windows repair (DISM and SFC), Startup doctor, Minidump reader (why it crashed), Logs, TestDisk-I (lost partitions)</td>
-          <td><span class="kind">ours; TestDisk-I over TestDisk (open source)</span></td>
+          <td>Boot repair, Windows repair (DISM and SFC), Startup doctor, Minidump reader (shows why Windows crashed), Logs, TestDisk-I (finds lost partitions)</td>
+          <td><span class="kind">ours; TestDisk-I uses TestDisk (open source)</span></td>
         </tr>
         <tr>
-          <th scope="row">A disk is failing, or acting up</th>
-          <td>Disk Generalmajor (every disk at a glance), CrystalDiskInfo (the disk's own health data), Effigi (copy it to a new disk before it dies), Litmus (is this USB stick fake?)</td>
-          <td><span class="kind">ours; CrystalDiskInfo open source; Effigi over GNU ddrescue</span></td>
+          <th scope="row">A disk is failing or has faults</th>
+          <td>Disk Generalmajor (shows all disks), CrystalDiskInfo (shows disk health), Effigi (copies a failing disk to a new one), Litmus (finds fake USB sticks)</td>
+          <td><span class="kind">ours; Effigi uses GNU ddrescue; CrystalDiskInfo is open source</span></td>
         </tr>
         <tr>
           <th scope="row">I deleted or formatted something</th>
           <td>PhotoRec-I (photos and documents), Salvage (a disk formatted by mistake), TestDisk-I (a lost partition)</td>
-          <td><span class="kind">ours, over PhotoRec, RecuperaBit and TestDisk (open source)</span></td>
+          <td><span class="kind">ours; they use PhotoRec, RecuperaBit and TestDisk (open source)</span></td>
         </tr>
         <tr>
           <th scope="row">I need my files off this PC</th>
@@ -147,138 +148,188 @@
         <tr>
           <th scope="row">It has a virus, or is full of junk</th>
           <td>Virus scan (with undo), PEroxide dejunker, Startup doctor</td>
-          <td><span class="kind">ours, over ClamAV and BleachBit (open source)</span></td>
+          <td><span class="kind">ours; they use ClamAV and BleachBit (open source)</span></td>
         </tr>
         <tr>
           <th scope="row">I am locked out of Windows</th>
-          <td>Account unlock (local accounts only, not a Microsoft account; blanking a password also loses saved passwords and files encrypted with it)</td>
+          <td>Account unlock, for local accounts only. It cannot open a Microsoft account. <strong>Read <a href="#password">what you lose</a> first.</strong></td>
           <td><span class="kind">ours</span></td>
         </tr>
         <tr>
-          <th scope="row">I want a clean Windows</th>
-          <td>Licence mover (save the PC's keys and program list first), Viper (wipe a disk), Install Windows</td>
-          <td><span class="kind">ours; Install Windows is W11PPI, over Windows Setup</span></td>
+          <th scope="row">I want to install Windows again</th>
+          <td>Licence transfer (saves the Windows keys and the program list), Viper (disk wiper), Install Windows. <strong>Read the warning below first.</strong></td>
+          <td><span class="kind">ours; Install Windows is W11PPI, which uses Windows Setup</span></td>
         </tr>
         <tr>
           <th scope="row">Is the hardware OK?</th>
           <td>Hardware (parts, sensors and a stress test), Memory test</td>
-          <td><span class="kind">ours, over LibreHardwareMonitor (open source); Windows Memory Diagnostic from Microsoft</span></td>
+          <td><span class="kind">ours; Hardware uses LibreHardwareMonitor (open source); Memory test is Windows Memory Diagnostic from Microsoft</span></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p>The desktop is <strong>RodaPE</strong>, the IanitorPE build of <a href="../roda/">Roda</a>, our fork of the Cairo desktop. Wi-Fi is in its top bar.</p>
+  <p><strong>Warning:</strong> Make sure that you chose the correct disk before you start one of these tools. Compare its model, size and partitions with the real disk. You cannot get the data back, except from a copy that you made before.</p>
+  <ul>
+    <li><strong>Viper</strong> destroys all the data on the disk.</li>
+    <li><strong>Effigi</strong> erases the new disk before it copies to it.</li>
+    <li><strong>Install Windows</strong> can erase the disk that you choose in Windows Setup.</li>
+    <li><strong>Disk Generalmajor</strong> can format and delete partitions.</li>
+  </ul>
+  <p>The desktop of the stick is <strong>RodaPE</strong>. It is the IanitorPE version of <a href="../roda/">Roda</a>, our fork of the Cairo desktop. Wi-Fi is in its top bar.</p>
 
   <div class="screenshots pair">
     <figure>
       <img src="../assets/img/screenshots/ianitor-diskgeneralmajor.png" alt="Disk Generalmajor: a card per disk with its health, size and a map of its partitions, and buttons for the disk tools." width="1280" height="800" loading="lazy">
-      <figcaption>Disk Generalmajor: every disk at a glance, and the way into the other disk tools.</figcaption>
+      <figcaption>Disk Generalmajor shows all disks, and opens the other disk tools.</figcaption>
     </figure>
     <figure>
       <img src="../assets/img/screenshots/ianitor-testdisk-i.png" alt="TestDisk-I after a search: a list of the partitions found, each with a tick box, and buttons to show their files or write them back." width="1280" height="800" loading="lazy">
-      <figcaption>TestDisk-I: TestDisk's partition search, with a graphical interface and a tick per find.</figcaption>
+      <figcaption>TestDisk-I: the partition search of TestDisk, with a graphical interface. You tick the partitions that you want.</figcaption>
     </figure>
     <figure>
       <img src="../assets/img/screenshots/ianitor-bootrepair.png" alt="Boot repair: the Windows installations found on the PC and a button to rebuild their boot files." width="1280" height="800" loading="lazy">
-      <figcaption>Boot repair: rebuilds the boot files of a Windows that will not start.</figcaption>
+      <figcaption>Boot repair makes new boot files for a Windows installation that will not start.</figcaption>
     </figure>
     <figure>
-      <img src="../assets/img/screenshots/ianitor-builder.png" alt="The Ianitor builder window: sections for this PC, the Windows source, the tools, the folders and what to make, each with a mark when ready, and a Build Ianitor button." width="1280" height="800" loading="lazy">
-      <figcaption>The builder, on your own PC: work down the page, then press Build.</figcaption>
+      <img src="../assets/img/screenshots/ianitor-builder.png" alt="The window of the Ianitor builder. It has sections for this PC, the Windows source, the tools, the folders and what to make. The Build Ianitor button is below." width="1280" height="800" loading="lazy">
+      <figcaption>The builder, on your own PC. Start at the top, then press Build Ianitor.</figcaption>
     </figure>
   </div>
 
   <h2 id="get-it">Get IanitorPE</h2>
   <h3 id="no-iso">Why there is no ISO to download</h3>
-  <p>IanitorPE is built on Windows PE from Microsoft's Windows ADK. The ADK's licence lets you use Windows PE to install and recover Windows, but it does not allow anyone to publish it or hand it on for others to copy. So there is no ready-made ISO: you build IanitorPE yourself, from your own copy of the ADK, with Ianitor's builder. The builder downloads the other tools from their makers while it builds, and checks every file against its known fingerprint (SHA-256).</p>
-  <p>In practice it is one window. The first build takes longest, because it downloads the ADK and the tools; later builds reuse them. The stick is yours to keep, and to rebuild when a new version comes out.</p>
+  <p>IanitorPE is built on Windows PE, which is part of the Windows ADK from Microsoft. The ADK licence lets you use Windows PE to install and recover Windows. It does not let anyone publish Windows PE or give it to others to copy. So we cannot give you an ISO file. You build IanitorPE yourself, from your own copy of the ADK.</p>
+  <p>The Ianitor builder does this work in one window. It downloads the tools, and checks each file against its known fingerprint (SHA-256). The first build takes the longest time, because it downloads the ADK and the tools. Later builds use the same files again. <a href="https://github.com/Erlbon/Ianitor/blob/main/docs/DOWNLOADS.md">See what the builder downloads</a>.</p>
 
   <h3 id="build-it">Build it</h3>
-  <p>You need Windows 10 or 11 (x64) with administrator rights, about 20 GB free, and an internet connection for the first build. The builder installs the Windows ADK and its Windows PE add-on for you, and it can download Windows' own image from Microsoft, or use a Windows 11 ISO you already have.</p>
+  <p>You need:</p>
+  <ul>
+    <li>Windows 10 or 11 (x64), with administrator rights.</li>
+    <li>About 20 GB of free space.</li>
+    <li>An internet connection for the first build.</li>
+    <li>A USB stick with nothing on it that you want to keep.</li>
+  </ul>
+  <p>The builder installs the Windows ADK and its Windows PE add-on for you. It also needs files from a Windows 11 image. It can download one from Microsoft, or use a Windows 11 ISO that you have.</p>
+  <p><strong>Warning:</strong> Copy the files on the USB stick to another disk before you build. Writing the stick erases everything on it, and you cannot get it back.</p>
   <div class="btn-row">
-    <a class="btn primary" href="https://github.com/Erlbon/Ianitor/releases">Download the builder</a>
+    <a class="btn primary" href="https://github.com/Erlbon/Ianitor/archive/refs/heads/main.zip">Download the builder</a>
   </div>
-  <p>On the releases page, open the newest version and take <strong>Source code (zip)</strong>, unzip it, and double-click <code>Start-Builder.cmd</code>. Windows may warn that the file came from the internet, and asks once for administrator rights: the builder installs the ADK and writes the stick. It is plain PowerShell, and you can read every script first. Work down the window, each line shows a mark when it is ready, and press <strong>Build Ianitor</strong>. You always get an ISO, and you can also write a USB stick. The <a href="https://github.com/Erlbon/Ianitor#readme">README</a> explains each step, Secure Boot (2011 or 2023 certificates), extra drivers, how to fetch virus signatures before you go, and how to build from git.</p>
+  <ol class="steps">
+    <li>Download the builder with the button above. It is a zip file.</li>
+    <li>Unzip the file.</li>
+    <li>Double-click <code>Start-Builder.cmd</code>.</li>
+    <li>If Windows warns you that the file came from the internet, choose to run it. You can read every script first, because the builder is plain PowerShell.</li>
+    <li>When Windows asks for administrator rights, answer <strong>Yes</strong>. The builder needs them to install the ADK and to write the stick.</li>
+    <li>Work from the top of the window to the bottom. Each line shows a mark when it is ready.</li>
+    <li>To make a USB stick, tick it under <strong>What to make</strong> and choose the correct stick. The builder always makes an ISO file too.</li>
+    <li>Press <strong>Build Ianitor</strong>.</li>
+    <li>Read the question about the USB stick. If it is the correct stick, type its drive letter. The builder then erases it.</li>
+  </ol>
+  <p class="note">Do not use version 2026-12-05#01 from the releases page to build. It has no download address for RodaPE, so its build stops. The button gives you the newest code, which has the address.</p>
+  <p>The <a href="https://github.com/Erlbon/Ianitor#readme">README</a> explains each part of the window. It also explains Secure Boot, extra drivers and virus signatures.</p>
 
   <h3 id="start-it">Start the broken PC from the stick</h3>
-  <p>Plug the stick in, switch the PC on, and press the boot menu key straight away (often F12, Esc, F2 or Del; it is on the first screen or in the PC's manual). Pick the USB stick. If the PC does not offer it, or the stick does not start, see <a href="#secure-boot">Secure Boot</a> below.</p>
+  <ol class="steps">
+    <li>Switch the PC off.</li>
+    <li>Put the stick in the PC.</li>
+    <li>Switch the PC on, and immediately press the key for the boot menu. This is often F12, Esc, F2 or Del. The first screen or the manual of the PC shows the key.</li>
+    <li>Choose the USB stick.</li>
+  </ol>
+  <p>If the PC does not show the stick, or the stick does not start, see <a href="#secure-boot">Secure Boot</a> below.</p>
 
   <h2>Status</h2>
-  <p>Pre-release. Use it on a PC you can afford to experiment with, and tell us what happens.</p>
-  <p>Each version is named by its date and that day's release number, for example <code>2026-12-05#01</code>, shown at the bottom of the IanitorPE desktop. Which tools are ready, which are in test and which are planned: <a href="history/#roadmap">the roadmap</a>.</p>
+  <p>Ianitor is a pre-release. Use it only on a PC where a fault does no serious harm. Tell us what happens.</p>
+  <p>The name of a version is its date and a number, for example <code>2026-12-05#01</code>. The bottom line of the IanitorPE desktop shows it. The <a href="history/#roadmap">roadmap</a> says which tools are ready, in test or planned.</p>
 
   <h2 id="questions">Questions</h2>
   <dl class="faq">
     <dt>Will it change my disk?</dt>
-    <dd>Only if you tell it to. Many of the operations are non-destructive: we create a copy of a disk, from which we can run other commands. Especially with delicate hardware at the end of its service life, a light touch is required. Even if we fill the utilities with caveats and warnings, this tool does not protect you from user faults.</dd>
+    <dd>Only if you tell it to. Many of the tools do not change the disk that you examine. For example, you can copy a disk and then work on the copy. This is the safest way with an old or failing disk. The tools show warnings, but they cannot protect you from a wrong choice.</dd>
     <dt>What do I do about my deleted files?</dt>
-    <dd>Turn off your machine, so no processes can overwrite the disk the files are on. Boot from a USB stick like IanitorPE and start the PhotoRec-I tool to attempt to recover deleted files. Good luck.</dd>
+    <dd>
+      <ol class="steps">
+        <li>Switch off the PC immediately. Windows can write over the deleted files while it runs.</li>
+        <li>Start the PC from the IanitorPE stick.</li>
+        <li>Open PhotoRec-I and search the disk.</li>
+        <li>Save the files that it finds on a different disk.</li>
+      </ol>
+      PhotoRec-I cannot always get the files back.
+    </dd>
     <dt>My disk is clicking or keeps disappearing: what do I do?</dt>
-    <dd>Switch the PC off, and do not run repairs or chkdsk on that disk: every hour it runs can cost you more of it. If it still works, copy it to a new disk with Effigi first, and work on the copy. If it clicks or Windows barely sees it, a Linux rescue boot handles it more gently (<a href="history/#leave-alone">why</a>).</dd>
-    <dt>I forgot my Windows password. Can it help?</dt>
-    <dd>Only for a local account. A Microsoft account (you sign in with an email address) is reset on Microsoft's own site. Blanking a local password also loses the passwords Windows has saved, and files encrypted with it. If the drive has BitLocker, unlock it first.</dd>
+    <dd>Switch the PC off. Do not run repairs or chkdsk on that disk, because each hour of use can damage it more. If the disk still works, copy it to a new disk with Effigi, and work on the copy. If it clicks, or Windows does not always see it, use a Linux rescue system. That is gentler on the disk (<a href="history/#leave-alone">read why</a>).</dd>
+    <dt id="password">I forgot my Windows password. Can it help?</dt>
+    <dd>Only for a local account. If you sign in with an email address, you have a Microsoft account. Reset that password on the Microsoft website.</dd>
+    <dd><strong>Warning:</strong> Try to remember the password before you use Account unlock. When it removes the password, you lose the passwords that Windows saved and the files that Windows encrypted (EFS). You cannot undo this.</dd>
+    <dd>If the drive has BitLocker, unlock the drive first.</dd>
     <dt id="secure-boot">Does it work with Secure Boot?</dt>
-    <dd>Yes. The builder makes the stick for Microsoft's 2011 Secure Boot certificate (older PCs, the default) or the 2023 one. If a PC will not start the stick, make a new one with 2023.</dd>
+    <dd>Yes. Microsoft has two Secure Boot certificates, from 2011 and 2023. The builder uses 2011 if you do not change it. If a PC does not start the stick, make a new stick with 2023.</dd>
     <dt>Does it need the internet?</dt>
-    <dd>Building does, the first time. The stick itself works without a network. Virus scan needs fresh signatures: tick "Get virus signatures now" when you build, or run <code>Update-IanitorStick.ps1</code> from the stick on any Windows PC with internet before you go.</dd>
+    <dd>The first build needs it. The stick works without a network. Virus scan needs new signatures, and there are two ways to get them. Press <strong>Get virus signatures now</strong> in the builder. Or run <code>Update-IanitorStick.ps1</code> from the stick on a Windows PC with internet.</dd>
     <dt id="linux-mac">Can it read Linux or Mac disks?</dt>
-    <dd>No. It recognises them (ext4, ZFS, LUKS and others), so they are named on screen and not taken for empty disks, but it does not read their files. For those, use a Linux rescue boot.</dd>
+    <dd>No. It recognises them (ext4, ZFS, LUKS and others) and shows their names, so you do not think that the disk is empty. It cannot read their files. Use a Linux rescue system for that.</dd>
     <dt>Can I use it on someone else's PC?</dt>
-    <dd>Only with the owner's permission. Account unlock removes a Windows password, and Viper wipes a disk for good: tools like these are for your own machines, or for machines you have been asked to fix.</dd>
+    <dd>Only if the owner of the PC lets you. Account unlock removes a Windows password, and Viper destroys all the data on a disk. Use them on your own PCs, or on a PC that somebody asked you to repair.</dd>
   </dl>
 
   <p class="for-tech">For technicians</p>
 
   <h2>The parts of Ianitor</h2>
-  <p>Ianitor is a project of named parts. IanitorPE is the biggest by far; most of the others live inside it today, and some will also get releases of their own (<a href="history/#roadmap">roadmap</a>). Under each part, <em>Engine</em> says what it runs on: <span class="ported">ported</span> marks a Linux program we built for Windows, and "our own" means code written for Ianitor.</p>
+  <p>Ianitor has many parts, and each part has a name. IanitorPE is the largest, and most of the other parts are inside it. Some will also get their own releases (<a href="history/#roadmap">roadmap</a>). For each part, <em>Engine</em> says which program does the work. <span class="ported">Ported</span> marks a Linux program that we built for Windows. "Our own" means that we wrote the code for Ianitor.</p>
   <div class="parts">
-    <div class="part main"><img src="../assets/img/ianitor.png" alt=""><div><strong>IanitorPE</strong><span>The rescue stick: Windows PE with a desktop, a menu sorted by problem, and every tool below. Made by the Ianitor builder, on your own PC.</span><small class="engine">Engine: Windows PE from Microsoft's ADK (your own copy); the builder is our own.</small></div></div>
-    <a class="part" href="../roda/"><img src="../assets/img/roda.png" alt=""><div><strong>RodaPE</strong><span>The desktop: the IanitorPE build of Roda, our fork of Cairo.</span><small class="engine">Engine: the Cairo desktop (Apache-2.0), forked.</small></div></a>
-    <a class="part" href="../dossier/"><img src="../assets/img/dossier.png" alt=""><div><strong>Dossier</strong><span>The file manager: browse, open and copy files on any disk or the stick. Also its own app for Windows, macOS and Linux.</span><small class="engine">Engine: our own.</small></div></a>
-    <div class="part"><img src="../assets/img/ianitor-tools/w11ppi.svg" alt=""><div><strong>W11PPI</strong><span>The Windows 11 pre/post-installer: builds an install stick, and sets up users, settings and programs after Windows is installed. "Install Windows" starts its installers.</span><small class="engine">Engine: our own, over Windows Setup.</small></div></div>
+    <div class="part main"><img src="../assets/img/ianitor.png" alt=""><div><strong>IanitorPE</strong><span>The rescue stick: Windows PE with a desktop, a menu sorted by problem, and the tools below. You make it on your own PC with the Ianitor builder.</span><small class="engine">Engine: Windows PE from the Microsoft ADK (your own copy). The builder is our own.</small></div></div>
+    <a class="part" href="../roda/"><img src="../assets/img/roda.png" alt=""><div><strong>RodaPE</strong><span>The desktop: the IanitorPE version of Roda, our fork of Cairo.</span><small class="engine">Engine: the Cairo desktop (Apache-2.0), forked.</small></div></a>
+    <a class="part" href="../dossier/"><img src="../assets/img/dossier.png" alt=""><div><strong>Dossier</strong><span>The file manager: open and copy files on any disk or on the stick. It is also a separate program for Windows, macOS and Linux.</span><small class="engine">Engine: our own.</small></div></a>
+    <div class="part"><img src="../assets/img/ianitor-tools/w11ppi.svg" alt=""><div><strong>W11PPI</strong><span>The Windows 11 pre/post-installer. It makes an install stick. After Windows is installed, it sets up users, settings and programs. "Install Windows" starts its installers.</span><small class="engine">Engine: our own, with Windows Setup.</small></div></div>
   </div>
 
   <h3 id="disk-generalmajor">Disk Generalmajor and its tools</h3>
-  <p>Disk Generalmajor is where the disk work starts. It shows every disk at a glance, with its health and a map of its partitions, and does the everyday jobs itself: format, resize, delete or create a partition, and check a disk with chkdsk. For the bigger jobs it has a button per tool, and each tool opens with that disk already chosen. While one tool is writing to a disk, the others are told so and wait.</p>
+  <p>Start your disk work in Disk Generalmajor. It shows all disks, with their health and a map of their partitions. It can create, format, resize and delete partitions, and check a disk with chkdsk. For other jobs, it has a button for each tool, and the tool opens with that disk selected. While one tool writes to a disk, the other tools wait.</p>
+  <p><strong>Warning:</strong> Make sure that you chose the correct disk before you format, delete a partition, copy to a disk or wipe it. These steps destroy data, and only a copy that you made before can bring it back.</p>
   <div class="parts">
-    <div class="part main"><img src="../assets/img/ianitor-tools/diskgeneralmajor.png" alt=""><div><strong>Disk Generalmajor</strong><span>Every disk at a glance, partitions and chkdsk, and the way into the tools below.</span><small class="engine">Engine: our own, with Windows' own disk tools and chkdsk.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/effigi.png" alt=""><div><strong>Effigi</strong><span>"Copy to a new disk": copy a failing disk onto a new one, or to and from image files.</span><small class="engine">Engine: GNU ddrescue <span class="ported">ported</span>, GPT fdisk's sgdisk <span class="ported">ported</span>, ntfs-3g's ntfscat and ntfscluster <span class="ported">ported</span>; qemu-img for image files.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/litmus.png" alt=""><div><strong>Litmus</strong><span>"Fake drive check", on USB sticks and cards: is it really as big as it says?</span><small class="engine">Engine: our own, using the method of f3 (Fight Flash Fraud).</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/testdisk-i.png" alt=""><div><strong>TestDisk-I</strong><span>"Find lost partitions": TestDisk with a graphical interface; also makes a disk start again.</span><small class="engine">Engine: TestDisk (Christophe Grenier), our build with our patches.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/salvage.png" alt=""><div><strong>Salvage</strong><span>"Recover formatted disk": the files and folders back from a disk formatted by mistake.</span><small class="engine">Engine: RecuperaBit (Andrea Lazzarotto); PhotoRec as the second try.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/viper.png" alt=""><div><strong>Viper</strong><span>"Wipe this disk": a disk wiper that first shows what is really on the disk, Linux and ZFS disks included.</span><small class="engine">Engine: our own.</small></div></div>
+    <div class="part main"><img src="../assets/img/ianitor-tools/diskgeneralmajor.png" alt=""><div><strong>Disk Generalmajor</strong><span>Shows all disks and their partitions, runs chkdsk, and opens the tools below.</span><small class="engine">Engine: our own, with the disk tools of Windows and chkdsk.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/effigi.png" alt=""><div><strong>Effigi</strong><span>"Copy to a new disk": copies a failing disk to a new disk. It can also copy to and from image files. It erases the disk that it copies to.</span><small class="engine">Engine: GNU ddrescue <span class="ported">ported</span>, sgdisk from GPT fdisk <span class="ported">ported</span>, ntfscat and ntfscluster from ntfs-3g <span class="ported">ported</span>. qemu-img for image files.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/litmus.png" alt=""><div><strong>Litmus</strong><span>"Fake drive check": finds USB sticks and cards that are smaller than they say.</span><small class="engine">Engine: our own, using the method of f3 (Fight Flash Fraud).</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/testdisk-i.png" alt=""><div><strong>TestDisk-I</strong><span>"Find lost partitions": TestDisk with a graphical interface. It can also repair a disk that does not start. It saves the old partition table before it writes a new one.</span><small class="engine">Engine: TestDisk (Christophe Grenier), our build with our patches.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/salvage.png" alt=""><div><strong>Salvage</strong><span>"Recover formatted disk": gets files and folders back from an NTFS disk that somebody formatted by mistake.</span><small class="engine">Engine: RecuperaBit (Andrea Lazzarotto). If that does not work, PhotoRec.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/viper.png" alt=""><div><strong>Viper</strong><span>"Wipe this disk": destroys all the data on a disk. First it shows what is on the disk, also on Linux and ZFS disks. You must type a code before it starts.</span><small class="engine">Engine: our own.</small></div></div>
   </div>
 
   <h3>The other tools</h3>
   <div class="parts">
-    <div class="part"><img src="../assets/img/ianitor.png" alt=""><div><strong>PhotoRec-I</strong><span>Dig photos and documents out of a damaged disk or card: PhotoRec with a graphical interface.</span><small class="engine">Engine: PhotoRec (Christophe Grenier), our build with our patches.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/bootrepair.png" alt=""><div><strong>Boot repair</strong><span>Rebuild the boot files of a Windows that will not start.</span><small class="engine">Engine: Windows' own bcdboot, bootrec and chkdsk.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/winrepair.png" alt=""><div><strong>Windows repair</strong><span>Check and repair system files (DISM and SFC).</span><small class="engine">Engine: Windows' own DISM and SFC.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/startupdoctor.png" alt=""><div><strong>Startup doctor</strong><span>Turn off what starts with Windows. You can undo it.</span><small class="engine">Engine: our own.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/virusscan.png" alt=""><div><strong>Virus scan</strong><span>Scan a Windows with ClamAV; quarantine with undo.</span><small class="engine">Engine: ClamAV.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/peroxide.png" alt=""><div><strong>PEroxide dejunker</strong><span>Clear caches, the old Windows folder and crash files.</span><small class="engine">Engine: BleachBit, with our patch set to clean a Windows that is not running.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/accountunlock.png" alt=""><div><strong>Account unlock</strong><span>Remove the password of a Windows account, or unlock it.</span><small class="engine">Engine: our own (samreset), written after a study of chntpw, which is documented as failing on modern Windows 10.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/minidump.png" alt=""><div><strong>Minidump reader</strong><span>Why did Windows crash? Reads the blue-screen reports.</span><small class="engine">Engine: our own; reads the dump files directly, no debugger.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/logs.png" alt=""><div><strong>Logs</strong><span>Every log from Ianitor and the PC's Windows, in one place.</span><small class="engine">Engine: our own.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/licencemover.png" alt=""><div><strong>Licence mover</strong><span>Save the PC's keys and program list before it is reinstalled.</span><small class="engine">Engine: our own.</small></div></div>
-    <div class="part"><img src="../assets/img/ianitor-tools/hardware.png" alt=""><div><strong>Hardware</strong><span>What is in the PC, its sensors and a CPU stress test.</span><small class="engine">Engine: LibreHardwareMonitor with PawnIO.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor.png" alt=""><div><strong>PhotoRec-I</strong><span>Gets photos and documents back from a damaged disk or card. It is PhotoRec with a graphical interface.</span><small class="engine">Engine: PhotoRec (Christophe Grenier), our build with our patches.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/bootrepair.png" alt=""><div><strong>Boot repair</strong><span>Makes new boot files for a Windows installation that will not start.</span><small class="engine">Engine: bcdboot, bootrec and chkdsk from Windows.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/winrepair.png" alt=""><div><strong>Windows repair</strong><span>Checks and repairs the system files of Windows (DISM and SFC).</span><small class="engine">Engine: DISM and SFC from Windows.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/startupdoctor.png" alt=""><div><strong>Startup doctor</strong><span>Turns off programs that start with Windows. You can undo it.</span><small class="engine">Engine: our own.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/virusscan.png" alt=""><div><strong>Virus scan</strong><span>Scans a Windows installation with ClamAV. It moves infected files to quarantine, and you can undo that.</span><small class="engine">Engine: ClamAV.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/peroxide.png" alt=""><div><strong>PEroxide dejunker</strong><span>Deletes caches, the old Windows folder and crash files. You cannot get these files back. Without the old Windows folder, you cannot go back to the previous version of Windows.</span><small class="engine">Engine: BleachBit, with our patches to clean a Windows installation that is not running.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/accountunlock.png" alt=""><div><strong>Account unlock</strong><span>Removes the password of a local Windows account, or unlocks the account. <a href="#password">Read the warning</a> first.</span><small class="engine">Engine: our own (samreset). We <a href="history/#chntpw">studied chntpw</a> first, but it fails on newer versions of Windows 10.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/minidump.png" alt=""><div><strong>Minidump reader</strong><span>Reads the blue-screen reports, and shows why Windows crashed.</span><small class="engine">Engine: our own. It reads the dump files without a debugger.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/logs.png" alt=""><div><strong>Logs</strong><span>Shows the logs of Ianitor and of the Windows on the PC, in one place.</span><small class="engine">Engine: our own.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/licencemover.png" alt=""><div><strong>Licence transfer</strong><span>Saves the Windows keys and the program list before you install Windows again. In version 2026-12-05#01 its name was Licence mover.</span><small class="engine">Engine: our own.</small></div></div>
+    <div class="part"><img src="../assets/img/ianitor-tools/hardware.png" alt=""><div><strong>Hardware</strong><span>Shows the parts of the PC and its sensors. It also has a CPU stress test.</span><small class="engine">Engine: LibreHardwareMonitor with PawnIO.</small></div></div>
   </div>
-  <p>More tools from other makers are in the <a href="history/#roadmap">roadmap</a>.</p>
+  <p>The <a href="history/#roadmap">roadmap</a> also lists the tools from other makers.</p>
 
   <h2>Why Ianitor exists</h2>
-  <p>"Ianitor" is a Latin word that means doorkeeper, from ianua (door; the god of doors is Ianus, the Latin god Janus). You might be more familiar with the modern expression Janitor, as a caretaker. That is the sense of the project here: a one-stop shop for maintenance and anti-panic tools.</p>
-  <p>My first PC was a 286, way back. I have had a long and adventurous life with dubious hardware and spectacular crashes, so I consider myself well aware of what we can and cannot do. Some of the tricks a good technician knows look like magic (like sticking a faulty HDD in the freezer to make the head unstick), and others are more tedious long runs of sector-level reads in hope of catching anything.</p>
-  <p>There are a lot of data recovery software options available, most of them highly priced. Understandable, as the panic of an irreplaceable file loss opens the wallet wide. However, there are many free tools that will do the same job, albeit more unheard of. Most of them are not user-friendly, requiring both nerves of steel and deep technological understanding to operate.</p>
-  <p>Our mission is to build better interfaces for the functions we already have in the open-source world, port utilities from Linux which do not exist for Windows, and make things self-explanatory enough that those users with a tenuous grip on the English language also will be served. Mind the gap.</p>
+  <p>"Ianitor" is a Latin word that means doorkeeper. It comes from <em>ianua</em>, the word for door. The Roman god of doors is Ianus, or Janus. You probably know the modern word "janitor", a person who takes care of a building. That is the idea of this project: one place for tools that take care of a PC, and that help you when you are in panic.</p>
+  <p>My first PC was a 286, many years ago. Since then I have had a lot of unreliable hardware and many spectacular crashes. So I know well what we can and cannot do. Some tricks of a good technician look like magic. One example is to put a faulty hard disk in the freezer, so that the stuck head comes loose. Other work is slow and boring: you read the disk sector by sector for a long time, and hope to find something.</p>
+  <p>There are many programs for data recovery, and most of them are expensive. I understand why. A person who is about to lose files that nobody can replace will pay a lot of money. But many free tools do the same job. Fewer people know about them. Most of them are hard to use: you need to stay very calm, and you need deep technical knowledge.</p>
+  <p>Our mission has three parts:</p>
+  <ul>
+    <li>We make better interfaces for the tools that the open-source world already has.</li>
+    <li>We bring Linux tools to Windows when Windows has no such tool.</li>
+    <li>We make the tools so clear that people who know little English can use them too.</li>
+  </ul>
 
   <h2>History and roadmap</h2>
-  <p>How we choose and port tools, what we have changed in other people's programs and reported to them, how Ianitor got here, and where it is going, tool by tool: <a href="history/">History and roadmap</a>.</p>
+  <p>The page <a href="history/">History and roadmap</a> says how we choose and port tools. It also lists what we changed in other programs, the faults that we reported, and the plan for each tool.</p>
 
   <h2>Credits and licence</h2>
-  <p>Ianitor's own code is MIT. Our patches to other programs carry the licence of the program they change: the PEroxide patch set (GPL-3.0), TestDisk and PhotoRec, ddrescue, sgdisk and ntfs-3g (GPL). Windows PE, DISM and the ADK come from Microsoft, from your own installation. The other tools keep their own licences; each maker and licence is listed in the builder and in <code>tools-manifest.json</code>, and <a href="history/#build-on">what we build on</a> says what we changed. Every GPL program on the stick has its source on it, or (Dossier) in its own repository. A build made without the source says so and should not be given away.</p>
+  <p>Our own code has the MIT licence. Our patches to other programs have the licence of the program that they change. These are the PEroxide patches (GPL-3.0), and those for TestDisk, PhotoRec, ddrescue, sgdisk and ntfs-3g (GPL). Windows PE, DISM and the ADK come from Microsoft, from your own installation.</p>
+  <p>The other tools keep their own licences. The builder and the file <code>tools-manifest.json</code> list each maker and licence. The section <a href="history/#build-on">What we build on</a> says what we changed. The source of each GPL program is on the stick. The source of Dossier is in its own repository. If you build a stick without the source, it says so, and you must not give that stick to others.</p>
 
   <h2>Contact</h2>
-  <p>Questions, ideas and bug reports: <a href="mailto:erlbon@proton.me">erlbon@proton.me</a>. Say which version you have (the bottom line of the desktop) and what you did. More on the <a href="/contact/">contact page</a>.</p>
+  <p>Questions, ideas and bug reports: <a href="mailto:erlbon@proton.me">erlbon@proton.me</a>. Say which version you have and what you did. The bottom line of the desktop shows the version. The <a href="/contact/">contact page</a> says more.</p>
 
   <h2>More tools</h2>
   <div class="sibling-list">
@@ -288,7 +339,7 @@
     <a href="../pluteus/"><img src="../assets/img/pluteus.png" alt="">Pluteus</a>
     <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">The Redactor Tools</a>
     <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 
 </main>

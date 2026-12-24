@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roda — A Desktop Shell for Windows: Menu Bar, Window Bar, File Finder and Screen Grabber</title>
-<meta name="description" content="Roda is a free, open-source desktop shell for Windows: a menu bar on top and a window bar below, in place of the taskbar and Start menu, with a fast NTFS file finder, Wi-Fi, volume, a keyboard-layout switcher and a screen grabber built in. RodaPE is its build for a WinPE rescue stick.">
+<meta name="description" content="Roda is a free, open-source desktop shell for Windows. It has a menu bar at the top and a window bar at the bottom. A fast NTFS file finder, Wi-Fi, volume, a keyboard-layout switcher and a screen grabber are built in.">
 <link rel="canonical" href="https://erlbon.github.io/roda/">
 <link rel="icon" href="../assets/img/roda.png" type="image/png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Roda — A Desktop Shell for Windows">
-<meta property="og:description" content="A menu bar on top and a window bar below, in place of the Windows taskbar and Start menu, with a file finder, Wi-Fi, volume and a screen grabber built in. Free and open source.">
+<meta property="og:description" content="A menu bar at the top and a window bar at the bottom, in place of the Windows taskbar and Start menu. With a file finder, Wi-Fi, volume and a screen grabber. Free and open source.">
 <meta property="og:url" content="https://erlbon.github.io/roda/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/roda.png">
 <meta name="twitter:card" content="summary">
@@ -39,21 +39,22 @@
   "@type": "SoftwareApplication",
   "name": "Roda",
   "alternateName": "RodaPE",
-  "description": "A desktop shell for Windows that replaces the taskbar and Start menu with a menu bar at the top and a window bar at the bottom. It has a Programs menu with type-to-find, a file finder that reads the NTFS file table directly, menu-bar items for Wi-Fi and network, volume, the clock and the keyboard layout, a screen grabber, and a watchdog when it is the logon shell. RodaPE is its build for a WinPE rescue stick. A fork of the Cairo Desktop Environment, written in C#.",
+  "description": "A desktop shell for Windows. A menu bar at the top and a window bar at the bottom replace the taskbar and Start menu. You type to find programs, and the file finder reads the NTFS file table directly. Wi-Fi, volume, a clock, a keyboard-layout list and a screen grabber are built in. RodaPE is the version for a WinPE rescue stick. Roda is a fork of the Cairo Desktop Environment, written in C#.",
   "url": "https://erlbon.github.io/roda/",
   "codeRepository": "https://github.com/Erlbon/Roda",
+  "downloadUrl": "https://github.com/Erlbon/Roda/releases/latest",
   "operatingSystem": "Windows 11, WinPE",
   "applicationCategory": "DesktopEnhancementApplication",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "featureList": [
     "Menu bar at the top and a window bar (RodaBar) at the bottom, in place of the taskbar and Start menu",
-    "RodaBar on every screen with that screen's own windows, pinned programs, window list and Show desktop",
-    "Programs menu in sections, kept up to date, with type-to-find",
-    "File finder that reads the NTFS file table directly, from a search box in the menu bar or the RodaFind window",
-    "Menu-bar items for Wi-Fi and network, volume, the clock and a searchable keyboard-layout list",
-    "Screen grabber: crop a region or a window, copy it, save it as JPG or PNG",
-    "Watchdog when Roda is the logon shell, with Explorer as the fallback",
-    "RodaPE: a build that is the desktop of a WinPE rescue stick"
+    "RodaBar on every screen, with the windows of that screen, live previews, a window list and Show desktop",
+    "Programs menu in groups, with type-to-find",
+    "File finder that reads the NTFS file table directly, from a search box in the menu bar or the Find files window",
+    "Wi-Fi and network, volume, brightness, a clock and a searchable keyboard-layout list",
+    "Screen grabber: take an area or a window, copy it, save it as JPG, PNG or WebP",
+    "Starts again after an error, and can go back to the Windows desktop",
+    "RodaPE: the version that is the desktop of a WinPE rescue stick"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
@@ -75,17 +76,17 @@
     <img class="icon" src="../assets/img/roda.png" alt="Roda icon: an amber wheel on a dark rounded square" width="72" height="72">
     <div>
       <h1>Roda</h1>
-      <p class="tagline" style="margin-bottom:0">Roda is a desktop shell for Windows: It aims to be both a little bit simpler (just a menu bar on top with a window bar below) and a little smarter (file finder, a better wifi selector, window pinner and other tools built in).</p>
+      <p class="tagline" style="margin-bottom:0">Roda is a desktop for Windows (a desktop shell). It is simple: a menu bar at the top and a window bar at the bottom. File search, a Wi-Fi menu, a screen grabber and other tools are built in.</p>
     </div>
   </div>
 
   <div class="btn-row">
-    <a class="btn primary" href="https://github.com/Erlbon/Roda">View source on GitHub</a>
-    <a class="btn secondary" href="#build-it">Build it yourself</a>
+    <a class="btn primary" href="https://github.com/Erlbon/Roda/releases/latest">Download Roda</a>
+    <a class="btn secondary" href="https://github.com/Erlbon/Roda">View source on GitHub</a>
   </div>
-  <p><strong>Status: early work, no release yet.</strong> There is nothing to download so far. RodaPE is the desktop of a rescue stick that is being tested now, and the Windows desktop build is waiting for its first full test as the logon shell.</p>
+  <p><strong>Status: early development.</strong> You can download Roda, and new versions come often. Some parts have had few tests. The notes of each release say what was tested and what was not.</p>
 
-  <!-- SCREENSHOT: roda-desktop-dark.jpg, the whole Windows 11 desktop under Roda (1605A); light version beside it -->
+  <!-- SCREENSHOT: roda-desktop-dark.jpg, the whole Windows 11 desktop under Roda; light version beside it -->
 
   <h2>Why Roda</h2>
   <p>Windows 11 is, to be charitable, a mixed bag. It builds on almost forty years of history and testing, but the last ten years have not been favourable for its users. Are we now users of a program we own, or have we become the products that someone else can buy as behavioural data? Consent, if it is there at all, is left as the bare minimum legal requirement.</p>
@@ -93,89 +94,117 @@
   <p>Roda aims to take one step back to a simpler shell design, and from there take two steps forward. We have skimmed across many other open-source shell projects and tried to bring in the best ideas, while fully acknowledging the originators.</p>
   <p>For the first round, Roda has:</p>
   <ul class="feature-list">
-    <li><strong>a lightning-fast file searcher</strong>. The idea, reading the disk's NTFS file table directly instead of walking every folder, comes from the NTFS search in <a href="https://github.com/Lemxy/WinRust">WinRust</a> by Lemxy (MIT / Apache-2.0); Roda's engine is its own C# code.</li>
-    <li><strong>a built-in screen grabber</strong>. The crop picker (drag a rectangle or click a window) is ported from <a href="https://github.com/MathewSachin/Captura">Captura</a> by Mathew Sachin (MIT), and the capture itself is done as in the Text Extractor of Microsoft's <a href="https://github.com/microsoft/PowerToys">PowerToys</a> (MIT).</li>
-    <li><strong>a window on-top pinner</strong>: a pin on the title bar of the window in front.</li>
+    <li><strong>A very fast file finder.</strong> It reads the NTFS file table of the disk and does not open every folder. The idea comes from the NTFS search in <a href="https://github.com/Lemxy/WinRust">WinRust</a> by Lemxy (MIT / Apache-2.0). The code is our own.</li>
+    <li><strong>A screen grabber.</strong> The part where you select an area or a window comes from <a href="https://github.com/MathewSachin/Captura">Captura</a> by Mathew Sachin (MIT). The part that takes the picture comes from Microsoft <a href="https://github.com/microsoft/PowerToys">PowerToys</a> (MIT).</li>
+    <li><strong>A pin on the title bar.</strong> It keeps a window in front of the others.</li>
   </ul>
 
   <h2>What it is</h2>
-  <p>Roda replaces the Windows taskbar and Start menu with two bars: a <strong>menu bar</strong> along the top of the screen, with the Programs menu, the system menu and small items for the things you check all day, and a <strong>window bar</strong>, RodaBar, along the bottom, with one button per open window. It can run beside Explorer, or be the logon shell itself, with Explorer kept as the fallback. It is written in C# on .NET 6 and WPF, on top of ManagedShell, and it began as a fork of the Cairo Desktop Environment (see <a href="#where-from">where it comes from</a>).</p>
+  <p>Two bars replace the Windows taskbar and Start menu:</p>
+  <ul>
+    <li><strong>The menu bar</strong> is at the top of the screen. It has the Programs menu, the Roda menu and the search box.</li>
+    <li><strong>The window bar</strong>, RodaBar, is at the bottom. It has a button for each open window.</li>
+  </ul>
+  <p>A status panel at the right has the clock, alerts, and items such as Wi-Fi and volume. You can use Roda beside the Windows desktop, or in place of it. Some parts are separate programs, called Spokes. You can add more Spokes, for example for games, remote computers or your phone.</p>
 
-  <h2 id="features">Features (aka. Are we there yet?)</h2>
-  <p>Roda is a shell, so the honest comparison is with the Windows 11 shell: the taskbar, Start, search, Quick Settings and the rest. The table says, part by part, what Roda has, what is planned and what is missing. <strong>Built</strong> means it is in the code and runs; the desktop build has not yet had its first full test as the logon shell, so some of it may still change. Numbers like 930 are cards on Roda's <a href="https://github.com/Erlbon/Roda/blob/main/docs/ROADMAP.md">roadmap</a>.</p>
+  <h2 id="install">Install Roda</h2>
+  <p>You need 64-bit Windows. You do not need administrator rights.</p>
+  <ol>
+    <li>Open the <a href="https://github.com/Erlbon/Roda/releases/latest">newest release</a>.</li>
+    <li>Download <code>RodaSetup-&lt;version&gt;-x64.exe</code>.</li>
+    <li>Run it.</li>
+    <li>Choose the folder where Roda keeps its files. The default is <code>C:\Roda</code>.</li>
+    <li>Press <strong>Install</strong>.</li>
+  </ol>
+  <p>Roda then starts each time you sign in, beside the Windows desktop.</p>
+  <p><strong>Warning:</strong> Learn how to go back before you choose <strong>Roda as your desktop</strong>. Roda then replaces the Windows desktop from the next time you sign in, and an error can leave you without a taskbar. To start the Windows desktop, hold Shift while you sign in. To go back permanently, use <strong>Go back to Explorer</strong> in the Start menu.</p>
+  <p>The setting is in <strong>Roda settings</strong>, under <strong>Starting Roda</strong>. The <a href="https://github.com/Erlbon/Roda#readme">README</a> explains the choices, updates and how to remove Roda.</p>
+
+  <h2 id="features">Roda and the Windows 11 desktop</h2>
+  <p>This table compares each part of the Windows 11 desktop with Roda 0.4.1637. <strong>Built</strong> means that the part is in Roda. We have not tested all built parts on many PCs. The <a href="https://github.com/Erlbon/Roda/blob/main/docs/ROADMAP.md">roadmap</a> has the details.</p>
   <div class="compare-wrap">
   <table class="compare">
-    <thead><tr><th>Windows 11 shell</th><th>Roda</th><th>Status</th></tr></thead>
+    <thead><tr><th>Windows 11</th><th>Roda</th><th>Status</th></tr></thead>
     <tbody>
     <tr class="grp"><td colspan="3">Taskbar</td></tr>
-    <tr><td>A button per open window</td><td>RodaBar: icon and name per window, Switch, Window list and Show desktop buttons</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Pinned programs</td><td>None on RodaBar. A dock on the left side, as on the Mac, is an idea for later</td><td><span class="st miss">Missing</span></td></tr>
-    <tr><td>Taskbar on every screen</td><td>A RodaBar on every screen, with that screen's own windows</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Window previews on hover</td><td>Live pictures of a program's windows, and a full-size peek</td><td><span class="st later">Later</span> 931</td></tr>
-    <tr><td>Jump lists (right-click for recent files and tasks)</td><td>The same, read from Windows' own lists</td><td><span class="st later">Later</span> 930</td></tr>
-    <tr><td>Progress and badges on buttons</td><td>The same</td><td><span class="st plan">Planned</span> 870</td></tr>
-    <tr><td>Auto-hide</td><td>Auto-hide, and a "hide only when needed" mode</td><td><span class="st plan">Planned</span> 867, 933</td></tr>
-    <tr><td>Grouping windows of one program</td><td>One button per window, always</td><td><span class="st no">Not wanted</span></td></tr>
+    <tr><td>A button for each open window</td><td>RodaBar has a button for each window. It also has a window list and Show desktop</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Pinned programs</td><td>You can keep taskbar icons at the top of the Programs menu. RodaBar has only open windows</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Taskbar on every screen</td><td>Each screen has its own RodaBar, with the windows on that screen</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Window previews</td><td>A live picture of the window when the pointer rests on its button. There is no full-size preview</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Jump lists (recent files and tasks)</td><td>Not in Roda now</td><td><span class="st later">Later</span></td></tr>
+    <tr><td>Progress and badges on buttons</td><td>The same on RodaBar</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Auto-hide</td><td>Not in Roda now</td><td><span class="st plan">Planned</span></td></tr>
+    <tr><td>Windows of one program in a group</td><td>RodaBar always has one button for each window</td><td><span class="st no">Not wanted</span></td></tr>
     <tr class="grp"><td colspan="3">Start and search</td></tr>
-    <tr><td>Start menu with pinned and recommended apps</td><td>The Programs menu, in sections and kept up to date. No "recommended" list and no ads</td><td><span class="st built">Built</span> most used first: <span class="st plan">Planned</span> 878</td></tr>
-    <tr><td>Type to find an app</td><td>Type-to-find in the Programs menu. The search box in the menu bar is to become one launcher for programs, files and sums; Alt+Space makes it big</td><td><span class="st built">Built</span> launcher: <span class="st plan">Planned</span></td></tr>
-    <tr><td>Search for files</td><td>The file finder reads the NTFS file table: file and folder names, far faster than Windows Search. It does not search text inside files</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Search for Settings pages</td><td>Settings pages by name in the search box</td><td><span class="st plan">Planned</span> 881</td></tr>
-    <tr><td>Calculator in search</td><td>Sums in the search box, Enter copies the answer</td><td><span class="st plan">Planned</span> 911</td></tr>
-    <tr><td>Web results and Copilot in search</td><td>None, on purpose</td><td><span class="st no">Not wanted</span></td></tr>
+    <tr><td>Start menu</td><td>The Programs menu, with your programs in groups. It has no advertisements</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Type to find an app</td><td>Type in the Programs menu, in the search box, or in the large search window (Alt+Space). Programs that you use often come first</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Search for files</td><td>The file finder searches the names of files and folders on NTFS disks. It does not search the text inside files</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Search for Settings pages</td><td>The search also finds pages of Windows Settings</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Calculator in search</td><td>Type a sum in the search box</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Web results in search</td><td>No web results. The last line can search for your words with Bing, in your browser</td><td><span class="st no">Not wanted</span></td></tr>
     <tr class="grp"><td colspan="3">Quick Settings, tray and clock</td></tr>
-    <tr><td>Wi-Fi and network</td><td>Networks to join, details, renew, repair, a step-by-step internet check, hidden networks, WPA3</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Volume</td><td>Volume in the menu bar</td><td><span class="st built">Built</span> per program volume: <span class="st plan">Planned</span> 887</td></tr>
-    <tr><td>Battery and power mode</td><td>Battery</td><td><span class="st plan">Planned</span> 486; power mode <span class="st later">Later</span> 899</td></tr>
-    <tr><td>Bluetooth, brightness, media controls</td><td>Bluetooth and brightness are planned; media controls later</td><td><span class="st plan">Planned</span> 891, 892; <span class="st later">Later</span> 893</td></tr>
-    <tr><td>Notification area (tray icons)</td><td>The tray, from Cairo</td><td><span class="st built">Built</span> own icon order: <span class="st plan">Planned</span> 874</td></tr>
-    <tr><td>Clock and calendar</td><td>Clock with a calendar in the menu bar</td><td><span class="st built">Built</span> week numbers: <span class="st plan">Planned</span> 898</td></tr>
-    <tr><td>Keyboard layout (Win+Space)</td><td>A searchable list of every layout in the menu bar</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Notifications and their history, do not disturb</td><td>Roda's own action centre: a panel on the right with alerts, their history and do not disturb</td><td><span class="st plan">Planned</span> 1760</td></tr>
-    <tr><td>Widgets and news feed</td><td>None, on purpose</td><td><span class="st no">Not wanted</span></td></tr>
+    <tr><td>Wi-Fi and network</td><td>Networks to join, details, repair, an internet check, hidden networks, WPA3 and airplane mode</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Volume</td><td>Volume for the speakers and for each program</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Battery and power</td><td>The battery, power plans and a Keep awake switch. Battery saver and the Windows power mode are not in Roda</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Bluetooth</td><td>Switch it on or off, and see the connected devices. You cannot pair a new device in Roda</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Brightness</td><td>A slider for each screen</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Media controls</td><td>Not on the menu bar now</td><td><span class="st plan">Planned</span></td></tr>
+    <tr><td>Notification area (tray icons)</td><td>The tray icons of other programs. You cannot change their order</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Clock and calendar</td><td>A clock with a calendar, week numbers and a task list</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Keyboard layout (Win+Space)</td><td>A list of the layouts, with search</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Notifications, history, do not disturb</td><td>A status panel at the right shows alerts from Roda and Windows, and their history. It has do not disturb</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Widgets and news</td><td>Roda has no news feed</td><td><span class="st no">Not wanted</span></td></tr>
     <tr class="grp"><td colspan="3">Windows and desktops</td></tr>
-    <tr><td>Alt+Tab</td><td>Windows' own Alt+Tab; whether Roda needs its own is decided after the VM test</td><td><span class="st win">Windows' own</span></td></tr>
-    <tr><td>Snap layouts, Task View</td><td>Windows' own, where they work without Explorer: checked in the first VM test</td><td><span class="st win">Windows' own</span> 484, 902</td></tr>
-    <tr><td>Clipboard history (Win+V)</td><td>Roda's own, kept on this PC only</td><td><span class="st plan">Planned</span> 896</td></tr>
-    <tr><td>Keep a window on top</td><td>A pin on the window's title bar. Windows itself has nothing for this</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Snipping Tool</td><td>The screen grabber: freeze, crop or pick a window, always copies, saves as JPG or PNG where you choose</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Win+D, Win+E</td><td>Show desktop, open a file window</td><td><span class="st built">Built</span> Win+1..9: <span class="st plan">Planned</span> 488, 903</td></tr>
-    <tr><td>Virtual desktops</td><td>Not yet</td><td><span class="st later">Later</span> 494</td></tr>
-    <tr><td>Desktop icons and wallpaper</td><td>Icons, stacks and wallpaper, from Cairo; a Recycle Bin icon to come</td><td><span class="st built">Built</span> Recycle Bin: <span class="st plan">Planned</span> 900</td></tr>
-    <tr class="grp"><td colspan="3">The rest</td></tr>
-    <tr><td>Shut down, restart, sign out, lock</td><td>The system menu</td><td><span class="st built">Built</span> switch user: <span class="st plan">Planned</span> 885</td></tr>
-    <tr><td>Recovers when the shell crashes</td><td>A watchdog: Roda again, then Explorer; Shift at sign-in starts Explorer</td><td><span class="st built">Built</span></td></tr>
-    <tr><td>Follows Windows' light and dark mode</td><td>Roda's own light and dark themes, chosen in Roda Settings</td><td><span class="st plan">Planned</span> 496</td></tr>
-    <tr><td>Screen readers and keyboard-only use</td><td>Not yet tested or worked on</td><td><span class="st plan">Planned</span> 497</td></tr>
-    <tr><td>Touch and pen</td><td>Made for mouse and keyboard; not on the roadmap</td><td><span class="st miss">Missing</span></td></tr>
-    <tr><td>Languages</td><td>Cairo's translations for Cairo's own words; Roda's new parts are English only</td><td><span class="st later">Later</span> 909</td></tr>
+    <tr><td>Alt+Tab</td><td>Windows shows its own</td><td><span class="st win">Windows</span></td></tr>
+    <tr><td>Snap (Win+arrow keys)</td><td>Windows does this</td><td><span class="st win">Windows</span></td></tr>
+    <tr><td>Task View (Win+Tab)</td><td>It does not work when Roda replaces the Windows desktop</td><td><span class="st miss">Missing</span></td></tr>
+    <tr><td>Clipboard history (Win+V)</td><td>Roda has its own clipboard history</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Keep a window on top</td><td>A pin on the title bar of the window. Windows itself does not have this</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Snipping Tool</td><td>The screen grabber: take an area or a window, copy it, or save it as JPG, PNG or WebP</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Win+D, Win+E, Win+1 to Win+9</td><td>Show desktop, open a file window, and go to a window on RodaBar</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Virtual desktops</td><td>Windows desktops on the main screen. Each other screen has its own desktops, from Roda</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Desktop icons and wallpaper</td><td>Icons, stacks, wallpaper and the Recycle Bin. You cannot set a different wallpaper for each screen</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Emoji panel (Win+.) and touch keyboard</td><td>They do not work when Roda replaces the Windows desktop</td><td><span class="st miss">Missing</span></td></tr>
+    <tr class="grp"><td colspan="3">Other parts</td></tr>
+    <tr><td>Shut down, restart, sign out, lock, switch user</td><td>In the Roda menu</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Starts again after an error</td><td>Roda starts again. If it stops again, it starts in safe mode, and then a rescue panel opens</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Light and dark mode</td><td>Light and dark themes. Roda can follow the setting of Windows</td><td><span class="st built">Built</span></td></tr>
+    <tr><td>Screen readers and keyboard-only use</td><td>Roda gives names to its buttons. Nobody has tried it with a screen reader</td><td><span class="st plan">Partly built</span></td></tr>
+    <tr><td>Touch and pen</td><td>Roda is made for mouse and keyboard</td><td><span class="st miss">Missing</span></td></tr>
+    <tr><td>Languages</td><td>English and Norwegian. The parts from Cairo have more languages</td><td><span class="st plan">Partly built</span></td></tr>
     </tbody>
   </table>
   </div>
 
-  <!-- SCREENSHOTS: close-ups (1605A): RodaBar, Programs menu with type-to-find, system menu, keyboard-layout switcher, screen grabber -->
+  <!-- SCREENSHOTS: close-ups: RodaBar, Programs menu with type-to-find, system menu, keyboard-layout switcher, screen grabber -->
 
-  <h2>RodaPE (where we originally started)</h2>
-  <p>The Roda project was created out of need for IanitorPE, which needed a shell for a Windows PE rescue disk (which ships without a shell). We looked at Cairo, which is a program we have good experience with, and started to cut away what we did not need for the boot disk.</p>
-  <p>During that process, we discovered that we were quite happy with what we had created, and wanted to look at how we could turn it into a daily driver, and started to add things to it again. This is the result.</p>
+  <h2>RodaPE, the start of Roda</h2>
+  <p><a href="../ianitor/">IanitorPE</a>, our Windows PE rescue stick, needed a desktop, because Windows PE has none. We knew the Cairo desktop and liked it. So we started with Cairo and removed what a rescue stick does not need. The result is RodaPE.</p>
+  <p>We liked the result, and wanted to use it every day. So we started to add things again. That became Roda.</p>
 
-  <!-- SCREENSHOT: rodape-desktop.jpg, RodaPE in Ianitor (1603A) -->
+  <!-- SCREENSHOT: rodape-desktop.jpg, RodaPE in Ianitor -->
 
-  <h2>What it deliberately does not do</h2>
-  <p>No ads, no suggested apps, no web results in the search box, no news or weather feed, no account to sign in to and no telemetry. Roda does not check for updates by itself: a new version is a new installer you choose to run.</p>
+  <h2>What Roda does not do</h2>
+  <ul>
+    <li>Roda shows no advertisements and no news.</li>
+    <li>Roda needs no account, and it sends no telemetry.</li>
+    <li>Roda does not install updates by itself, unless you switch that on.</li>
+  </ul>
+  <p>Roda asks GitHub once a day if there is a new version. You can switch this off in <strong>Roda settings</strong>.</p>
 
-  <h2>Status and plans</h2>
-  <p>Roda is early. RodaPE is being tested on the rescue stick. The Windows desktop build is complete enough to be the logon shell and is waiting for its first full test in a virtual machine; the first release follows that test. Next on the list are progress bars on RodaBar's buttons, auto-hide, a calculator in the search box and more ways to use the Programs menu. The whole list is in the <a href="https://github.com/Erlbon/Roda/blob/main/docs/ROADMAP.md">roadmap</a>.</p>
+  <h2>Plans</h2>
+  <p>The next plans include auto-hide for RodaBar, a media control on the menu bar and your own order for the tray icons. The <a href="https://github.com/Erlbon/Roda/blob/main/docs/ROADMAP.md">roadmap</a> has the full list.</p>
 
   <h2 id="build-it">Build it yourself</h2>
-  <p>On Windows with the .NET SDK (6 or newer), from a clone of the repository:</p>
-  <pre class="cli-example"><code>git clone https://github.com/Erlbon/Roda
-cd "Roda\Cairo Desktop"
-dotnet publish "Cairo Desktop\Cairo Desktop.csproj" -c Release -f net6.0-windows -r win-x64 --self-contained -o publish-x64</code></pre>
-  <p>Then run <code>publish-x64\Roda.exe</code>. Add <code>-p:RodaPE=true</code> for the RodaPE build.</p>
+  <p>You need Windows, Git and the .NET 10 SDK or later. Run these commands in PowerShell:</p>
+  <pre class="cli-example"><code>git clone --recurse-submodules https://github.com/Erlbon/Roda.git
+cd Roda\src
+dotnet publish "Roda\Roda.csproj" -c Release -f net10.0-windows -r win-x64 --self-contained -o publish-x64</code></pre>
+  <p>Then run <code>publish-x64\Roda.exe</code>. To build RodaPE, add <code>-p:RodaPE=true</code> to the last command. The <a href="https://github.com/Erlbon/Roda/blob/main/docs/DEVELOPING.md">page for developers</a> says more.</p>
 
   <h2 id="where-from">Where it comes from</h2>
-  <p>Roda is a fork of the <a href="https://github.com/cairoshell/cairoshell">Cairo Desktop Environment</a> 0.4.434, and the credit for the shell it is built on goes to Cairo's development team and its community contributors. It stands on <a href="https://github.com/cairoshell/ManagedShell">ManagedShell</a>, the library that does the hard work of being a Windows shell, and on code ported from <a href="https://github.com/microsoft/PowerToys">PowerToys</a> and <a href="https://github.com/MathewSachin/Captura">Captura</a> (both MIT). Their notices are in the repository's <a href="https://github.com/Erlbon/Roda/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES</a>.</p>
+  <p>Roda is a fork of the <a href="https://github.com/cairoshell/cairoshell">Cairo Desktop Environment</a> 0.4.434. The credit for the desktop under Roda goes to the Cairo development team and its community contributors. Roda is written in C#, with .NET 10 and WPF.</p>
+  <p>Roda uses <a href="https://github.com/cairoshell/ManagedShell">ManagedShell</a>, the library that does the difficult work of a Windows shell. It also uses code from <a href="https://github.com/microsoft/PowerToys">PowerToys</a> and <a href="https://github.com/MathewSachin/Captura">Captura</a> (both MIT). All notices are in <a href="https://github.com/Erlbon/Roda/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES</a>.</p>
 
   <h2>Licence</h2>
   <p>Apache License 2.0, like Cairo.</p>
@@ -187,7 +216,7 @@ dotnet publish "Cairo Desktop\Cairo Desktop.csproj" -c Release -f net6.0-windows
     <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">The Redactor Tools</a>
     <a href="../pluteus/"><img src="../assets/img/pluteus.png" alt="">Pluteus</a>
     <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 
 </main>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local Databases for Offline Metadata Lookup — The Redactor Tools</title>
-<meta name="description" content="The offline databases the Redactor apps can build from files you download yourself: GCD, ComicRack, Open Library, ISFDB, MusicBrainz and IMDb, with what to download, where it is used, and each licence.">
+<meta name="description" content="Six local databases for offline metadata lookup in the Redactor Tools: GCD, ComicRack, Open Library, ISFDB, MusicBrainz and IMDb. See what to download, and each licence.">
 <link rel="canonical" href="https://erlbon.github.io/databases/">
 <link rel="icon" href="../assets/img/erlbon.ico" sizes="any">
 <link rel="icon" href="../assets/img/erlbon-favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Local Databases for Offline Metadata Lookup — The Redactor Tools">
-<meta property="og:description" content="Every offline database the Redactor apps can use, the file you download for each, and its licence.">
+<meta property="og:description" content="Every offline database that the Redactor Tools can use, the file that you download for each, and its licence.">
 <meta property="og:url" content="https://erlbon.github.io/databases/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/hero-logo.png">
 <meta name="twitter:card" content="summary">
@@ -29,7 +29,8 @@
 
 <main class="wrap">
   <h1>The local databases, one by one</h1>
-  <p>Six sources can be turned into an offline database. You download each file yourself, under the source&rsquo;s own terms; the apps never bundle or fetch them. Five of them are built into a compact database from a dialog in the app&rsquo;s Tools menu (with progress, and Cancel is safe); the GCD dump is read directly as it is.</p>
+  <p>The Redactor Tools can use six sources offline. The apps do not contain these files and do not download them. You download each file yourself, under the terms of its source.</p>
+  <p>For five of the sources, a window in the <strong>Tools</strong> menu builds a compact database from the file. It shows the progress, and you can cancel safely. The app reads the sixth source, the GCD dump, directly.</p>
   <div class="table-wrap">
     <table class="format-table">
       <thead>
@@ -39,53 +40,53 @@
         <tr>
           <th scope="row">GCD data dump</th>
           <td><a href="../cbzredactor/#sources">ƆBZ</a></td>
-          <td><code>current.zip</code>, GCD&rsquo;s SQLite dump from comics.org (a free account is needed; about 2 GB zipped, about 7 GB unzipped).</td>
-          <td>Tools &gt; GCD Local Database. Point the app at the unzipped <code>.db</code>; there is no build step.</td>
+          <td><code>current.zip</code>, the SQLite dump from comics.org. You need a free account. It is about 2 GB, and about 7 GB unzipped.</td>
+          <td><strong>Tools &gt; GCD Local Database</strong>. Choose the unzipped <code>.db</code> file. There is nothing to build.</td>
           <td>CC BY-SA 4.0</td>
         </tr>
         <tr>
           <th scope="row">ComicRack library</th>
           <td><a href="../cbzredactor/#sources">ƆBZ</a></td>
           <td>Your own <code>ComicDb.xml</code>, plain or zipped.</td>
-          <td>Tools &gt; ComicRack Library Database converts it once (30&ndash;40 seconds for 234,000 books). File paths and reading history are never copied.</td>
+          <td><strong>Tools &gt; ComicRack Library Database</strong>. The app converts the file once. This takes 30 to 40 seconds for 234,000 books. It does not copy file paths or your reading history.</td>
           <td>Your own data</td>
         </tr>
         <tr>
           <th scope="row">Open Library data dumps</th>
           <td><a href="../epubredactor/#sources">ƎPUB</a></td>
-          <td>The editions dump and the authors dump (or the single all-types dump) from openlibrary.org/developers/dumps; the works dump is optional.</td>
-          <td>Tools &gt; Open Library Database. Only editions with a valid ISBN, in the languages you tick; about 2.5 GB for 8 million editions (an estimate).</td>
+          <td>The editions dump and the authors dump from openlibrary.org/developers/dumps. The single all-types dump also works. The works dump is optional.</td>
+          <td><strong>Tools &gt; Open Library Database</strong>. The app keeps only editions with a valid ISBN, in the languages that you select. We estimate 2.5 GB for 8 million editions.</td>
           <td>CC0 (public domain)</td>
         </tr>
         <tr>
           <th scope="row">ISFDB backup</th>
           <td><a href="../epubredactor/#sources">ƎPUB</a></td>
-          <td><code>backup-MySQL-55-YYYY-MM-DD.zip</code>, the ISFDB&rsquo;s MySQL backup from isfdb.org (about 340 MB zipped, 1.5 GB of SQL); it needs no unpacking.</td>
-          <td>Tools &gt; ISFDB Database. On the 2025-12-27 backup the build took under two minutes and gave a 154 MB database: 425,000 books (211,000 in a series) and 638,000 editions with an ISBN. It is the source that knows a book&rsquo;s <strong>series and series number</strong>.</td>
-          <td>Creative Commons Attribution; credit the ISFDB</td>
+          <td><code>backup-MySQL-55-YYYY-MM-DD.zip</code>, the MySQL backup from isfdb.org. It is about 340 MB. Do not unzip it.</td>
+          <td><strong>Tools &gt; ISFDB Database</strong>. This source knows the <strong>series and series number</strong> of a book. It covers science fiction, fantasy and horror. The build takes some minutes. The backup of 2025-12-27 gave a database of 154 MB. It has 425,000 books (211,000 in a series), and 638,000 editions with an ISBN.</td>
+          <td>Creative Commons Attribution. You must credit the ISFDB.</td>
         </tr>
         <tr>
           <th scope="row">MusicBrainz core-data dump</th>
           <td><a href="../mp3redactor/#sources">ɯP3</a></td>
-          <td><code>mbdump.tar.bz2</code> from musicbrainz.org (about 7 GB; it needs no unpacking).</td>
-          <td>Tools &gt; MusicBrainz Database. About 5&ndash;6 GB on disk and roughly 12 GB free while it builds (estimates). Core tables only: no genre, no cover.</td>
+          <td><code>mbdump.tar.bz2</code> from musicbrainz.org. It is about 7 GB. Do not unpack it.</td>
+          <td><strong>Tools &gt; MusicBrainz Database</strong>. We estimate 5 to 6 GB for the database. The build needs about 12 GB of free space. The database has no genres and no covers.</td>
           <td>CC0 (core data only)</td>
         </tr>
         <tr>
           <th scope="row">IMDb datasets</th>
           <td><a href="../videoredactor/#sources">Ʌideo</a></td>
-          <td><code>title.basics.tsv.gz</code> (required) and optionally <code>title.ratings</code>, <code>title.episode</code> and <code>title.akas</code>, from datasets.imdbws.com.</td>
-          <td>Tools &gt; IMDb Database. Roughly 0.6&ndash;1 GB with the default options (an estimate).</td>
+          <td><code>title.basics.tsv.gz</code> from datasets.imdbws.com. The files <code>title.ratings</code>, <code>title.episode</code> and <code>title.akas</code> are optional.</td>
+          <td><strong>Tools &gt; IMDb Database</strong>. We estimate 0.6 to 1 GB with the default options.</td>
           <td>Personal, non-commercial use only</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="note">In Redact, the lookup step asks a local database first when one is set up (for ƎPUB: ISFDB, then Open Library), then the online sources for whatever is still empty.</p>
+  <p class="note">The lookup step of <strong>Redact</strong> uses your local databases first. In the ƎPUB Redactor, it uses ISFDB and then Open Library. After that, it uses the online sources for the fields that are still empty.</p>
 
-  <p class="note">Information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission. The ISFDB&rsquo;s data is licensed under <a href="https://isfdb.org/wiki/index.php/Creative_Commons_License">Creative Commons Attribution</a>; the apps credit it under Help &gt; Credits.</p>
+  <p class="note">Information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission. The ISFDB&rsquo;s data is licensed under <a href="https://isfdb.org/wiki/index.php/Creative_Commons_License">Creative Commons Attribution</a>. The apps credit it under <strong>Help &gt; Credits</strong>.</p>
 
-  <p class="note">All of this is optional. With no key, no database and no network, every app still edits, checks and converts your files. See <a href="../redactors/#sources">all sources side by side</a> and <a href="../redactors/#data-licences">the data notices and licences</a>.</p>
+  <p class="note">All of this is optional. Every app can edit, check and convert your files without a key, a database or a network. See <a href="../redactors/#sources">all sources side by side</a> and <a href="../redactors/#data-licences">the data notices and licences</a>.</p>
 </main>
 
 <footer>

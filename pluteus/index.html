@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pluteus — A Light Book &amp; Comic Server with OPDS, for Docker, Windows &amp; Linux</title>
-<meta name="description" content="Pluteus is a free, open-source, filesystem-first library server: OPDS feeds for reader apps, a web UI over your real folder tree, EPUB, CBZ and PDF readers, per-user logins and progress, and no library database to rebuild. A light Ubooquity alternative in Python.">
+<meta name="description" content="Pluteus is a free, open-source server for books, comics, music and video in plain folders. It has OPDS for reader apps, readers in the browser and a login for each user.">
 <link rel="canonical" href="https://erlbon.github.io/pluteus/">
 <link rel="icon" href="../assets/img/pluteus.png" type="image/png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pluteus — A Light Book &amp; Comic Server (OPDS, web readers, no database)">
-<meta property="og:description" content="Free, open-source library server for books and comics kept as plain folders: OPDS for reader apps, EPUB/CBZ/PDF readers in the browser, per-user logins. Runs in Docker or natively.">
+<meta property="og:description" content="A free, open-source server for books, comics, music and video in plain folders. It has OPDS, readers for EPUB, CBZ and PDF in the browser, and a login for each user. For Windows, Linux and Docker.">
 <meta property="og:url" content="https://erlbon.github.io/pluteus/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/pluteus-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,27 +22,30 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Pluteus",
-  "description": "A small, filesystem-first book and comic server written in Python. It serves a library of plain folders over OPDS to reader apps and as a web UI with EPUB, CBZ and PDF readers, viewers for other file types, per-user logins and reading progress, and a personal upload folder per user. It plays music and audiobooks with tags, covers, lyrics and chapters, and can also speak Subsonic (for music apps and Android Auto), WebDAV and KOReader progress sync. There is no library database: every folder is read live from disk. It runs in Docker or natively on Windows and Linux.",
+  "description": "A small server for books, comics, music and video in plain folders, written in Python. It has OPDS feeds for reader apps, and EPUB, comic and PDF readers in the browser. Each user has a login, reading progress and a personal upload folder. It can also use Subsonic, WebDAV, KOReader sync and Kobo sync. It has no library database: it reads each folder from the disk when you open it. It runs on Windows, on Linux and in Docker.",
   "url": "https://erlbon.github.io/pluteus/",
+  "downloadUrl": "https://github.com/Erlbon/pluteus/releases/latest",
   "codeRepository": "https://github.com/Erlbon/pluteus",
   "operatingSystem": "Docker, Windows, Linux",
   "applicationCategory": "MultimediaApplication",
   "license": "https://opensource.org/license/mit",
   "featureList": [
     "OPDS feeds for reader apps, with page streaming for comics",
-    "Web UI over the real folder tree; no library database and no rescans",
-    "EPUB, comic (CBZ, CBR, CB7, CBT) and PDF readers in the browser with reading progress per user",
-    "Viewers for images, audio, m4b audiobooks, video, text, Markdown, CSV and zip files",
-    "Per-user logins, per-user folder access and personal upload folders",
-    "Folder markers: .adult, .private (allow-list) and .hidden",
-    "Escalating login lockouts and known devices, for use behind HTTPS on the internet",
-    "Web admin page on a separate local-network port",
-    "Hardened Docker setup; libraries mounted read-only and never written",
+    "Web pages that show the real folder tree; no library database and no scan",
+    "EPUB, comic (CBZ, CBR, CB7, CBT) and PDF readers in the browser, with reading progress for each user",
+    "Viewers for images, audio, video, text, Markdown, CSV, zip and Office files",
+    "A login and a list of folders for each user, and personal upload folders",
+    "Folder markers: .adult, .private and .hidden",
+    "Login locks that become longer, for use behind HTTPS on the internet",
+    "Admin page on a separate port, for the local network only",
+    "Docker example with libraries mounted read-only",
     "Music and audiobook player with tags, covers, lyrics, chapters and bookmarks",
-    "Radio stations and live TV channels from station files, shown as a searchable grid of logos with country filters",
-    "Subsonic API for music apps and Android Auto, read-only WebDAV, KOReader progress sync and OPDS 2.0 (all off until switched on)",
-    "Per-user app keys, favourites and read-next lists, optional cover view and cover thumbnails",
-    "Skinnable themes, light and dark"
+    "Radio stations and live TV channels from station files",
+    "Subsonic for music apps and Android Auto, WebDAV, KOReader sync, Kobo sync and OPDS 2.0 (all off until you switch them on)",
+    "App keys, favourites and read-next lists, and an optional cover view",
+    "Folder notes in Markdown",
+    "Quick share: one command shares a folder on your network",
+    "Light and dark themes"
   ],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Erlbon", "url": "https://github.com/Erlbon" },
@@ -64,57 +67,82 @@
     <img class="icon" src="../assets/img/pluteus.png" alt="Pluteus icon" width="72" height="72">
     <div>
       <h1>Pluteus</h1>
-      <p class="tagline" style="margin-bottom:0">A light library server for people who keep their books and comics as plain folders. Browse the real folder tree, read from any OPDS app, read in the browser, and never wait for a rescan.</p>
+      <p class="tagline" style="margin-bottom:0">A small server for books, comics, music and video in plain folders. Read in the browser or in an OPDS app. There is no library to scan.</p>
     </div>
   </div>
 
   <div class="btn-row">
-    <a class="btn primary" href="https://github.com/Erlbon/pluteus">View source on GitHub</a>
+    <a class="btn primary" href="https://github.com/Erlbon/pluteus/releases/latest">Download latest release</a>
     <a class="btn secondary" href="#run-it">How to run it</a>
+    <a class="btn secondary" href="https://github.com/Erlbon/pluteus">View source on GitHub</a>
     <a class="btn secondary" href="compare/">How it compares</a>
   </div>
 
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/pluteus-home.jpg" alt="Pluteus home page in dark mode: a File Library heading, a 'Pick up where you left off' box listing two ebooks, an audiobook and a comic with reading percentages, and a Browse box with the books and comics libraries." width="1280" height="820">
-      <figcaption>The home page: pick up where you left off, then browse the folders. (Demo library with invented titles.)</figcaption>
+      <img src="../assets/img/screenshots/pluteus-home.jpg" alt="The home page of Pluteus with the dark theme. The box 'Pick up where you left off' lists two ebooks, an audiobook and a comic. The Browse box shows the books and comics libraries." width="1280" height="820">
+      <figcaption>The home page: continue a book, or open a folder. (Demo library with invented titles.)</figcaption>
     </figure>
   </div>
 
   <h2>What it is</h2>
-  <p>Most library servers read everything into a database first, which flattens your folders and needs a long rescan whenever the library changes. Pluteus does the opposite: <strong>the folder tree is the catalogue</strong>. Every folder is one OPDS feed and one web page, read live from disk when you open it, so a file you have just added is there at once. It was written as a light replacement for Ubooquity, on a library of roughly ten terabytes of books and comics, and it is Python with a handful of dependencies, no Java and no scanning step.</p>
-  <p>Numbered folder names such as <code>3.23 - Vertigo</code> sort naturally (3.9 before 3.10) and the number is hidden in the display name. Your files are never written to: libraries are meant to be mounted read-only.</p>
+  <p>Many library servers first read all your files into a database, and must scan again when the library changes. Pluteus has no database of your library: <strong>the folder tree is the catalogue</strong>. It reads each folder from the disk when you open it, so a new file is there at once.</p>
+  <p>It was made as a small replacement for Ubooquity, for a library of about ten terabytes of books and comics. It is written in Python, and it needs no Java.</p>
+  <p>Numbers in folder names, such as <code>3.23 - Vertigo</code>, sort in the right order: 3.9 comes before 3.10. The page shows the name without the number.</p>
+
+  <h2>What happens to your files</h2>
+  <ul class="feature-list">
+    <li><strong>Your libraries</strong>: Pluteus only reads them. The one exception is a library where you set <code>notes = "edit"</code>.</li>
+    <li><strong>Your upload folder</strong>: a file that you delete there is gone at once. It does not go to the Recycle Bin.</li>
+    <li><strong>Its own data</strong> (logins, reading positions and settings) is in a separate folder.</li>
+  </ul>
+  <p><strong>Warning:</strong> Think before you set <code>notes = "edit"</code> on a library. Users with the Notes right can then write, replace and delete the note files in it. Pluteus keeps no older copy, so keep a backup of your notes.</p>
 
   <div class="screenshots pair">
     <figure>
-      <img src="../assets/img/screenshots/pluteus-listing.jpg" alt="A folder listing of six comic archives with a download button, a comic icon, the size and date for each, and sort links for Name, Type, Size and Modified." width="1280" height="820" loading="lazy">
-      <figcaption>A folder: tap a title to open it, the left button downloads it. The percentage is your own progress.</figcaption>
+      <img src="../assets/img/screenshots/pluteus-listing.jpg" alt="A folder with six comics. Each one has a download button, an icon, a size and a date. You can sort by name, type, size and date." width="1280" height="820" loading="lazy">
+      <figcaption>A folder: tap a title to open it. The left button downloads the file. The percentage is your own progress.</figcaption>
     </figure>
     <figure>
-      <img src="../assets/img/screenshots/pluteus-reader-comic.jpg" alt="The comic reader showing one page of a comic fitted to the window, with a page slider and a page counter." width="1280" height="820" loading="lazy">
-      <figcaption>The comic reader (CBZ), page by page, with the position remembered.</figcaption>
+      <img src="../assets/img/screenshots/pluteus-reader-comic.jpg" alt="The comic reader. It shows one page that fits the window, a page slider and the page number." width="1280" height="820" loading="lazy">
+      <figcaption>The comic reader. It remembers your page.</figcaption>
     </figure>
   </div>
 
   <h2>Features</h2>
   <ul class="feature-list">
-    <li><strong>OPDS feeds</strong> for reader apps (KOReader, Moon+ Reader, Librera, PocketBook and similar), including page streaming for comics, so a comic app need not download a whole CBZ first. Apps sign in with HTTP Basic.</li>
-    <li><strong>A web UI over the real folder tree</strong>, with breadcrumbs, sorting, and an icon on every file. EPUBs show the title, author and series stored inside the file, read only for the books on the page and cached.</li>
-    <li><strong>Readers in the browser</strong> for EPUB, comics (CBZ, CBR, CB7 and CBT) and PDF, with your place saved per user. The EPUB reader shows one centred page by default, with two pages as an option; the readers are skinnable.</li>
-    <li><strong>Viewers</strong> for images, audio, video, text, Markdown, CSV and zip files. Small <strong>m4b audiobook</strong> support: 30-second skips, speed, a sleep timer and lock-screen controls.</li>
-    <li><strong>A music, audiobook and movie player</strong> in one gold design. It reads the tags in the file: cover, title, artist, album, year and genre, lyrics (plain or timed <code>.lrc</code>), a chapter list for m4b and mp3 audiobooks. It has a volume control, a speed control written along the play button, full screen for movies, and for audiobooks a sleep timer and bookmarks.</li>
-    <li><strong>Radio and live TV.</strong> Station files (<code>.m3u</code>, <code>.pls</code>, <code>.url</code>) play as internet radio, and HLS channels play as live TV with the sound carrying on in the player bar. Find stations and channels in the public radio-browser.info and iptv-org directories and save the ones you tick into your upload folder. A folder of stations opens as one flat grid of logos, with a search box, one filter chip per country folder and a Random button; the home page has a Live card with the number of stations and channels, and you can set a logo by hand.</li>
-    <li><strong>More ways in</strong>, all read-only and all off until you switch them on: a <strong>Subsonic</strong> API so music apps such as Symfonium and Tempo (and Android Auto through them) can play your folders, <strong>WebDAV</strong> to mount the library as a drive, <strong>KOReader</strong> progress sync, and <strong>OPDS 2.0</strong> next to the usual OPDS feeds. Each user gets an <strong>app key</strong> that can only read, so no app has to store your real password.</li>
-    <li><strong>Favourites and Read next</strong>: a star and a plus on every file and folder, two lists on the home page and in the OPDS feeds, and an optional <strong>cover view</strong> of folders with cover thumbnails.</li>
-    <li><strong>Pick up where you left off</strong>: the home page lists what you were reading with a percentage, and you can remove an entry you are done with.</li>
-    <li><strong>Per-user logins</strong> with their own progress, and per-user access to individual libraries. A personal <strong>upload folder</strong> for each user, kept apart from the libraries.</li>
-    <li><strong>Folder markers</strong>: an empty <code>.adult</code> file hides a folder and everything below it from users without adult access; <code>.private</code> lists the only users who may open it; <code>.hidden</code> leaves a folder out of listings while a direct link still works. A marker is a file on disk, so there is nothing to configure per folder.</li>
-    <li><strong>Themes</strong>: dark and light, a gold accent, and replaceable theme files that reload without a restart.</li>
+    <li><strong>Readers in the browser</strong> for EPUB, comics (CBZ, CBR, CB7, CBT) and PDF. Pluteus keeps your place for each user, on every device.</li>
+    <li><strong>OPDS</strong> for reader apps such as KOReader, Moon+ Reader, Librera and PocketBook. A comic app can get one page at a time.</li>
+    <li><strong>Viewers</strong> for pictures, text, Markdown, tables, zip files, and Word, Excel and PowerPoint files.</li>
+    <li><strong>Player</strong> for music, audiobooks and video, with covers, lyrics, chapters, speed, a sleep timer and bookmarks.</li>
+    <li><strong>Radio and live TV</strong> from station files (<code>.m3u</code>, <code>.pls</code>, <code>.url</code>). You can find stations in the lists of radio-browser.info and iptv-org.</li>
+    <li><strong>Users</strong>: each user has a password, a reading progress and a list of folders. A user can also have a personal upload folder.</li>
+    <li><strong>Favourites and Read next</strong>: two lists for each user, also in the OPDS feeds.</li>
+    <li><strong>Cover view</strong>: an optional view of a folder with covers.</li>
+    <li><strong>Folder notes</strong>: a Markdown file, such as <code>artist.md</code>, shows on the page of its folder. The <a href="../folderredactor/">Ⅎolder Redactor</a> can write these notes.</li>
+    <li><strong>Quick share</strong>: one command shares a folder on your network and shows a QR code.</li>
+    <li><strong>Themes</strong>: light, dark or your own.</li>
+  </ul>
+  <p>These are off until you switch them on:</p>
+  <ul class="feature-list">
+    <li><strong>Subsonic</strong>, for music apps such as Symfonium and Tempo, and Android Auto through them.</li>
+    <li><strong>WebDAV</strong>, to open the library as a drive. It is read-only.</li>
+    <li><strong>KOReader sync</strong> and <strong>Kobo sync</strong>, for e-readers.</li>
+    <li><strong>OPDS 2.0</strong>, cover thumbnails and casting to a TV.</li>
+  </ul>
+  <p>For these apps, each user can have an <strong>app key</strong>. The app then does not hold your real password, and the key cannot change your library.</p>
+
+  <h3>Hide folders</h3>
+  <p>You put an empty or short file in a folder. It works for that folder and for all the folders in it.</p>
+  <ul class="feature-list">
+    <li><code>.adult</code> hides the folder from users without adult access.</li>
+    <li><code>.private</code> lists the users who can open the folder. If the file is empty, only administrators can open it.</li>
+    <li><code>.hidden</code> leaves the folder out of the lists. It does not protect the folder: a direct link still works.</li>
   </ul>
 
   <div class="screenshots phones">
     <figure>
-      <img src="../assets/img/screenshots/pluteus-phone-home.jpg" alt="Pluteus on a phone: the File Library home page with the Pick up where you left off box." width="585" height="1266" loading="lazy">
+      <img src="../assets/img/screenshots/pluteus-phone-home.jpg" alt="Pluteus on a phone: the home page with the box Pick up where you left off." width="585" height="1266" loading="lazy">
       <figcaption>Home</figcaption>
     </figure>
     <figure>
@@ -122,48 +150,80 @@
       <figcaption>A folder</figcaption>
     </figure>
     <figure>
-      <img src="../assets/img/screenshots/pluteus-phone-epub.jpg" alt="The EPUB reader on a phone showing one column of text, with a progress bar at the bottom." width="585" height="1266" loading="lazy">
+      <img src="../assets/img/screenshots/pluteus-phone-epub.jpg" alt="The EPUB reader on a phone. It shows one column of text and a progress bar." width="585" height="1266" loading="lazy">
       <figcaption>EPUB reader</figcaption>
     </figure>
     <figure>
-      <img src="../assets/img/screenshots/pluteus-phone-comic.jpg" alt="The comic reader on a phone showing a full comic page." width="585" height="1266" loading="lazy">
+      <img src="../assets/img/screenshots/pluteus-phone-comic.jpg" alt="The comic reader on a phone. It shows one full page." width="585" height="1266" loading="lazy">
       <figcaption>Comic reader</figcaption>
     </figure>
   </div>
 
-  <h2>Made to be used from the internet</h2>
-  <p>Pluteus is meant to sit behind a reverse proxy such as Caddy, with HTTPS, and to be used from a phone anywhere. For that it has:</p>
+  <h2>Use it from the internet</h2>
+  <p><strong>Warning:</strong> Do not open Pluteus to the internet without HTTPS. Pluteus itself uses plain HTTP, so other people can read the passwords on the way.</p>
+  <p>First do the steps in <a href="https://github.com/Erlbon/pluteus/blob/main/docs/internet.md">Opening Pluteus to the internet</a>. They use the free proxy Caddy, which adds HTTPS.</p>
+  <p><strong>Warning:</strong> Never forward the port of the admin page (8101) to the internet. On that page, a person can add users and share folders of your computer.</p>
+  <p>Pluteus has these protections:</p>
   <ul class="feature-list">
-    <li><strong>Login protection</strong>: wrong passwords lock a user name for longer each time (5 minutes, 30 minutes, 3 hours, 6 hours), while a device that has signed in before is not locked out. Passwords are hashed with scrypt and must be at least eight characters.</li>
-    <li><strong>Same-site checks</strong> on every change, a strict content security policy, and paths that cannot leave the library folder.</li>
-    <li><strong>A read-only view of your libraries</strong>: pluteus never writes to them. The only place it writes is the small state folder and the upload folder you give it.</li>
-    <li><strong>A hardened Docker setup</strong> in the repository: read-only root filesystem, no capabilities, and a non-root user.</li>
-    <li><strong>An admin page on its own port</strong>, meant for the local network only and never routed by the proxy: server status with traffic-light indicators, locked names and known devices, and user management. It is off until you set a port.</li>
+    <li><strong>Login locks</strong>: after 5 wrong passwords, the user name is locked for 5 minutes. The next locks are 30 minutes, 3 hours and 6 hours. A device that signed in before can still sign in.</li>
+    <li><strong>Passwords</strong> have at least 8 characters. For the internet, use a much longer one. Pluteus stores only a hash (scrypt).</li>
+    <li><strong>Changes</strong> are accepted only from the site itself, and a path cannot leave the library folder.</li>
+    <li><strong>Docker</strong>: in the example, the libraries are read-only and the program runs without administrator rights.</li>
+    <li><strong>The admin page</strong> has its own port, for your local network. It shows the status, the locks, the devices, the libraries and the users.</li>
   </ul>
+
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/pluteus-admin.jpg" alt="The Pluteus admin page: server version and uptime, the number and names of users, sessions, known devices and locked names, and a libraries table with green status dots and free disk space." width="1280" height="820" loading="lazy">
-      <figcaption>The admin page (local network only): status at a glance, locks, devices and users.</figcaption>
+      <img src="../assets/img/screenshots/pluteus-admin.jpg" alt="The admin page of Pluteus. It shows the version, users, sessions, devices and locked names. A table shows each library with a green dot and the free disk space." width="1280" height="820" loading="lazy">
+      <figcaption>The admin page, for the local network only: status, locks, devices and users.</figcaption>
     </figure>
   </div>
 
-  <h2>What it deliberately does not do</h2>
-  <p>No library database, no search across the whole library, no &ldquo;recently added&rdquo; list, no duplicate detection, no online metadata lookups and no sign-up. (It does read the tags already written inside your files, for the items on the page you are looking at. Cover thumbnails exist but are off until you switch them on, and are made only when something asks for one.) Anything that would need scanning the whole tree is left out on purpose, because that lightness is the point. Pluteus is not a replacement for Nextcloud, Calibre or Jellyfin.</p>
+  <h2>What it does not do</h2>
+  <p>Pluteus has no search across the whole library, no &ldquo;recently added&rdquo; list and no search for duplicates. These functions need a scan of the whole library, and Pluteus has none.</p>
+  <p>It also looks up nothing online for your books, and visitors cannot make their own account. It is not a replacement for Nextcloud, Calibre or Jellyfin.</p>
 
   <h2 id="run-it">Run it</h2>
-  <p>With Docker, from a clone of the repository:</p>
-  <pre class="cli-example"><code>git clone https://github.com/Erlbon/pluteus
-cd pluteus
-cp config.example.toml config/config.toml     # edit: container paths, host = "0.0.0.0", data_dir = "/data"
-cp docker-compose.example.yml docker-compose.yml
-docker compose up -d --build</code></pre>
-  <p>Or natively with Python 3.11 or newer: <code>pip install .</code>, then <code>python -m pluteus serve --config config.toml</code>. The repository has a guide for both (<code>docs/running.md</code>), a Windows script that starts it at boot, and a walkthrough for putting it behind HTTPS. Open <code>http://&lt;host&gt;:8080/</code> in a browser, or add <code>http://&lt;host&gt;:8080/opds</code> as a catalogue in a reader app.</p>
+  <div class="table-wrap">
+    <table class="format-table">
+      <thead>
+        <tr><th>File</th><th>What it is</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>Pluteus-Setup-&lt;version&gt;.exe</code></th>
+          <td>Windows: the installer. Pluteus runs in the tray, beside the clock.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>pluteus.exe</code></th>
+          <td>Windows: one file, with no installation.</td>
+        </tr>
+        <tr>
+          <th scope="row"><code>pluteus-linux-x86_64.tar.gz</code></th>
+          <td>Linux: one program, and a systemd unit to start it at boot.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All the files are in the <a href="https://github.com/Erlbon/pluteus/releases/latest">latest release</a>. On Windows, with the installer:</p>
+  <ol>
+    <li>Run <code>Pluteus-Setup-&lt;version&gt;.exe</code>. The program is not signed, so Windows SmartScreen can stop it.</li>
+    <li>If SmartScreen stops it, select <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+    <li>Finish the setup. A page opens in your browser.</li>
+    <li>Type a name and a long password for the administrator.</li>
+    <li>If Windows Firewall asks, allow <strong>Private networks</strong> only.</li>
+    <li>Sign in on the admin page that opens.</li>
+    <li>On the <strong>Libraries</strong> tab, add the folder with your books.</li>
+  </ol>
+  <p>On Linux, unpack the file and run <code>./pluteus</code> in a terminal. It asks for the name and the password there.</p>
+  <p>Then open <code>http://&lt;address of this computer&gt;:8080/</code> on another device. In a reader app, add the catalogue <code>http://&lt;address of this computer&gt;:8080/opds</code>.</p>
+  <p>You can also run Pluteus in Docker, or from source with Python 3.11 or newer. The <a href="https://github.com/Erlbon/pluteus/blob/main/docs/running.md">Docker and Python guide</a> has the steps. The <a href="https://github.com/Erlbon/pluteus/blob/main/docs/installing.md">installation guide</a> tells you about updates, backups and removal.</p>
 
   <h2>Status</h2>
-  <p>Feature complete, in daily use by its author, and being tested on real devices before 1.0. The tested paths are Docker Desktop on Windows with the libraries on local drives, and PocketBook as the OPDS app. The newer ways in (Subsonic and Android Auto, WebDAV, KOReader sync, OPDS 2.0) are tested against their specifications and with test clients, and will be tried on real devices before 1.0; until then the changes are fixes and polish. The test suite has about 930 tests and runs before every push, and the code has had an independent security review.</p>
+  <p>The newest version is 0.9.30. It is in daily use, and tests on real devices continue before version 1.0. The main tests use Docker Desktop on Windows, with PocketBook as the OPDS app.</p>
 
   <h2>Licence</h2>
-  <p>MIT. The bundled third-party scripts (epub.js, JSZip, pdf.js) keep their own licences, shipped next to the files.</p>
+  <p>MIT. The included scripts of other makers, such as epub.js, JSZip and pdf.js, keep their own licences. The licence texts are beside the files.</p>
 
   <h2>More tools</h2>
   <div class="sibling-list">
@@ -172,7 +232,7 @@ docker compose up -d --build</code></pre>
     <a href="../redactors/"><img src="../assets/img/hero-logo.png" alt="">The Redactor Tools</a>
     <a href="../accipio/"><img src="../assets/img/accipio.png" alt="">Accipio</a>
     <a href="../roda/"><img src="../assets/img/roda.png" alt="">Roda</a>
-    <a href="../kinderkopje/"><img src="../assets/img/kinderkopje.svg" alt="">Kinderkopje</a>
+    <a href="../kinderkopjedb/"><img src="../assets/img/kinderkopje.svg" alt="">KinderkopjeDB</a>
   </div>
 
 </main>

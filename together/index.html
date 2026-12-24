@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the Tools Fit Together — Accipio, the Redactor Tools, Pluteus and Dossier</title>
-<meta name="description" content="How Erlbon's free tools work together on a library of plain folders: Accipio downloads each file to the right folder, the Redactor Tools fix the metadata inside the files and write folder notes, Pluteus serves the folders to your reader and phone, and Dossier manages it all.">
+<meta name="description" content="How free tools work together on a library of plain folders. Accipio downloads the files. The Redactor Tools correct the metadata. Pluteus serves the folders to your phone and e-reader. Dossier manages the files.">
 <link rel="canonical" href="https://erlbon.github.io/together/">
 <link rel="icon" href="../assets/img/erlbon.ico" sizes="any">
 <link rel="icon" href="../assets/img/erlbon-favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="How the Tools Fit Together">
-<meta property="og:description" content="Get, tidy, serve, read: one path for a file through Accipio, the Redactor Tools and Pluteus, with Dossier alongside.">
+<meta property="og:description" content="The way of a file through Accipio, the Redactor Tools and Pluteus: get, tidy, serve, read. Dossier manages the same folders.">
 <meta property="og:url" content="https://erlbon.github.io/together/">
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/accipio-rules-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,59 +29,61 @@
 
 <main class="wrap">
   <h1>How the tools fit together</h1>
-  <p class="lead">Each program does one job on the same thing: a library kept as plain folders on your own disk. A file arrives, gets its metadata put right, and is served to whatever you read, watch or listen on. Every step works on its own, so use one tool or all of them.</p>
+  <p class="lead">Your library is a set of plain folders on your own disk. Each program does one job on it. One program gets the files, one corrects their metadata, and one serves them to your devices. Each program also works alone, so you can use one or all of them.</p>
 
   <div class="flow" role="list">
     <div class="flow-step" role="listitem">
       <span class="kind">1 · Get</span>
       <h3><a href="../accipio/">Accipio</a></h3>
-      <p>Takes the downloads you click in the browser and puts each one in the folder your rules choose: by site, file type, name, size or time.</p>
+      <p>Takes the downloads that you click in the browser. Your rules choose the folder for each one: by site, file type, name, size or time.</p>
     </div>
     <div class="flow-arrow" aria-hidden="true">→</div>
     <div class="flow-step" role="listitem">
       <span class="kind">2 · Tidy</span>
       <h3><a href="../redactors/">The Redactor Tools</a></h3>
-      <p>The ƆBZ, ƎPUB, ɯP3 and Ʌideo Redactors fix the metadata inside the files, many at once. The Ⅎolder Redactor writes a short note for each folder (<code>series.md</code>, <code>album.md</code>, <code>author.md</code>) from what the files carry.</p>
+      <p>The ƆBZ, ƎPUB, ɯP3 and Ʌideo Redactors correct the metadata inside many files at once. The Ⅎolder Redactor writes a short note for each folder (<code>series.md</code>, <code>album.md</code>, <code>author.md</code>). It uses the metadata in the files.</p>
     </div>
     <div class="flow-arrow" aria-hidden="true">→</div>
     <div class="flow-step" role="listitem">
       <span class="kind">3 · Serve</span>
       <h3><a href="../pluteus/">Pluteus</a></h3>
-      <p>Serves the folder tree as it is, with the folder notes on top: OPDS for reader apps, readers and players in the browser, Subsonic and WebDAV. No scan step and no library database.</p>
+      <p>Shows your folders as they are, with the folder notes. It has OPDS for reader apps, readers and players in the browser, Subsonic and WebDAV. There is no scan and no library database.</p>
     </div>
     <div class="flow-arrow" aria-hidden="true">→</div>
     <div class="flow-step" role="listitem">
       <span class="kind">4 · Read, watch, listen</span>
       <h3>Your devices</h3>
-      <p>A phone or tablet browser, an OPDS reader app, a Kobo, a Subsonic music player.</p>
+      <p>Use the browser on a phone or tablet, an OPDS reader app, a Kobo or a Subsonic music player.</p>
     </div>
   </div>
   <div class="flow-side">
-    <span class="kind">Alongside all four</span>
+    <span class="kind">With all four steps</span>
     <h3><a href="../dossier/">Dossier</a></h3>
-    <p>A file manager for the same folders, on your PC, your servers and your Tailscale devices. It also opens OPDS catalogues and Subsonic servers as folders, and Pluteus serves both.</p>
+    <p>A file manager for the same folders, on your PC, your servers and your Tailscale devices. It also opens OPDS catalogues and Subsonic servers as folders. Pluteus can serve both.</p>
   </div>
 
   <h2>One comic, start to finish</h2>
-  <p>An example with a comic anyone may download: <a href="https://comicbookplus.com/">Comic Book Plus</a> is a large archive of public-domain Golden Age comics, free and legal (downloading needs a free account).</p>
+  <p>This example uses a comic from <a href="https://comicbookplus.com/">Comic Book Plus</a>, a large archive of old comics in the public domain. The comics are free and legal to download. You need a free account.</p>
+
+  <p><strong>Warning:</strong> Keep a copy of your files before you change many of them. The ƆBZ Redactor changes the comic files themselves. <a href="https://github.com/Erlbon/cbzredactor#readme">Its README</a> says what happens to the original files.</p>
 
   <div class="screenshots">
     <figure>
-      <img src="../assets/img/screenshots/accipio-rules-dark.jpg" alt="Accipio's Rules window: the rule Comics reads as a sentence, if downloaded from Comic sites, files that are Comics, go to Comics inbox, with a rename line below." width="1925" height="1120" loading="lazy">
-      <figcaption><b>1. Get.</b> Put the site in Accipio's "Comic sites" group once. From then on, every comic you click there lands in your comics inbox folder, renamed the way you set.</figcaption>
+      <img src="../assets/img/screenshots/accipio-rules-dark.jpg" alt="The Rules window of Accipio. The rule Comics sends comic files from the group Comic sites to the place Comics inbox. A rename line is below." width="1925" height="1120" loading="lazy">
+      <figcaption><b>1. Get.</b> In Accipio, make a group of comic sites and a rule for it, as in the picture. After that, each comic that you click on those sites goes to your comics folder. The rule can also rename it.</figcaption>
     </figure>
     <figure>
-      <img src="../assets/img/screenshots/cbzredactor-1.jpg" alt="The ƆBZ Redactor's main window: a comic library table on the right and the selected issue's ComicInfo.xml fields and cover on the left." width="1105" height="748" loading="lazy">
-      <figcaption><b>2. Tidy.</b> Open the inbox in the ƆBZ Redactor. A CBR or CB7 is converted to CBZ; series, issue, date, credits and publisher go into the comic's own <code>ComicInfo.xml</code>, looked up in the Grand Comics Database or Comic Vine and confirmed by you. Then move it to its series folder. The Ⅎolder Redactor can write that folder's <code>series.md</code>.</figcaption>
+      <img src="../assets/img/screenshots/cbzredactor-1.jpg" alt="The main window of the ƆBZ Redactor: a table of comics on the right. The ComicInfo.xml fields and the cover of the selected comic are on the left." width="1105" height="748" loading="lazy">
+      <figcaption><b>2. Tidy.</b> Open the folder in the ƆBZ Redactor. It can convert a CBR or CB7 file to CBZ. It finds the series, issue, date, credits and publisher in the Grand Comics Database or Comic Vine. You confirm them, and it saves them in the <code>ComicInfo.xml</code> of the comic. Then move the comic to its series folder. The Ⅎolder Redactor can write the <code>series.md</code> of that folder.</figcaption>
     </figure>
     <div class="screenshots pair">
       <figure>
         <img src="../assets/img/screenshots/pluteus-listing.jpg" alt="Pluteus listing a folder of six comic archives, each with a download button, size and date." width="1280" height="820" loading="lazy">
-        <figcaption><b>3. Serve.</b> Pluteus shows the series folder at once: no scan to wait for.</figcaption>
+        <figcaption><b>3. Serve.</b> Pluteus shows the series folder at once. You do not wait for a scan.</figcaption>
       </figure>
       <figure>
         <img src="../assets/img/screenshots/pluteus-phone-comic.jpg" alt="The comic reader on a phone showing a full comic page." width="585" height="1266" loading="lazy" style="max-width:260px;margin:0 auto">
-        <figcaption><b>4. Read.</b> On the phone, in the browser or in an OPDS app.</figcaption>
+        <figcaption><b>4. Read.</b> Read the comic on your phone, in the browser or in an OPDS app.</figcaption>
       </figure>
     </div>
   </div>
@@ -94,15 +96,15 @@
       </thead>
       <tbody>
         <tr><th>Comics</th><td>Accipio</td><td><a href="../cbzredactor/">ƆBZ Redactor</a></td><td><a href="../folderredactor/">Ⅎolder Redactor</a></td><td>Pluteus: OPDS, browser reader</td></tr>
-        <tr><th>Ebooks</th><td>Accipio</td><td><a href="../epubredactor/">ƎPUB Redactor</a> (also sends to a Kobo over USB)</td><td>Ⅎolder Redactor</td><td>Pluteus: OPDS, browser reader</td></tr>
-        <tr><th>Music and audiobooks</th><td>Accipio</td><td><a href="../mp3redactor/">ɯP3 Redactor</a> (also builds M4B audiobooks)</td><td>Ⅎolder Redactor</td><td>Pluteus: Subsonic, browser player</td></tr>
+        <tr><th>Ebooks</th><td>Accipio</td><td><a href="../epubredactor/">ƎPUB Redactor</a> (it also sends books to a Kobo over USB)</td><td>Ⅎolder Redactor</td><td>Pluteus: OPDS, browser reader</td></tr>
+        <tr><th>Music and audiobooks</th><td>Accipio</td><td><a href="../mp3redactor/">ɯP3 Redactor</a> (it also makes M4B audiobooks)</td><td>Ⅎolder Redactor</td><td>Pluteus: Subsonic, browser player</td></tr>
         <tr><th>Video</th><td>Accipio (also video sites)</td><td><a href="../videoredactor/">Ʌideo Redactor</a></td><td>Ⅎolder Redactor</td><td>Pluteus: browser player</td></tr>
       </tbody>
     </table>
   </div>
 
   <h2>Why plain folders</h2>
-  <p>None of these programs keeps your library in a database of its own. The metadata goes inside the files, the notes are Markdown files beside them, and the folders are the catalogue. Any other program can read them, and if you stop using one of these tools nothing is lost.</p>
+  <p>None of these programs keeps your library in its own database. The metadata is inside the files. The notes are Markdown files beside them. The folders are the catalogue. Other programs can read all of this. If you stop using one of these tools, you lose nothing.</p>
 
   <h2>More tools</h2>
   <div class="sibling-list">
