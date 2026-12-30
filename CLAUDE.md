@@ -11,7 +11,7 @@ The projects:
 - **Pluteus**: a library server. Page `pluteus/`.
 - **Accipio**: a download manager. Page `accipio/`, added 2026-11-04.
 - **Roda**: a desktop shell for Windows, an Apache-2.0 fork of Cairo Desktop. Page `roda/`, added 2026-12-05. It has had releases since 2026-12-07, so the page has a download button and a `downloadUrl`. Screenshots follow from the VM rounds.
-- **Ianitor**: rescue tools for Windows. Pages `ianitor/` and `ianitor/history/`. The front page and `sitemap.xml` do not have it yet.
+- **Ianitor**: rescue tools for Windows. Pages `ianitor/` and `ianitor/history/`.
 - **KinderkopjeDB**: a cycling data tool. The live app is the project repo's own Pages site at `/kinderkopjedb/`. So this repo has no page for it, and the front-page card links straight there. Its icon file and its `data-app` value keep the old name, `kinderkopje`.
 
 ## Commands
