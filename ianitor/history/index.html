@@ -15,83 +15,75 @@
 <meta property="og:image" content="https://erlbon.github.io/assets/img/screenshots/ianitor-desktop-menu.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="../../assets/style.css">
-<style>
-  .format-table tbody th { white-space: normal; width: 45%; }
-  /* On a narrow screen each table row becomes a small card (only on this page) */
-  @media (max-width: 600px) {
-    .format-table thead { display: none; }
-    .format-table, .format-table tbody, .format-table tr, .format-table th, .format-table td { display: block; width: auto; }
-    .format-table tbody th { width: auto; }
-    .format-table tr { padding: 8px 0; border-bottom: 1px solid var(--panel-border); }
-    .format-table th, .format-table td { border: 0; padding: 2px 4px; }
-    .format-table td:nth-of-type(1)::before { content: "State: "; color: var(--text-dim); }
-    .format-table td:nth-of-type(2)::before { content: "A release of its own: "; color: var(--text-dim); }
-  }
-</style>
+<meta name="theme-color" content="#171c27" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
+
+<link rel="stylesheet" href="../ianitor.css">
 </head>
-<body data-app="ianitor">
+<body>
+<a class="skip" href="#main">Go to the text</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="/"><img class="mark" src="../../assets/img/erlbon-solid-white.svg" alt="" width="26" height="26"> Erlbon</a>
-    <nav class="crumbs"><a href="/">Home</a> / <a href="../">Ianitor</a> / History and roadmap</nav>
+    <a class="wordmark" href="/"><picture><source media="(prefers-color-scheme: light)" srcset="../../assets/img/erlbon-solid-black.svg"><img src="../../assets/img/erlbon-solid-white.svg" alt="" width="26" height="26"></picture> Erlbon</a>
+    <nav class="crumbs" aria-label="Where you are"><a href="/">Home</a> / <a href="../">Ianitor</a> / History and roadmap</nav>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap page last">
   <div class="hero">
-    <img class="icon" src="../../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
+    <img src="../../assets/img/ianitor.png" alt="Ianitor icon: an open doorway" width="72" height="72">
     <div>
       <h1>Ianitor: history and roadmap</h1>
-      <p class="tagline" style="margin-bottom:0">We use the best open-source program for each job. If it has no graphical interface or no Windows version, we make one. If we find a bug, we report it to the makers. This page also shows the plan for each tool.</p>
+      <p class="tagline">We use the best open-source program for each job. If it has no graphical interface or no Windows version, we make one. If we find a bug, we report it to the makers. This page also shows the plan for each tool.</p>
     </div>
   </div>
 
   <h2>How we choose a tool</h2>
-  <ul class="feature-list">
+  <ul>
     <li><strong>Open source first.</strong> We look at the available tools. If they are good, we use them. If they are hard to use, we add an interface. If they run only on Linux, we port them to Windows. We use a free closed tool only when no open tool does the job and we cannot make one. If such a tool is free only for private use, we try to make a similar program ourselves. Nothing on this stick must cost money, for private or commercial use.</li>
     <li><strong>We port a tool only when it works well on Windows.</strong> Windows can read a disk byte by byte. But it cannot stop the storage driver from reading a bad sector again and again. So for the worst disks, a Linux rescue system is better.</li>
   </ul>
 
   <h2 id="leave-alone">What we leave alone</h2>
   <p>In these cases we decided not to port a tool.</p>
-  <ul class="feature-list">
+  <ul>
     <li><strong>The worst dying disks.</strong> Effigi copies a failing disk with GNU ddrescue, built for Windows. But the storage driver of Windows reads a bad sector again before ddrescue sees the error. This damages a failing disk more. A Linux rescue system gives more control. So for a disk that can stop at any time, use a Linux rescue system.</li>
-    <li><strong>Linux and Mac disks:</strong> IanitorPE does not read their files. See <a href="../#linux-mac">"Can it read Linux or Mac disks?"</a> on the project page.</li>
+    <li><strong>Linux and Mac disks:</strong> IanitorPE does not read their files. See <a href="../#linux-mac">"The disk is from Linux or a Mac"</a> on the project page.</li>
   </ul>
 
   <h2 id="chntpw">A port we studied and did not make: chntpw</h2>
   <p>Rescue disks usually have a tool for a forgotten Windows password. On Linux rescue disks that tool is chntpw. We knew no open-source tool like it for Windows. So chntpw was the first port that we studied, on 28 November 2026.</p>
   <p>The study found three things:</p>
-  <ul class="feature-list">
+  <ul>
     <li><strong>Nobody maintains chntpw.</strong> Its last release was in 2014. It fails on newer versions of Windows 10 (<a href="https://bugzilla.redhat.com/show_bug.cgi?id=1596755">Red Hat bug 1596755</a>, "chntpw no longer clears W10-1803 passwords"). We found no Windows version that we can trust. We found one recipe to build it, but no sign that anyone ran the result.</li>
     <li><strong>The problem is not the operating system, but the encryption.</strong> The part of chntpw that reads the registry can run on Windows almost unchanged. But Windows 10 version 1607 changed the encryption of the password records in the SAM from RC4 to AES. chntpw knows only the old records. For a real port, we must write the AES part ourselves, and that part is difficult and has risks.</li>
     <li><strong>We did not need any of it.</strong> We do not want to read or set a password. We only want to remove it. The record of a password in the SAM has a length. If the length is zero, Windows sees an account with no password. This writes no encrypted data, so it needs no encryption.</li>
   </ul>
   <p>So we did not port chntpw. We wrote a small tool, samreset, and Account unlock is its window. It lists the local accounts. It can remove a password, unlock an account or enable it. It changes only a few bytes and does not change the structure of the registry file. It never reads or decrypts a password.</p>
-  <p><strong>Warning:</strong> Try to remember the password before you remove it. You lose the files that Windows encrypted with it (EFS) and the passwords that Windows saved. You cannot undo this.</p>
+  <p><strong>Warning: try to remember the password before you remove it.</strong> You lose the files that Windows encrypted with it (EFS) and the passwords that Windows saved. You cannot undo this.</p>
   <p>Every tool of this type has the same limits:</p>
-  <ul class="feature-list">
+  <ul>
     <li>The password of a Microsoft account is on the servers of Microsoft. Account unlock says what you can do.</li>
     <li>The password of a domain account is on the domain controller.</li>
     <li>You must unlock a BitLocker drive first.</li>
   </ul>
 
   <h2 id="build-on">What we build on, and what we changed</h2>
-  <ul class="feature-list">
+  <ul>
     <li><strong>TestDisk and PhotoRec</strong> (Christophe Grenier, GPL): we build them for Windows from the newest development code. Our patches correct faults with GPT disks and add a repair command for the MFT. They also add a status file and a stop file, so that our windows can show the progress. <strong>TestDisk-I</strong> and <strong>PhotoRec-I</strong> are our graphical interfaces.</li>
     <li><strong>GNU ddrescue, sgdisk (from GPT fdisk), and ntfscat and ntfscluster (from ntfs-3g)</strong>: Linux tools that we built for Windows with MSYS2. <strong>Effigi</strong> uses them to copy a failing disk to a new one. ddrescue copies the data. sgdisk writes the partition table of the new disk. ntfscat and ntfscluster find the used parts of an NTFS disk, so that Effigi copies only those. GPT fdisk needed a small patch to build. ntfs-3g needed a patch to read Windows disks directly.</li>
     <li><strong>RecuperaBit</strong> (Andrea Lazzarotto, GPL): the engine of <strong>Salvage</strong>, which gets files back from a formatted NTFS disk. We did not change RecuperaBit. Salvage is our graphical interface for it.</li>
-    <li><strong>BleachBit</strong> (GPL): the engine of <strong>PEroxide dejunker</strong>. We did not change the files of BleachBit. Our patches let it clean a Windows installation that is not running. A check keeps it inside the folders of that installation.</li>
+    <li><strong>BleachBit</strong> (GPL): the engine of <strong>PEroxide dejunker</strong>. We did not change the files of BleachBit. Our patches let it clean a Windows installation that is not running. A check keeps it inside the folders of that installation. It also uses the community rules of Winapp2.</li>
+    <li><strong>gdu</strong> (MIT): the engine of <strong>Disk space</strong>, the map of what fills a disk. WinDirStat is there too.</li>
     <li><strong>Cairo desktop</strong> (Apache-2.0): <a href="../../roda/">Roda</a> is our fork of it. RodaPE, the version of Roda for the stick, is the desktop of IanitorPE.</li>
     <li><strong>ClamAV, LibreHardwareMonitor with PawnIO, CrystalDiskInfo, 7-Zip, qemu-img</strong>: we use them unchanged. Virus scan and Hardware are our graphical interfaces for ClamAV and LibreHardwareMonitor.</li>
   </ul>
-  <p>The source of each GPL program is on the stick, with our patches and build scripts. The source of Dossier is in its own repository. If you build a stick without the source, it says so, and you must not give that stick to others.</p>
+  <p>The page <a href="https://github.com/Erlbon/Ianitor/blob/main/docs/SOURCES.md">Where the source code is</a> has a link for each GPL, LGPL and MPL part. The builder puts the source on the stick only if you tick <strong>Include the GPL source (for a stick you give away)</strong>. Without the source, you must not give the stick to others.</p>
 
   <h2 id="upstream">Bugs we reported upstream</h2>
-  <p>When we find a bug in a program of another maker, we report it upstream (to that maker) and describe how to test it. If we have a patch, we offer it. The maker of TestDisk and PhotoRec corrected three of these bugs on 5 and 6 December 2026. This list shows the state on 24 December 2026.</p>
-  <ul class="feature-list">
+  <p>When we find a bug in a program of another maker, we report it upstream (to that maker) and describe how to test it. If we have a patch, we offer it. The maker of TestDisk and PhotoRec corrected three of these bugs on 5 and 6 December 2026. This list shows the state on 30 December 2026.</p>
+  <ul>
     <li>TestDisk: <a href="https://github.com/cgsecurity/testdisk/issues/221">a wrong libuuid check in the build gives new GPT entries a zero GUID</a> (issue 221). <strong>Corrected.</strong></li>
     <li>PhotoRec: <a href="https://github.com/cgsecurity/testdisk/issues/222">a wrong position in the JSON log at the end of a pass</a> (issue 222). <strong>Corrected.</strong></li>
     <li>PhotoRec: <a href="https://github.com/cgsecurity/testdisk/issues/223">PhotoRec refuses "/cmd resume" and "/logname" as the last arguments</a> (issue 223). <strong>Corrected.</strong></li>
@@ -102,50 +94,55 @@
   </ul>
 
   <h2>How Ianitor got here</h2>
-  <ul class="feature-list">
+  <ul>
     <li><strong>9 November 2026.</strong> We compared the Windows PE rescue disks that exist. The idea and the name Ianitor came from that.</li>
     <li><strong>27-28 November.</strong> The work started on 27 November. On 28 November the first stick started a PC, with plain Windows PE from the ADK. Its name was Ianitor. On 2 December the stick got the name IanitorPE, because the project Ianitor became larger than the stick.</li>
     <li><strong>Late November and early December.</strong> Our own tools replaced small tools from other makers, one at a time. We sorted the menu by problem. The Cairo desktop became Roda.</li>
     <li><strong>4-5 December.</strong> We put the disk tools together in Disk Generalmajor: our versions of TestDisk and PhotoRec, Effigi and Salvage. We sent the first bug reports upstream.</li>
     <li><strong>5 December 2026.</strong> The first tagged version, <code>2026-12-05#01</code>.</li>
+    <li><strong>13 December 2026.</strong> We put Ianitor into a live CD with LiberNT for the first time (<a href="../#libernt">read more</a>).</li>
   </ul>
 
   <h2 id="roadmap">Where it is going</h2>
-  <p>This table shows the state of each tool in version 2026-12-05#01. We update it at each release.</p>
-  <ul class="feature-list">
-    <li><strong>Ready</strong>: the tool works and passed our tests.</li>
-    <li><strong>In test</strong>: the menu marks it as beta. The brackets say which test it still needs.</li>
-    <li><strong>Planned</strong>: we decided to make it, but it is not in this version. The menu does not show it.</li>
+  <p>This table shows the state of each tool on 30 December 2026.</p>
+  <ul>
+    <li><strong>Ready</strong>: the tool works, and no important test is missing.</li>
+    <li><strong>In test</strong>: the tool works, but a test is still missing. The brackets say which one.</li>
+    <li><strong>Planned</strong>: we decided to make it, but it is not on the stick. The menu does not show it.</li>
   </ul>
   <div class="table-wrap">
-    <table class="format-table">
+    <table class="format-table roadmap">
       <thead>
-        <tr><th>Tool</th><th>State</th><th>A release of its own</th></tr>
+        <tr><th scope="col">Tool</th><th scope="col">State</th><th scope="col">A release of its own</th></tr>
       </thead>
       <tbody>
         <tr><th scope="row">Disk Generalmajor</th><td>Ready</td><td>Not decided</td></tr>
         <tr><th scope="row">Litmus (fake drive check)</th><td>Ready</td><td>Not decided</td></tr>
-        <tr><th scope="row">TestDisk-I</th><td>In test (a test round in the virtual machine)</td><td>Planned</td></tr>
-        <tr><th scope="row">PhotoRec-I</th><td>In test (a test round in the virtual machine)</td><td>Planned</td></tr>
-        <tr><th scope="row">Effigi</th><td>In test (a test with real read errors, and a timeout test)</td><td>Planned</td></tr>
-        <tr><th scope="row">Salvage</th><td>In test (a test on a real formatted disk)</td><td>Not decided</td></tr>
-        <tr><th scope="row">Viper</th><td>In test (a test that wipes a disk)</td><td>Not decided</td></tr>
-        <tr><th scope="row">Boot repair, Windows repair, Startup doctor, Virus scan, PEroxide dejunker, Account unlock, Logs</th><td>In test (a test on a real Windows installation)</td><td>Not decided</td></tr>
+        <tr><th scope="row">TestDisk-I</th><td>Ready</td><td>Planned</td></tr>
+        <tr><th scope="row">PhotoRec-I</th><td>Ready</td><td>Planned</td></tr>
+        <tr><th scope="row">Effigi</th><td>In test (a real failing disk)</td><td>Planned</td></tr>
+        <tr><th scope="row">Salvage</th><td>In test (a restore after a format)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Viper, Disk space, Vigil, Virus scan, PEroxide dejunker, Logs</th><td>Ready</td><td>Not decided</td></tr>
+        <tr><th scope="row">Boot repair</th><td>In test (a real boot repair)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Windows repair</th><td>In test (a DISM and SFC repair)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Startup doctor</th><td>In test (a start of Windows afterwards)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Account unlock</th><td>In test (a sign-in afterwards)</td><td>Not decided</td></tr>
         <tr><th scope="row">Wi-Fi</th><td>In test (a test on a real PC with Wi-Fi)</td><td>Not decided</td></tr>
-        <tr><th scope="row">Minidump reader, Licence mover (the new name is Licence transfer), Hardware</th><td>Ready</td><td>Not decided</td></tr>
+        <tr><th scope="row">Minidump reader, Licence transfer, App Transfer, Hardware</th><td>Ready</td><td>Not decided</td></tr>
         <tr><th scope="row">RodaPE (the desktop)</th><td>Ready</td><td>Roda is its own project (<a href="../../roda/">Roda</a>)</td></tr>
         <tr><th scope="row">Dossier, Find files</th><td>Ready</td><td>Dossier is its own project (<a href="../../dossier/">Dossier</a>)</td></tr>
         <tr><th scope="row">Unlock BitLocker</th><td>Ready</td><td>Not decided</td></tr>
-        <tr><th scope="row">Install Windows (W11PPI): ours, with Windows Setup</th><td>Ready</td><td>Not decided</td></tr>
-        <tr><th scope="row">W11PPI (the Windows 11 pre/post-installer)</th><td>Ready</td><td>W11PPI is its own project</td></tr>
+        <tr><th scope="row">Install Windows (starts the installers on the stick)</th><td>Ready</td><td>Not decided</td></tr>
+        <tr><th scope="row">W11PPI (the Windows 11 pre/post-installer)</th><td>Pre-release</td><td><a href="https://github.com/Erlbon/w11ppi">W11PPI</a> is its own project</td></tr>
         <tr><th scope="row">CrystalDiskInfo, Memory test, Registry Editor</th><td>Ready (other makers' tools)</td><td>No: not ours</td></tr>
         <tr><th scope="row">Web browser, Tailscale (connects to a broken PC in another place), Remote desktop, PuTTY, VNC viewer</th><td>Planned (other makers' tools, to be added to the stick)</td><td>No: not ours</td></tr>
         <tr><th scope="row">Pluteus (shares the files of the PC with other PCs)</th><td>Planned</td><td>Pluteus is its own project (<a href="../../pluteus/">Pluteus</a>)</td></tr>
-        <tr><th scope="row">App Transfer (lists the programs of the PC for the new Windows), Driver installer</th><td>Planned (our own)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Driver installer</th><td>Planned (our own)</td><td>Not decided</td></tr>
+        <tr><th scope="row">Ianitor on LiberNT: a live CD without Windows PE, with BIOS settings and MemTest86+</th><td>Alpha (<a href="../#libernt">read more</a>)</td><td>Planned. There is no download yet</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Our own versions of the tools (TestDisk, PhotoRec, the Linux tools of Effigi and others) are now on the <a href="https://github.com/Erlbon/Ianitor/releases">releases page</a> of Ianitor. The newest builder downloads them from there.</p>
+  <p>Our own versions of the tools (TestDisk, PhotoRec, the Linux tools of Effigi and others) are on the <a href="https://github.com/Erlbon/Ianitor/releases">releases page</a> of Ianitor. The newest builder downloads them from there.</p>
 
   <p><a href="../">← Back to Ianitor</a></p>
 </main>
